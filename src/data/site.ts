@@ -8,7 +8,7 @@ export const SITE = {
   cif: 'E23456543',
   tagline: 'Sistemas de nivelación para mortero autonivelante',
   description:
-    'Fabricante español de sistemas de nivelación para mortero autonivelante (PIKO y Nivelador Universal) y de soluciones para la colocación de azulejos.',
+    'Especialistas en productos para aplicadores de mortero autonivelante: niveladores PIKO y Nivelador Universal, fabricados en España, y un sistema para la colocación de azulejos.',
   phone: '+34 611 87 50 47',
   phoneHref: 'tel:+34611875047',
   email: 'comercial@kreox.es',

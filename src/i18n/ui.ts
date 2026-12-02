@@ -25,7 +25,7 @@ const es = {
   askWhatsApp: 'Consultar por WhatsApp',
   langSwitch: 'Idioma',
   // Pie
-  footerAbout: 'Especialistas en productos para el mortero autonivelante. Diseñamos y fabricamos en Ibi (Alicante) niveladores para suelo radiante y recrecidos, y un sistema de nivelación de azulejos.',
+  footerAbout: 'Especialistas en productos para aplicadores de mortero autonivelante: niveladores para suelo radiante y recrecidos, recambios y un sistema de nivelación de azulejos. Fabricados en España.',
   madeInSpain: 'Diseñado y fabricado en España',
   footerLeveling: 'Nivelación',
   footerLevelingAria: 'Nivelación autonivelante',
@@ -163,7 +163,7 @@ const en: Record<UiKey, string> = {
   callUs: 'Call',
   askWhatsApp: 'Ask us on WhatsApp',
   langSwitch: 'Language',
-  footerAbout: 'Specialists in products for liquid screed. We design and make screed levellers for underfloor heating and screeds, and a tile levelling system, in Ibi (Alicante, Spain).',
+  footerAbout: 'Specialists in products for liquid screed applicators: screed levellers for underfloor heating and screeds, spare parts and a tile levelling system. Made in Spain.',
   madeInSpain: 'Designed and made in Spain',
   footerLeveling: 'Levelling',
   footerLevelingAria: 'Screed levellers',

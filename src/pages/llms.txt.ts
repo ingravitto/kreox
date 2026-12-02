@@ -15,7 +15,7 @@ export const GET: APIRoute = async () => {
   const E = PATHS.en;
   const txt = `# KREOX
 
-> Fabricante español (${SITE.address.city}, ${SITE.address.region}) de sistemas de nivelación para mortero autonivelante y de soluciones para la colocación de azulejos. Especialistas en productos para el mortero autonivelante (${SITE.legalName}). Productos diseñados y fabricados en España; niveladores patentados.
+> Fabricante español (${SITE.address.city}, ${SITE.address.region}) de sistemas de nivelación para mortero autonivelante y de soluciones para la colocación de azulejos. Especialistas en productos para aplicadores de mortero autonivelante (${SITE.legalName}). Productos diseñados y fabricados en España; niveladores patentados.
 
 ## Nivelación para mortero autonivelante (línea principal)
 
@@ -47,7 +47,7 @@ ${noticias.map((n) => `- [${n.data.title}](${U}${noticiaUrl(n)}) (${n.data.date.
 
 ## English
 
-> Spanish manufacturer (${SITE.address.city}, ${SITE.address.region}) of screed levelling systems and tile installation. Specialists in products for liquid screed (${SITE.legalName}). Designed and made in Spain; patented levellers. English pages: ${U}${E.home}
+> Spanish manufacturer (${SITE.address.city}, ${SITE.address.region}) of screed levelling systems and tile installation. Specialists in products for liquid screed applicators (${SITE.legalName}). Designed and made in Spain; patented levellers. English pages: ${U}${E.home}
 
 - [Insulation Screed Leveller](${U}${E.piko}) (sold as PIKO in Spain): leveller pushed into the insulation board of underfloor heating; marks the liquid screed height with a laser-adjustable ring (standard laser or with receiver). Replaces the metal tripod: about ${P.pesoG} g versus ~1 kg, rust-free, reusable. Box of ${P.caja}.
 - [Universal Screed Leveller](${U}${E.universal}) (Nivelador Universal in Spain): leveller with a flat, reinforced base for liquid screeds on any surface. About ${N.pesoG} g, laser adjustable, reusable, with spare parts. Box of ${N.caja}.
