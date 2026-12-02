@@ -25,7 +25,7 @@ const es = {
   askWhatsApp: 'Consultar por WhatsApp',
   langSwitch: 'Idioma',
   // Pie
-  footerMaker: 'Fabricante especialista en mortero autonivelante',
+  footerMaker: 'Fabricante de productos para mortero autonivelante',
   footerAbout: 'Especialistas en productos para aplicadores de mortero autonivelante: niveladores para suelo radiante y recrecidos, recambios y un sistema de nivelación de azulejos. Fabricados en España.',
   madeInSpain: 'Diseñado y fabricado en España',
   footerLeveling: 'Nivelación',
@@ -164,7 +164,7 @@ const en: Record<UiKey, string> = {
   callUs: 'Call',
   askWhatsApp: 'Ask us on WhatsApp',
   langSwitch: 'Language',
-  footerMaker: 'Specialist liquid screed manufacturer',
+  footerMaker: 'Manufacturer of products for liquid screed',
   footerAbout: 'Specialists in products for liquid screed applicators: screed levellers for underfloor heating and screeds, spare parts and a tile levelling system. Made in Spain.',
   madeInSpain: 'Designed and made in Spain',
   footerLeveling: 'Levelling',
