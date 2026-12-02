@@ -17,8 +17,6 @@ import { useT } from '../i18n/ui';
 import imgHero from '../assets/img/hf-hero-video-poster.jpg';
 import imgPiko from '../assets/img/piko-nivelador-suelo-radiante-kreox.png';
 import imgUni from '../assets/img/nivelador-universal-recrecido-kreox.png';
-import imgPikoFin from '../assets/img/hf-piko-mortero-a-la-anilla.jpg';
-import imgUniFin from '../assets/img/hf-universal-mortero-a-la-anilla.jpg';
 import imgArandela from '../assets/img/arandela-niveladora-recambio.png';
 import imgBase from '../assets/img/base-niveladora-universal-recambio.png';
 import imgAnilla from '../assets/img/anilla-metalica-niveladora-universal.png';
@@ -43,8 +41,6 @@ const T = EN
       lead: 'Our Insulation and Universal Screed Levellers replace the metal tripod: <strong>up to 50 times lighter, rust-free and reusable</strong>.',
       discoverPiko: 'Insulation leveller', statPiko: 'One insulation leveller', statTripod: 'One tripod weighs', statRust: 'Rust', statBox: 'Levellers per box',
       toLevelers: 'Go to the levellers',
-      chooser: 'What are you levelling?',
-      ch: [['Underfloor heating', 'Insulation Screed Leveller →'], ['Screed on a slab or subfloor', 'Universal Screed Leveller →'], ['Tile installation', 'Kalzo and Kuñas →'], ['How many do I need?', 'Calculator →']],
       marquee: ['Patented product', 'Made in Spain', 'Recycled material', 'Sold direct from the factory', 'Spare parts by piece', 'Standard laser or laser with receiver', 'For underfloor heating and screeds'],
       prodEyebrow: 'Levelling with liquid screed', prodTitle: 'One for underfloor heating, one for screeds',
       prodSide: 'Mark the level with a laser, adjust the ring and pour. Choose according to your substrate.',
@@ -67,10 +63,7 @@ const T = EN
       ],
       reelAria: 'Video: how a floor is levelled with KREOX screed levellers', noVideo: 'Your browser cannot play this video.', download: 'Download it here', pause: 'Pause video', sound: 'Turn sound on',
       reelCap: 'How a floor is levelled, in 30 seconds',
-      filmEyebrow: 'On site', filmTitle: 'A real pour:', filmAccent: 'screed up to the ring.', filmSide: 'The liquid screed spreads across the room and settles at the height of each leveller’s ring.',
-      clipPiko: 'Pouring liquid screed over underfloor heating with Insulation Screed Levellers', clipPikoCap: 'Underfloor heating',
-      nPiko: 'Insulation Screed Leveller', nUni: 'Universal Screed Leveller', heroUni: 'Universal leveller', chipPiko: 'Insulation', chipUni: 'Universal',
-      clipUni: 'Pouring liquid screed over a slab with Universal Screed Levellers', clipUniCap: 'Screeds', see: 'See',
+      see: 'See', nPiko: 'Insulation Screed Leveller', nUni: 'Universal Screed Leveller', heroUni: 'Universal leveller', chipPiko: 'Insulation', chipUni: 'Universal',
       tilesEyebrow: 'We also make', tilesTitle: 'A tile levelling system', tilesAll: 'See the tile range',
       heroEyebrow: 'Specialist manufacturers of screed levellers',
       coEyebrow: 'Who we are', coTitle: 'Specialists in products for liquid screed applicators',
@@ -88,8 +81,6 @@ const T = EN
       lead: 'PIKO y Nivelador Universal sustituyen al trípode de acero: <strong>hasta 50 veces más ligeros, sin óxido y reutilizables</strong>.',
       discoverPiko: 'Ver el PIKO', statPiko: 'Pesa un PIKO', statTripod: 'Pesa un trípode', statRust: 'Óxido', statBox: 'PIKO por caja',
       toLevelers: 'Ir a los niveladores',
-      chooser: '¿Qué vas a nivelar?',
-      ch: [['Suelo radiante', 'PIKO →'], ['Recrecido sobre forjado o solera', 'Nivelador Universal →'], ['Colocación de azulejos', 'Kalzo y Kuñas →'], ['¿Cuántos necesito?', 'Calculadora →']],
       marquee: ['Producto patentado', 'Fabricado en España', 'Material reciclado', 'Venta directa de fábrica', 'Recambios por pieza', 'Láser habitual o con receptor', 'Para suelo radiante y recrecidos'],
       prodEyebrow: 'Nivelación con mortero autonivelante', prodTitle: 'Uno para suelo radiante, otro para recrecidos',
       prodSide: 'Marca la cota con láser, ajusta la anilla y vierte. Elige según el soporte de tu obra.',
@@ -112,10 +103,7 @@ const T = EN
       ],
       reelAria: 'Vídeo: cómo se nivela un suelo con PIKO y Nivelador Universal', noVideo: 'Tu navegador no puede reproducir el vídeo.', download: 'Descárgalo aquí', pause: 'Pausar vídeo', sound: 'Activar sonido',
       reelCap: 'Cómo se nivela un suelo, en 30 segundos',
-      filmEyebrow: 'En obra', filmTitle: 'Vertido real:', filmAccent: 'el mortero hasta la anilla.', filmSide: 'El autonivelante corre por toda la estancia y se queda a la altura de la anilla de cada nivelador.',
-      clipPiko: 'Vertido de mortero autonivelante sobre suelo radiante con niveladores PIKO', clipPikoCap: 'Suelo radiante',
-      nPiko: 'PIKO', nUni: 'Nivelador Universal', heroUni: 'Nivelador Universal', chipPiko: 'PIKO', chipUni: 'Universal',
-      clipUni: 'Vertido de mortero autonivelante en un recrecido con Niveladores Universales', clipUniCap: 'Recrecidos', see: 'Ver',
+      see: 'Ver', nPiko: 'PIKO', nUni: 'Nivelador Universal', heroUni: 'Nivelador Universal', chipPiko: 'PIKO', chipUni: 'Universal',
       tilesEyebrow: 'También fabricamos', tilesTitle: 'Sistema de nivelación de azulejos', tilesAll: 'Ver la gama de azulejos',
       heroEyebrow: 'Fabricantes de niveladores para autonivelante',
       coEyebrow: 'Quiénes somos', coTitle: 'Especialistas en productos para aplicadores de autonivelante',
@@ -154,17 +142,6 @@ const T = EN
     <a class="scroll" href="#niveladores" aria-label={T.toLevelers}><span></span></a>
   </section>
 
-  <!-- SELECTOR RÁPIDO -->
-  <section class="chooser" aria-labelledby="chooser-h">
-    <div class="container">
-      <h2 id="chooser-h" class="ch-h">{T.chooser}</h2>
-      <ul class="ch-list">
-        {[P.piko, P.universal, P.azulejos, P.calculadora].map((href, i) => (
-          <li><a href={href}><span class="ch-k">{T.ch[i][0]}</span><span class="ch-v">{T.ch[i][1]}</span></a></li>
-        ))}
-      </ul>
-    </div>
-  </section>
 
   <Marquee items={T.marquee} />
 
@@ -267,30 +244,7 @@ const T = EN
     </div>
   </section>
 
-  <!-- EN OBRA (vídeos) -->
-  <section class="section section--dark film">
-    <div class="container">
-      <div class="head-row">
-        <div class="section-head" data-reveal>
-          <span class="eyebrow">{T.filmEyebrow}</span>
-          <h2>{T.filmTitle} <span class="sand">{T.filmAccent}</span></h2>
-        </div>
-        <p class="muted side" data-reveal>{T.filmSide}</p>
-      </div>
-      <div class="film-grid">
-        <a class="clip" href={P.piko} data-reveal>
-          <AutoVideo src="/videos/piko-vertido-suelo-radiante-v2.mp4" poster={imgPikoFin} label={T.clipPiko} />
-          <span class="clip-cap"><span class="chip chip--sand">{T.chipPiko}</span> {T.clipPikoCap} <span class="arrow-link">{T.see}</span></span>
-        </a>
-        <a class="clip" href={P.universal} data-reveal style="--d:.1s">
-          <AutoVideo src="/videos/universal-vertido-recrecido-v2.mp4" poster={imgUniFin} label={T.clipUni} />
-          <span class="clip-cap"><span class="chip chip--sand">{T.chipUni}</span> {T.clipUniCap} <span class="arrow-link">{T.see}</span></span>
-        </a>
-      </div>
-    </div>
-  </section>
 
-  <!-- PARA PROFESIONALES -->
 
   <!-- AZULEJOS -->
   <section class="tiles section section--paper">
@@ -356,13 +310,6 @@ const T = EN
 
 <style>
   .rel { position: relative; }
-  .chooser { background: var(--ink); border-top: 1px solid var(--line-dark); padding: 28px 0 36px; }
-  .ch-h { color: var(--white); font-size: 1.05rem; font-weight: 500; letter-spacing: 0; margin-bottom: 16px; }
-  .ch-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
-  .ch-list a { display: flex; flex-direction: column; gap: 4px; min-height: 76px; justify-content: center; padding: 16px 20px; border-radius: var(--radius); border: 1px solid var(--line-dark); background: rgba(255,255,255,.04); color: var(--on-dark); text-decoration: none; transition: border-color .25s, background .25s, transform .25s var(--ease); }
-  .ch-list a:hover, .ch-list a:focus-visible { border-color: var(--sand); background: rgba(199,178,154,.08); transform: translateY(-2px); }
-  .ch-k { font-size: .9rem; color: var(--on-dark-soft); }
-  .ch-v { font-size: 1.1rem; font-weight: 600; color: var(--white); }
   /* Hero */
   .hero { position: relative; min-height: min(100svh, 820px); display: flex; align-items: center; overflow: hidden; padding: calc(var(--header-h) + 32px) 0 clamp(40px, 5vw, 64px); }
   .hero-bg, .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 75% center; }
@@ -437,13 +384,6 @@ const T = EN
   .reel video { width: 100%; aspect-ratio: 9 / 16; border-radius: 24px; background: #000; border: 1px solid var(--line-dark); box-shadow: 0 30px 60px -20px rgba(0,0,0,.8); }
   .reel figcaption { margin-top: 12px; text-align: center; font-size: .85rem; color: var(--on-dark-soft); }
   .how-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .45; }
-  .film-grid { display: grid; gap: 18px; }
-  @media (min-width: 860px) { .film-grid { grid-template-columns: 1fr 1fr; } }
-  .clip { position: relative; display: block; border-radius: var(--radius-xl); overflow: hidden; aspect-ratio: 16 / 10; text-decoration: none; border: 1px solid var(--line-dark); }
-  .clip :global(video) { transition: transform 1.2s var(--ease); }
-  .clip:hover :global(video) { transform: scale(1.04); }
-  .clip-cap { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 60px 22px 20px; color: var(--white); font-weight: 500; background: linear-gradient(0deg, rgba(0,0,0,.75), transparent); }
-  .clip-cap .arrow-link { margin-left: auto; }
   .how-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,18,17,.9), rgba(18,18,17,.7) 50%, rgba(18,18,17,.95)); }
 
   /* Azulejos */
