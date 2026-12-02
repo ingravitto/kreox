@@ -30,7 +30,7 @@ export const FAQ_PIKO = [
   },
   {
     q: '¿Dónde se fabrica el PIKO?',
-    a: `Lo diseña y fabrica en España KREOX, empresa familiar de tercera generación con sede en ${SITE.address.city} (${SITE.address.region}). Es un producto patentado.`,
+    a: `Lo diseña y fabrica en España KREOX, especialista en productos para el mortero autonivelante, en ${SITE.address.city} (${SITE.address.region}). Es un producto patentado.`,
   },
 ];
 
@@ -69,7 +69,7 @@ export const FAQ_NIVELACION = [
   { q: '¿Cuántos niveladores necesito por m²?', a: `Se recomienda aproximadamente un nivelador por m². Para 100 m², unos ${Math.ceil(100 / M2_POR_NIVELADOR)} niveladores.` },
   { q: '¿Por qué no usar trípodes de acero?', a: 'Pesan cerca de 1 kg cada uno, se oxidan con el pH alcalino del mortero, se limpian mal y requieren asentar bien sus tres patas. Los niveladores KREOX pesan entre 20 y 250 g, no se oxidan y se colocan en segundos.' },
   { q: '¿Son reutilizables?', a: 'Sí. Se retiran tras el vertido, se limpian y se vuelven a usar. Las piezas que se desgastan (arandela, base y anilla metálica) se venden como recambio.' },
-  { q: '¿Dónde se fabrican?', a: 'En España, en Ibi (Alicante). KREOX es una empresa familiar de tercera generación y sus niveladores son productos patentados.' },
+  { q: '¿Dónde se fabrican?', a: 'En España, en Ibi (Alicante). KREOX fabrica allí sus niveladores para mortero autonivelante, que son productos patentados.' },
 ];
 
 export const FAQ_CALCULADORA = [

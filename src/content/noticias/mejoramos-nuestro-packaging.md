@@ -17,4 +17,4 @@ Ahora los productos van protegidos por bolsas más duraderas, diseñadas para re
 ![Kuña Niveladora de KREOX en negro](../../assets/img/noticias/kuna-niveladora-negra.jpg)
 ![Kuña Antimanchas de KREOX en blanco](../../assets/img/noticias/kuna-antimanchas-blanca.jpg)
 
-![El poder de la K: la perfección obtenida en la mejora constante de nuestros productos es el fruto de la experiencia transmitida a través de los años por las 3 generaciones de la familia que diseña y fabrica estos productos](../../assets/img/noticias/el-poder-de-la-k.jpg)
+![El poder de la K: la perfección obtenida en la mejora constante de nuestros productos es el fruto de la experiencia de quien diseña y fabrica estos productos](../../assets/img/noticias/el-poder-de-la-k.jpg)

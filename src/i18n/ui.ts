@@ -25,7 +25,7 @@ const es = {
   askWhatsApp: 'Consultar por WhatsApp',
   langSwitch: 'Idioma',
   // Pie
-  footerAbout: 'Fabricantes de sistemas de nivelación para mortero autonivelante y para la colocación de azulejos. Empresa familiar de tercera generación en Ibi (Alicante).',
+  footerAbout: 'Especialistas en productos para el mortero autonivelante. Diseñamos y fabricamos en Ibi (Alicante) niveladores para suelo radiante y recrecidos, y un sistema de nivelación de azulejos.',
   madeInSpain: 'Diseñado y fabricado en España',
   footerLeveling: 'Nivelación',
   footerLevelingAria: 'Nivelación autonivelante',
@@ -163,7 +163,7 @@ const en: Record<UiKey, string> = {
   callUs: 'Call',
   askWhatsApp: 'Ask us on WhatsApp',
   langSwitch: 'Language',
-  footerAbout: 'Manufacturers of screed levelling systems and for tile installation. A third-generation family business in Ibi (Alicante, Spain).',
+  footerAbout: 'Specialists in products for liquid screed. We design and make screed levellers for underfloor heating and screeds, and a tile levelling system, in Ibi (Alicante, Spain).',
   madeInSpain: 'Designed and made in Spain',
   footerLeveling: 'Levelling',
   footerLevelingAria: 'Screed levellers',

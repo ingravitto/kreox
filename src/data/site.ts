@@ -4,8 +4,8 @@
 export const SITE = {
   url: 'https://kreox.es',
   name: 'KREOX',
-  legalName: 'TALLERES LA PAZ, S.L.',
-  cif: 'B03038932',
+  legalName: 'KREOX 2026 S.L.',
+  cif: 'E23456543',
   tagline: 'Sistemas de nivelación para mortero autonivelante',
   description:
     'Fabricante español de sistemas de nivelación para mortero autonivelante (PIKO y Nivelador Universal) y de soluciones para la colocación de azulejos.',

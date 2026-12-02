@@ -31,7 +31,7 @@ export const FAQ_PIKO_EN = [
   },
   {
     q: 'Where is the Insulation Screed Leveller made?',
-    a: `It is designed and made in Spain by KREOX, a third-generation family business based in ${SITE.address.city} (${SITE.address.region}). It is a patented product.`,
+    a: `It is designed and made in Spain by KREOX, a specialist in products for liquid screed, in ${SITE.address.city} (${SITE.address.region}). It is a patented product.`,
   },
 ];
 
@@ -70,7 +70,7 @@ export const FAQ_NIVELACION_EN = [
   { q: 'How many levellers do I need per m²?', a: `We recommend roughly one leveller per m². For 100 m², about ${n100} levellers.` },
   { q: 'Why not use metal tripods?', a: 'They weigh about 1 kg each, rust with the alkaline pH of the screed, are hard to clean and all three legs must be firmly seated. KREOX levellers weigh between 20 and 250 g, do not rust and are placed in seconds.' },
   { q: 'Are they reusable?', a: 'Yes. They are removed after pouring, cleaned and used again. The parts that wear out (washer, base and metal ring) are sold as spare parts.' },
-  { q: 'Where are they made?', a: 'In Spain, in Ibi (Alicante). KREOX is a third-generation family business and its levellers are patented products.' },
+  { q: 'Where are they made?', a: 'In Spain, in Ibi (Alicante). KREOX makes its screed levellers there, and they are patented products.' },
 ];
 
 export const FAQ_CALCULADORA_EN = [

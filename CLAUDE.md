@@ -1,6 +1,6 @@
 # kreox.es: instrucciones para Claude
 
-Web estática de KREOX (marca de TALLERES LA PAZ, S.L.) construida con Astro 5. Se publica en un hosting cPanel/Apache por FTPS con GitHub Actions.
+Web estática de KREOX (titular: KREOX 2026 S.L.; datos legales en `src/data/site.ts`) construida con Astro 5. Se publica en un hosting cPanel/Apache por FTPS con GitHub Actions.
 
 ## Prioridad de negocio
 La línea principal es **nivelación con mortero autonivelante**: PIKO (suelo radiante) y Nivelador Universal (recrecidos), más los recambios. La colocación de azulejos (Kalzo, Kuñas, Alikates) es secundaria. Todo cambio de contenido debe reforzar esta prioridad.
@@ -14,7 +14,7 @@ La línea principal es **nivelación con mortero autonivelante**: PIKO (suelo ra
 - Las FAQ visibles y el schema FAQPage salen del mismo array (`src/data/faqs.ts` o el frontmatter `faq` de cada noticia).
 
 ## Tono y estilo (identidad KREOX)
-- Fabricante familiar de Ibi que habla de obra: tú, frases concretas y vocabulario del oficio (cota, anilla, vertido, solera, forjado, recrecido, cejas, tirar el láser).
+- Especialistas en productos para el mortero autonivelante, fabricantes en Ibi, que hablan de obra. **No** mencionar "empresa familiar", "tres generaciones" ni Talleres La Paz (decisión del cliente). Estilo: tú, frases concretas y vocabulario del oficio (cota, anilla, vertido, solera, forjado, recrecido, cejas, tirar el láser).
 - Evitar copy genérico o "de IA": "solución innovadora", "eficiente/eficiencia", "perfecto", "descubre", "precisión y eficiencia" y titulares de dos frases cortas tipo eslogan ("X. Y.").
 - No repetir el mismo argumento en una página ni en bloques seguidos: la comparativa completa con el trípode vive en /tripodes-de-nivelacion/ (página que ataca la búsqueda "trípodes de nivelación" / "arañas"); en la portada solo el peso (`WeightBars`); en las fichas, la tabla (`CompareTripode`). Las FAQ de azulejos se filtran por producto (`p` en `TILE_FAQ`).
 - Cierre de cada página: `CtaContacto` con su `tema` (home, nivelacion, calculadora, tripode, lamina, empresa, azulejos, guia), no el mismo texto en todas.

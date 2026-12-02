@@ -16,14 +16,14 @@ const noticias = (await getNoticias()).filter((n) => n.data.category === 'empres
 <Base
   overlay
   title="KREOX · Fabricante español de sistemas de nivelación"
-  description="KREOX, fabricante familiar de tercera generación en Ibi (Alicante). Diseñamos y fabricamos en España niveladores para mortero autonivelante y azulejos."
+  description="KREOX, especialistas en productos para el mortero autonivelante. Diseñamos y fabricamos en Ibi (Alicante) los niveladores PIKO y Universal y un sistema para azulejos."
   breadcrumbs={[{ name: 'Empresa', url: '/empresa/' }]}
 >
   <PageHero
-    eyebrow="Tercera generación"
-    title="Tres generaciones fabricando en"
-    accent="Ibi (Alicante)"
-    lead="Inyectamos, envasamos y enviamos desde nuestra planta de Ibi. Búsqueda constante de la perfección en la mejora de nuestros productos: somos <strong>fabricantes nacionales</strong>."
+    eyebrow="Fabricantes en Ibi (Alicante)"
+    title="Especialistas en"
+    accent="mortero autonivelante"
+    lead="Diseñamos, inyectamos, envasamos y enviamos desde nuestra planta de Ibi los niveladores para mortero autonivelante PIKO y Universal. Somos <strong>fabricantes nacionales</strong>."
     bg={imgHeroBg}
     bgAlt="Planta de KREOX en Ibi (Alicante): máquinas de inyección con robot, Kalzos recién fabricados y envasado"
     bgVideo="/videos/fabrica-kreox-ibi.mp4"
@@ -35,7 +35,7 @@ const noticias = (await getNoticias()).filter((n) => n.data.category === 'empres
         <span class="eyebrow">Nos gusta definirnos</span>
         <h2>Somos fabricantes nacionales</h2>
         <p class="lead">Diseñamos y fabricamos en España los niveladores <a class="link" href={`${NIVELACION}piko/`}>PIKO</a> y <a class="link" href={`${NIVELACION}nivelador-universal/`}>Universal</a> para mortero autonivelante, y el <a class="link" href={AZULEJOS}>sistema de nivelación para azulejos</a> Kalzo, Kuña y Alikates.</p>
-        <p class="muted">KREOX es una marca de {SITE.legalName}</p>
+        <p class="muted">Titular de la marca: {SITE.legalName}</p>
       </div>
       <Image src={imgFabrica} alt="Gama de productos KREOX: niveladores PIKO y Universal, Kalzos y Kuñas" widths={[600, 1100]} sizes="(min-width: 960px) 520px, 92vw" class="photo" />
     </div>
