@@ -8,6 +8,7 @@
 //   GOOGLE_SA_JSON      clave JSON de la cuenta de servicio de Google (Analytics + Search Console)
 //   GA4_PROPERTY_ID     ID numérico de la propiedad de Google Analytics 4
 //   GSC_SITE            propiedad de Search Console, p. ej. "sc-domain:kreox.es"
+//   TIKTOK_CLIENT_KEY / TIKTOK_CLIENT_SECRET  app de TikTok for Developers (carrusel de vídeos)
 //   DESTINO             pruebas | produccion (a dónde publica el panel)
 //   REPO                owner/repo
 
@@ -35,6 +36,10 @@ $cfg = [
         'service_account' => (string) getenv('GOOGLE_SA_JSON'),
         'ga4_property' => preg_replace('/\D/', '', (string) getenv('GA4_PROPERTY_ID')),
         'gsc_site' => (string) (getenv('GSC_SITE') ?: 'sc-domain:kreox.es'),
+    ],
+    'tiktok' => [
+        'client_key' => (string) getenv('TIKTOK_CLIENT_KEY'),
+        'client_secret' => (string) getenv('TIKTOK_CLIENT_SECRET'),
     ],
     'site_url' => $destino === 'produccion' ? 'https://kreox.es' : 'https://nuevo.kreox.es',
 ];

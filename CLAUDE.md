@@ -40,6 +40,10 @@ Archivo Markdown nuevo en `src/content/noticias/<slug>.md` con este frontmatter:
 - La configuración del panel (usuarios, tokens) se escribe en el job de despliegue desde GitHub Secrets. Nunca en el repositorio ni en el artefacto.
 - **Sin cookies ni banner** (decisión del cliente): la web no usa Google Analytics ni ninguna herramienta con cookies. Las métricas del panel salen de Search Console. Si algún día se añade algo con cookies, hace falta un banner de consentimiento (Aceptar y Rechazar con el mismo peso) y actualizar las dos políticas de cookies.
 
+## TikTok
+- Carrusel en la portada (`TikTokCarrusel.astro`, oculto si no hay vídeos) con `src/data/tiktok.json` y portadas en `src/assets/img/tiktok/`, que actualiza cada día `.github/workflows/tiktok.yml` (`scripts/tiktok-sync.mjs`, Display API). No editar a mano. Solo portada + enlace a TikTok: **nunca** el widget/embed oficial (pondría cookies y obligaría a volver a poner el banner).
+- Conexión una vez desde el panel (`?p=tiktok`, vuelta en `/panel/tiktok/`). Secretos: `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `TIKTOK_REFRESH_TOKEN` (lo guarda el panel). Guía en `docs/panel.md`.
+
 ## Comprobaciones antes de hacer commit
 ```
 npm run build && npm run check

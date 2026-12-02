@@ -24,9 +24,11 @@ if (!config()['users']) {
     exit;
 }
 
-if (!user() && !in_array($page, $publicas, true)) redirect(url('entrar'));
+// La vuelta de TikTok llega sin la cookie (SameSite=Strict): la pantalla la valida con un código de un solo uso.
+$vueltaTikTok = $page === 'tiktok' && isset($_GET['vuelta']);
+if (!user() && !$vueltaTikTok && !in_array($page, $publicas, true)) redirect(url('entrar'));
 
-$pantallas = ['entrar', 'salir', 'inicio', 'seo', 'seo-editar', 'noticias', 'noticia', 'metricas', 'publicaciones'];
+$pantallas = ['entrar', 'salir', 'inicio', 'seo', 'seo-editar', 'noticias', 'noticia', 'metricas', 'tiktok', 'publicaciones'];
 if (!in_array($page, $pantallas, true)) { http_response_code(404); $page = 'inicio'; }
 
 try {

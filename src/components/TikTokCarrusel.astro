@@ -1,0 +1,81 @@
+---
+// Carrusel con los últimos vídeos de TikTok (@kreox.es). Los datos los actualiza cada día el workflow
+// "Vídeos de TikTok" (scripts/tiktok-sync.mjs). Solo portada + enlace: no carga nada de TikTok ni pone cookies.
+// Si todavía no hay vídeos, no se muestra.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import data from '../data/tiktok.json';
+import { SITE } from '../data/site';
+import { useT } from '../i18n/ui';
+
+interface Props { tone?: 'light' | 'paper' }
+const { tone = 'light' } = Astro.props;
+const { lang, locale } = useT(Astro.url);
+const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/img/tiktok/*.jpg', { eager: true });
+const videos = (data.videos as { id: string; title: string; url: string; date: string }[])
+  .map((v) => ({ ...v, img: covers[`../assets/img/tiktok/${v.id}.jpg`]?.default }))
+  .filter((v) => v.img);
+const T = lang === 'en'
+  ? { eyebrow: 'On TikTok', title: 'Straight from site', follow: 'Follow @kreox.es', open: ' (opens TikTok in a new window)', prev: 'Previous videos', next: 'Next videos', label: 'KREOX videos on TikTok', video: 'KREOX video on TikTok' }
+  : { eyebrow: 'En TikTok', title: 'Directo desde la obra', follow: 'Síguenos en @kreox.es', open: ' (abre TikTok en una ventana nueva)', prev: 'Vídeos anteriores', next: 'Vídeos siguientes', label: 'Vídeos de KREOX en TikTok', video: 'Vídeo de KREOX en TikTok' };
+const fmt = (d: string) => new Date(d).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' });
+---
+{videos.length > 0 && (
+  <section class:list={['section tt', { 'section--paper': tone === 'paper' }]} aria-labelledby="tt-h" data-tt>
+    <div class="container">
+      <div class="tt-head">
+        <div>
+          <span class="eyebrow">{T.eyebrow}</span>
+          <h2 id="tt-h">{T.title}</h2>
+        </div>
+        <div class="tt-ctrl">
+          <a class="btn btn--ghost" href={SITE.social.tiktok} target="_blank" rel="noopener">{T.follow}<span class="visually-hidden">{T.open}</span></a>
+          <button type="button" class="tt-nav" data-tt-prev aria-label={T.prev}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="tt-nav" data-tt-next aria-label={T.next}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+      <ul class="tt-track" data-tt-track tabindex="0" aria-label={T.label}>
+        {videos.map((v) => (
+          <li>
+            <a href={v.url} target="_blank" rel="noopener">
+              <Image src={v.img!} alt={v.title ? `${T.video}: ${v.title}` : T.video} widths={[240, 480]} sizes="(min-width: 960px) 240px, 60vw" />
+              <span class="tt-play" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg></span>
+              <span class="tt-txt">
+                <time datetime={v.date}>{fmt(v.date)}</time>
+                {v.title && <span class="tt-t">{v.title}</span>}
+              </span>
+              <span class="visually-hidden">{T.open}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tt]').forEach((s) => {
+    const track = s.querySelector<HTMLElement>('[data-tt-track]')!;
+    const step = () => Math.max(track.clientWidth * 0.8, 240);
+    s.querySelector('[data-tt-prev]')?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    s.querySelector('[data-tt-next]')?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+  });
+</script>
+<style>
+  .tt-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; margin-bottom: clamp(20px, 3vw, 32px); }
+  .tt-head h2 { margin: 0; }
+  .tt-ctrl { display: flex; align-items: center; gap: 8px; }
+  .tt-nav { display: inline-grid; place-content: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--white); color: var(--ink); cursor: pointer; }
+  .tt-nav:hover { border-color: var(--ink); }
+  @media (max-width: 759px) { .tt-nav { display: none; } }
+  .tt-track { list-style: none; margin: 0; padding: 0 0 8px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 240px); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; overscroll-behavior-x: contain; }
+  .tt-track:focus-visible { outline: 2px solid var(--sand-strong); outline-offset: 4px; }
+  .tt-track li { scroll-snap-align: start; }
+  .tt-track a { position: relative; display: block; overflow: hidden; aspect-ratio: 9 / 16; border-radius: var(--radius-xl); background: var(--ink); color: var(--white); text-decoration: none; }
+  .tt-track :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+  .tt-track a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,18,17,0) 50%, rgba(18,18,17,.9)); }
+  .tt-track a:hover :global(img) { transform: scale(1.04); }
+  .tt-play { position: absolute; z-index: 1; top: 14px; left: 14px; display: grid; place-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--white); color: var(--ink); box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+  .tt-txt { position: absolute; z-index: 1; left: 14px; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 4px; }
+  .tt-txt time { font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--sand); }
+  .tt-t { font-size: .92rem; font-weight: 500; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+</style>

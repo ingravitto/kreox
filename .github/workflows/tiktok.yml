@@ -1,0 +1,55 @@
+name: Vídeos de TikTok
+
+# Cada día trae los últimos vídeos de @kreox.es (portada, título y enlace) y, si hay alguno nuevo,
+# guarda el cambio y vuelve a publicar la web. También se puede lanzar a mano (Actions → Run workflow)
+# y lo lanza el panel justo después de "Conectar TikTok".
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: tiktok
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Traer vídeos de TikTok
+        id: tiktok
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+        run: node scripts/tiktok-sync.mjs
+      # TikTok puede devolver un refresh token nuevo: se guarda para la próxima vez.
+      # Necesita que PANEL_GITHUB_TOKEN tenga también el permiso "Secrets: Read and write".
+      - name: Guardar el nuevo acceso a TikTok
+        if: steps.tiktok.outputs.new_refresh_token != ''
+        env:
+          GH_TOKEN: ${{ secrets.PANEL_GITHUB_TOKEN }}
+          NEW_TOKEN: ${{ steps.tiktok.outputs.new_refresh_token }}
+        run: |
+          echo "::add-mask::$NEW_TOKEN"
+          printf '%s' "$NEW_TOKEN" | gh secret set TIKTOK_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" || echo "::warning::No se pudo guardar el nuevo acceso a TikTok: da al token del panel el permiso Secrets (lectura y escritura)."
+      - name: Guardar y publicar si hay vídeos nuevos
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DESTINO: ${{ vars.DESTINO_PUBLICACION || 'pruebas' }}
+        run: |
+          git add src/data/tiktok.json src/assets/img/tiktok || true
+          if git diff --cached --quiet; then echo "Sin vídeos nuevos."; exit 0; fi
+          git config user.name "KREOX TikTok"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "TikTok: vídeos actualizados"
+          git push
+          gh workflow run deploy.yml --ref main -f destino="$DESTINO"

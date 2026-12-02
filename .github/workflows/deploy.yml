@@ -66,6 +66,8 @@ jobs:
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
           GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID }}
           GSC_SITE: ${{ vars.GSC_SITE }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           DESTINO: ${{ github.event.inputs.destino }}
           REPO: ${{ github.repository }}
         run: php repo/scripts/panel-config.php > dist/panel/_config.php

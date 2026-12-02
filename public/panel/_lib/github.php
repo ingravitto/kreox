@@ -145,6 +145,21 @@ final class GitHub
         $this->ok($this->api('POST', '/repos/' . $this->repo . '/actions/workflows/' . rawurlencode($workflow) . '/dispatches', ['ref' => $this->branch, 'inputs' => ['destino' => $destino]]), 'Lanzar la publicación');
     }
 
+    /** Lanza un workflow sin parámetros (p. ej. tiktok.yml). */
+    public function dispatchPlain(string $workflow): void
+    {
+        $this->ok($this->api('POST', '/repos/' . $this->repo . '/actions/workflows/' . rawurlencode($workflow) . '/dispatches', ['ref' => $this->branch]), 'Lanzar ' . $workflow);
+    }
+
+    /** Guarda un secreto de GitHub Actions (cifrado con la clave pública del repositorio). Necesita el permiso "Secrets". */
+    public function setSecret(string $name, string $value): void
+    {
+        if (!function_exists('sodium_crypto_box_seal')) throw new GitHubError('El servidor no tiene la extensión sodium de PHP para cifrar el secreto.');
+        $k = $this->ok($this->api('GET', '/repos/' . $this->repo . '/actions/secrets/public-key'), 'Leer la clave pública de secretos');
+        $sealed = sodium_crypto_box_seal($value, base64_decode((string) $k['key']));
+        $this->ok($this->api('PUT', '/repos/' . $this->repo . '/actions/secrets/' . rawurlencode($name), ['encrypted_value' => base64_encode($sealed), 'key_id' => $k['key_id']]), 'Guardar el secreto ' . $name);
+    }
+
     /** Últimas publicaciones (ejecuciones lanzadas a mano o desde el panel). */
     public function runs(string $workflow, int $n = 8): array
     {

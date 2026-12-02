@@ -42,6 +42,20 @@ Después de crearlos: **Actions → Construir y publicar → Run workflow → pr
 
 La web no usa Google Analytics ni cookies: no hay banner de cookies.
 
+## TikTok (carrusel de vídeos en la portada)
+
+La portada muestra los últimos vídeos de **@kreox.es**. Cada día, el workflow **Vídeos de TikTok** (`.github/workflows/tiktok.yml`) los trae con la API oficial de TikTok, guarda portada, título y enlace en `src/data/tiktok.json` y vuelve a publicar la web si hay alguno nuevo. La web solo enseña la portada y enlaza a TikTok: no carga nada de TikTok ni pone cookies.
+
+Configuración (una sola vez):
+
+1. En [TikTok for Developers](https://developers.tiktok.com/apps) crea una app con **Login Kit** y **Display API** (ámbitos `user.info.basic` y `video.list`).
+2. En Login Kit, *Redirect URI*: `https://nuevo.kreox.es/panel/tiktok/` y `https://kreox.es/panel/tiktok/`.
+3. En *Sandbox*, añade la cuenta **@kreox.es** como usuario de prueba (así no hace falta la revisión de TikTok).
+4. En GitHub, secretos `TIKTOK_CLIENT_KEY` y `TIKTOK_CLIENT_SECRET`. Al token `PANEL_GITHUB_TOKEN` añádele el permiso **Secrets: Read and write** (para guardar y renovar el acceso a TikTok).
+5. Publica la web, entra en el panel → **TikTok** → **Conectar TikTok** e inicia sesión con @kreox.es.
+
+Opcional: variable `DESTINO_PUBLICACION` = `produccion` cuando la web esté en kreox.es (por defecto, las actualizaciones de TikTok se publican en pruebas).
+
 ## Seguridad
 
 - Contraseñas cifradas con `password_hash`; 5 intentos fallidos bloquean 15 minutos.

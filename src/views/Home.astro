@@ -6,6 +6,7 @@ import Marquee from '../components/Marquee.astro';
 import WeightBars from '../components/WeightBars.astro';
 import NoticiaCard from '../components/NoticiaCard.astro';
 import CtaContacto from '../components/CtaContacto.astro';
+import TikTokCarrusel from '../components/TikTokCarrusel.astro';
 import ProcesoFabrica from '../components/ProcesoFabrica.astro';
 import AutoVideo from '../components/AutoVideo.astro';
 import { PRODUCTOS, M2_POR_NIVELADOR, waConsulta } from '../data/site';
@@ -290,6 +291,9 @@ const T = EN
     </div>
     <div class="container"><ProcesoFabrica /></div>
   </section>
+
+  <!-- TIKTOK (se actualiza solo cada día; oculto si no hay vídeos) -->
+  <TikTokCarrusel tone="paper" />
 
   <!-- NOTICIAS -->
   <section class="section">

@@ -184,7 +184,7 @@ function asset(string $f): string
 function layout_start(string $title, string $active = ''): void
 {
     header('Content-Type: text/html; charset=utf-8');
-    $nav = ['inicio' => 'Inicio', 'seo' => 'SEO', 'noticias' => 'Noticias', 'metricas' => 'Métricas', 'publicaciones' => 'Publicaciones'];
+    $nav = ['inicio' => 'Inicio', 'seo' => 'SEO', 'noticias' => 'Noticias', 'metricas' => 'Métricas', 'tiktok' => 'TikTok', 'publicaciones' => 'Publicaciones'];
     echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">';
     echo '<meta name="robots" content="noindex, nofollow"><title>' . e($title) . ' · Panel KREOX</title>';
     echo '<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="' . e(asset('panel.css')) . '">';
