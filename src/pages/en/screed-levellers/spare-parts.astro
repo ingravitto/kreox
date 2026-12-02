@@ -17,7 +17,7 @@ const url = R.recambios;
 const items = [
   { id: 'levelling-washer', name: 'Levelling washer', img: imgArandela, para: 'Insulation and Universal Screed Levellers', caja: 150, alt: 'Lime-green levelling washer spare part for the Insulation and Universal Screed Levellers', text: 'The part that marks the height of the screed. 2026 version with fibre additive: more resistant to continuous use and in a colour that is easier to see on site.' },
   { id: 'universal-levelling-base', name: 'Universal levelling base', img: imgBase, para: 'Universal Screed Leveller', caja: 40, alt: 'Lime-green universal levelling base spare part', text: 'Flat, reinforced base that keeps the Universal Screed Leveller stable on any surface. Harder and more resistant during setting.' },
-  { id: 'universal-metal-levelling-ring', name: 'Universal metal levelling ring', img: imgAnilla, para: 'Universal Screed Leveller', caja: 40, alt: 'Universal metal levelling ring spare part in silver zinc-plated steel', text: 'Metal part of the Universal Screed Leveller base. New: it is now zinc-plated (electro-galvanised) steel in silver, with a zinc layer that protects it against corrosion.' },
+  { id: 'universal-metal-levelling-ring', name: 'Universal metal levelling ring', img: imgAnilla, para: 'Universal Screed Leveller', caja: 40, nuevo: true, alt: 'Universal metal levelling ring spare part in silver zinc-plated steel', text: 'Metal part of the Universal Screed Leveller base. New: it is now zinc-plated (electro-galvanised) steel in silver, with a zinc layer that protects it against corrosion.' },
 ];
 // FAQ built only from the data on this page (parts, compatibility and boxes) and WhatsApp contact.
 const [washer, base, ring] = items;
@@ -54,7 +54,7 @@ const schema = items.map((it) =>
         <table>
           <thead><tr><th scope="col">Spare part</th><th scope="col">For</th><th scope="col">Packaging</th></tr></thead>
           <tbody>
-            {items.map((it) => <tr><th scope="row"><a class="link" href={`#${it.id}`}>{it.name}</a></th><td>{it.para}</td><td>Box of {it.caja} units</td></tr>)}
+            {items.map((it) => <tr><th scope="row"><a class="link" href={`#${it.id}`}>{it.name}</a>{'nuevo' in it && <span class="badge-new badge-sm">New</span>}</th><td>{it.para}</td><td>Box of {it.caja} units</td></tr>)}
           </tbody>
         </table>
       </div>
@@ -67,8 +67,10 @@ const schema = items.map((it) =>
         <article class="card item" id={it.id}>
           <div class="img"><Image src={it.img} alt={it.alt} widths={[300, 600]} sizes="260px" /></div>
           <div>
+            {'nuevo' in it && <span class="badge-new">New</span>}
             <h2>{it.name}</h2>
             <p>{it.text}</p>
+            {'nuevo' in it && <a class="link new-link" href="/en/news/universal-screed-leveller-zinc-plated-metal-ring/">What the zinc-plated ring changes →</a>}
             <ul class="checks">
               <li>Compatible with: {it.para}</li>
               <li>Box of {it.caja} units</li>
@@ -91,6 +93,9 @@ const schema = items.map((it) =>
   <CtaContacto title="Order spare parts" text="Message us on WhatsApp with the parts you need and we will send them with your next order." interes="recambios" />
 </Base>
 <style>
+  .badge-new { display: inline-flex; align-items: center; margin: 0 0 10px; padding: 4px 11px; border-radius: 999px; background: var(--ink); color: var(--lime); font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+  .badge-sm { margin: 0 0 0 8px; padding: 2px 8px; font-size: .62rem; vertical-align: middle; }
+  .new-link { display: inline-block; margin-top: 4px; }
   .item { display: grid; gap: 24px; align-items: center; }
   @media (min-width: 720px) { .item { grid-template-columns: 260px 1fr; } }
   .img { background: var(--sand-soft); border-radius: 12px; padding: 16px; }

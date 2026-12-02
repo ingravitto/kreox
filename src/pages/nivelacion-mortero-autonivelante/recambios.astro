@@ -15,7 +15,7 @@ const url = `${NIVELACION}recambios/`;
 const items = [
   { id: 'arandela-niveladora', name: 'Arandela niveladora', img: imgArandela, para: 'PIKO y Nivelador Universal', caja: 150, alt: 'Arandela niveladora verde lima de recambio para PIKO y Nivelador Universal', text: 'La pieza que marca la altura del mortero. Versión 2026 con aditivo de fibra: más resistente al uso continuo y en un color más visible en obra.' },
   { id: 'base-niveladora-universal', name: 'Base niveladora universal', img: imgBase, para: 'Nivelador Universal', caja: 40, alt: 'Base niveladora universal verde lima de recambio', text: 'Base plana y reforzada que da estabilidad al Nivelador Universal sobre cualquier superficie. Más dura y resistente durante el fraguado.' },
-  { id: 'anilla-metalica-niveladora-universal', name: 'Anilla metálica niveladora universal', img: imgAnilla, para: 'Nivelador Universal', caja: 40, alt: 'Anilla metálica niveladora universal de recambio, de acero zincado en color plata', text: 'Pieza metálica de la base del Nivelador Universal. Novedad: ahora es de acero zincado (electrocincado), en color plata, con una capa de zinc que la protege de la corrosión.' },
+  { id: 'anilla-metalica-niveladora-universal', name: 'Anilla metálica niveladora universal', img: imgAnilla, para: 'Nivelador Universal', caja: 40, nuevo: true, alt: 'Anilla metálica niveladora universal de recambio, de acero zincado en color plata', text: 'Pieza metálica de la base del Nivelador Universal. Novedad: ahora es de acero zincado (electrocincado), en color plata, con una capa de zinc que la protege de la corrosión.' },
 ];
 // FAQ construidas solo con los datos de esta página (piezas, compatibilidad y cajas) y el contacto por WhatsApp.
 const [arandela, base, anilla] = items;
@@ -52,7 +52,7 @@ const schema = items.map((it) =>
         <table>
           <thead><tr><th scope="col">Recambio</th><th scope="col">Para</th><th scope="col">Presentación</th></tr></thead>
           <tbody>
-            {items.map((it) => <tr><th scope="row"><a class="link" href={`#${it.id}`}>{it.name}</a></th><td>{it.para}</td><td>Caja de {it.caja} uds</td></tr>)}
+            {items.map((it) => <tr><th scope="row"><a class="link" href={`#${it.id}`}>{it.name}</a>{'nuevo' in it && <span class="badge-new badge-sm">Novedad</span>}</th><td>{it.para}</td><td>Caja de {it.caja} uds</td></tr>)}
           </tbody>
         </table>
       </div>
@@ -65,8 +65,10 @@ const schema = items.map((it) =>
         <article class="card item" id={it.id}>
           <div class="img"><Image src={it.img} alt={it.alt} widths={[300, 600]} sizes="260px" /></div>
           <div>
+            {'nuevo' in it && <span class="badge-new">Novedad</span>}
             <h2>{it.name}</h2>
             <p>{it.text}</p>
+            {'nuevo' in it && <a class="link new-link" href="/noticias/nivelador-universal-anilla-metalica-zincada/">Qué cambia con la anilla zincada →</a>}
             <ul class="checks">
               <li>Compatible con: {it.para}</li>
               <li>Caja de {it.caja} unidades</li>
@@ -89,6 +91,9 @@ const schema = items.map((it) =>
   <CtaContacto title="Pide recambios" text="Escríbenos por WhatsApp con las piezas que necesitas y te las enviamos con tu próximo pedido." interes="recambios" />
 </Base>
 <style>
+  .badge-new { display: inline-flex; align-items: center; margin: 0 0 10px; padding: 4px 11px; border-radius: 999px; background: var(--ink); color: var(--lime); font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+  .new-link { display: inline-block; margin-top: 4px; }
+  .badge-sm { margin: 0 0 0 8px; padding: 2px 8px; font-size: .62rem; vertical-align: middle; }
   .item { display: grid; gap: 24px; align-items: center; }
   @media (min-width: 720px) { .item { grid-template-columns: 260px 1fr; } }
   .img { background: var(--sand-soft); border-radius: 12px; padding: 16px; }
