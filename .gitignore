@@ -6,3 +6,6 @@ dist/
 .DS_Store
 entregables/
 .claude/
+
+# Caché del panel (se crea en el servidor)
+public/panel/_cache/
