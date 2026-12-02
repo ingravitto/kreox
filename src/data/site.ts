@@ -5,7 +5,7 @@ export const SITE = {
   url: 'https://kreox.es',
   name: 'KREOX',
   legalName: 'KREOX 2026 S.L.',
-  cif: 'E23456543',
+  cif: 'B05956453',
   tagline: 'Sistemas de nivelación para mortero autonivelante',
   description:
     'Especialistas en productos para aplicadores de mortero autonivelante: niveladores PIKO y Nivelador Universal, fabricados en España, y un sistema para la colocación de azulejos.',
