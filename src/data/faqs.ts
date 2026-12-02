@@ -35,6 +35,7 @@ export const FAQ_PIKO = [
 ];
 
 export const FAQ_UNIVERSAL = [
+  { q: '¿De qué es la anilla metálica de la base?', a: 'De acero zincado por electrocincado: un baño que deposita una capa fina y uniforme de zinc sobre el acero y lo protege de la corrosión. Por eso ahora es de color plata; antes era negra. También se vende como recambio.' },
   { q: '¿El Nivelador Universal sirve para recrecidos de anhidrita?', a: 'Sí. Vale para mortero autonivelante de cemento y de anhidrita. Se apoya sobre el soporte, se ajusta la anilla a la línea del láser y se vierte hasta la anilla.' },
   {
     q: '¿Para qué sirve el Nivelador Universal de KREOX?',

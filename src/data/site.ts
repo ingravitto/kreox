@@ -166,6 +166,8 @@ export const PRODUCTOS = {
     url: `${NIVELACION}nivelador-universal/`,
     uso: 'Recrecidos sobre cualquier superficie',
     fijacion: 'Se apoya sobre su base plana',
+    // Novedad (dic. 2026, confirmado por KREOX): la anilla metálica de la base pasa de negra a zincada (electrocincado), color plata.
+    anillaMetalica: 'Acero zincado (electrocincado), color plata',
     morteros: 'Autonivelante de cemento o de anhidrita',
     pesoG: 250,
     caja: 40,

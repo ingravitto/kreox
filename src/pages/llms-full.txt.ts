@@ -27,7 +27,7 @@ export const GET: APIRoute = () => {
 - Uso: ${N.uso}. ${N.fijacion}.
 - Peso: ≈ ${N.pesoG} g. Caja de ${N.caja} unidades.
 - Medidas (mm): fuste ${N.medidas.altoMm}; base ${N.medidas.baseAltoMm} de alto y Ø${N.medidas.baseMm}; arandela Ø${N.medidas.arandelaMm}.
-- Base reforzada. Recambios: base niveladora universal (caja 40), anilla metálica niveladora universal (caja 40), arandela niveladora (caja 150). Producto patentado, fabricado en España.
+- Base reforzada; anilla metálica de acero zincado (electrocincado), color plata. Recambios: base niveladora universal (caja 40), anilla metálica niveladora universal (caja 40), arandela niveladora (caja 150). Producto patentado, fabricado en España.
 
 ## Regla de cálculo
 - Densidad recomendada: aprox. 1 nivelador por m² (100 m² ≈ ${Math.ceil(100 / M2_POR_NIVELADOR)} niveladores).

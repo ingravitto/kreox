@@ -36,6 +36,7 @@ export const FAQ_PIKO_EN = [
 ];
 
 export const FAQ_UNIVERSAL_EN = [
+  { q: 'What is the metal ring in the base made of?', a: 'Zinc-plated (electro-galvanised) steel: a treatment that deposits a thin, even layer of zinc on the steel and protects it against corrosion. That is why it is now silver; it used to be black. It is also sold as a spare part.' },
   { q: 'Can the Universal Screed Leveller be used with anhydrite screed?', a: 'Yes. It works with cement-based and anhydrite liquid screed. Rest it on the substrate, set the ring to the laser line and pour up to the ring.' },
   {
     q: 'What is the KREOX Universal Screed Leveller used for?',
