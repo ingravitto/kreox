@@ -6,6 +6,7 @@ import Marquee from '../components/Marquee.astro';
 import WeightBars from '../components/WeightBars.astro';
 import NoticiaCard from '../components/NoticiaCard.astro';
 import CtaContacto from '../components/CtaContacto.astro';
+import ProcesoFabrica from '../components/ProcesoFabrica.astro';
 import AutoVideo from '../components/AutoVideo.astro';
 import { PRODUCTOS, M2_POR_NIVELADOR, waConsulta } from '../data/site';
 import { TILE_PRODUCTS } from '../data/azulejos';
@@ -71,6 +72,7 @@ const T = EN
       nPiko: 'Insulation Screed Leveller', nUni: 'Universal Screed Leveller', heroUni: 'Universal leveller', chipPiko: 'Insulation', chipUni: 'Universal',
       clipUni: 'Pouring liquid screed over a slab with Universal Screed Levellers', clipUniCap: 'Screeds', see: 'See',
       tilesEyebrow: 'We also make', tilesTitle: 'A tile levelling system', tilesAll: 'See the tile range',
+      heroEyebrow: 'Specialist liquid screed manufacturers',
       coEyebrow: 'Who we are', coTitle: 'Specialists in products for liquid screed applicators',
       coLead: 'Everything we make is for the people who apply liquid screed. We design and make in Spain the Insulation Screed Leveller for underfloor heating and the Universal Screed Leveller for screeds, with spare parts by piece, and sell them direct to the applicator.',
       coGen: 'Patented levellers', coSpain: 'Made in Spain', coRecycled: 'Recycled material', coMeet: 'About us',
@@ -115,6 +117,7 @@ const T = EN
       nPiko: 'PIKO', nUni: 'Nivelador Universal', heroUni: 'Nivelador Universal', chipPiko: 'PIKO', chipUni: 'Universal',
       clipUni: 'Vertido de mortero autonivelante en un recrecido con Niveladores Universales', clipUniCap: 'Recrecidos', see: 'Ver',
       tilesEyebrow: 'También fabricamos', tilesTitle: 'Sistema de nivelación de azulejos', tilesAll: 'Ver la gama de azulejos',
+      heroEyebrow: 'Fabricantes especialistas en autonivelante',
       coEyebrow: 'Quiénes somos', coTitle: 'Especialistas en productos para aplicadores de autonivelante',
       coLead: 'Todo lo que hacemos es para quien aplica mortero autonivelante. Diseñamos y fabricamos en España el PIKO para suelo radiante y el Nivelador Universal para recrecidos, con recambios por pieza, y los vendemos directamente al aplicador.',
       coGen: 'Niveladores patentados', coSpain: 'Hecho en España', coRecycled: 'Material reciclado', coMeet: 'Conócenos',
@@ -134,7 +137,7 @@ const T = EN
     <div class="hero-video"><AutoVideo src="/videos/hero-niveladores-kreox-v2.mp4" poster={imgHero} label={T.heroVideo} /></div>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="container hero-in on-dark">
-      <span class="eyebrow">Innovation for construction</span>
+      <span class="eyebrow">{T.heroEyebrow}</span>
       <h1>{T.h1} <span class="sand">{T.h1Accent}</span></h1>
       <p class="lead" set:html={T.lead} />
       <div class="btn-row">
@@ -331,6 +334,7 @@ const T = EN
         <figcaption><span class="dot" aria-hidden="true"></span>{T.fabCap}</figcaption>
       </figure>
     </div>
+    <div class="container"><ProcesoFabrica /></div>
   </section>
 
   <!-- NOTICIAS -->

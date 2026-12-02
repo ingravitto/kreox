@@ -48,7 +48,7 @@ const L = EN
       crumb: 'Liquid screed', crumbShort: 'Levelling', chips: ['Patented product', 'Made in Spain', 'Reusable'],
       ask: 'Ask us on WhatsApp', howMany: 'How many do I need?', opens: ' (opens WhatsApp)',
       onPage: 'On this page', secs: [['datos', 'Technical data'], ['como-se-usa', 'How to use'], ['comparativa', 'vs metal tripod'], ['calculadora', 'Calculator'], ['faq', 'FAQ']],
-      dataEyebrow: 'Technical sheet · to the millimetre', dataTitle: `${p.name}: technical data`, plano: 'Dimensions in millimetres according to the manufacturer’s drawing.',
+      makerT: 'Made by KREOX. ', makerD: 'Our own design, moulded in our factory and patented. Spare parts straight from the factory.', dataEyebrow: 'Technical sheet · to the millimetre', dataTitle: `${p.name}: technical data`, plano: 'Dimensions in millimetres according to the manufacturer’s drawing.',
       howEyebrow: 'How it works', howTitle: isPiko ? 'From insulation board to datum height,' : 'From slab to datum height,', howAccent: `in ${nSteps} steps.`, howText: 'Tap each step or scroll down and you will see the process in a cross-section of the job.',
       installEyebrow: 'Real installation', installTitle: 'This is how it is placed on site',
       installChecks: ['Datum level marked with a laser with receiver.', 'Also works with a standard laser.', 'Ring adjusted to the line marked by the laser.'],
@@ -68,7 +68,7 @@ const L = EN
       crumb: 'Nivelación autonivelante', crumbShort: 'Nivelación', chips: ['Producto patentado', 'Fabricado en España', 'Reutilizable'],
       ask: 'Consultar por WhatsApp', howMany: '¿Cuántos necesito?', opens: ' (abre WhatsApp)',
       onPage: 'En esta página', secs: [['datos', 'Datos técnicos'], ['como-se-usa', 'Cómo se usa'], ['comparativa', 'Frente al trípode'], ['calculadora', 'Calculadora'], ['preguntas-frecuentes', 'Preguntas']],
-      dataEyebrow: 'Ficha técnica · al milímetro', dataTitle: `Datos técnicos del ${p.name}`, plano: 'Medidas en milímetros según el plano del fabricante.',
+      makerT: 'Fabricado por KREOX. ', makerD: 'Diseño propio, inyectado en nuestra planta y patentado. Recambios directos de fábrica.', dataEyebrow: 'Ficha técnica · al milímetro', dataTitle: `Datos técnicos del ${p.name}`, plano: 'Medidas en milímetros según el plano del fabricante.',
       howEyebrow: 'Cómo funciona', howTitle: isPiko ? 'Del aislamiento a la cota,' : 'De la solera a la cota,', howAccent: `en ${nSteps} pasos.`, howText: 'Pulsa cada paso o baja con el scroll y verás el proceso en un corte de la obra.',
       installEyebrow: 'Instalación real', installTitle: 'Así se coloca en obra',
       installChecks: ['Marcado de la cota con láser con receptor.', 'También funciona con láser habitual.', 'Ajuste de la anilla hasta la línea marcada por el láser.'],
@@ -158,6 +158,10 @@ const schema = [
         <figure class="plano" data-reveal>
           <Image src={p.plano.img} alt={p.plano.alt} widths={[600, 1000, 1232]} sizes="(min-width: 960px) 600px, 92vw" />
           <figcaption>{L.plano}</figcaption>
+          <div class="maker">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 21V9l6 4V9l6 4V5h6v16H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 17h2M12 17h2M17 17h1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span><strong>{L.makerT}</strong>{L.makerD}</span>
+          </div>
         </figure>
         <div data-reveal style="--d:.1s">
           <table class="specs">
@@ -327,6 +331,9 @@ const schema = [
   .kpis dd { margin: 10px 0 0; color: var(--on-dark-soft); font-size: var(--fs-label); letter-spacing: var(--tr-label); text-transform: uppercase; }
 
   @media (min-width: 960px) { .plano { position: sticky; top: calc(var(--header-h) + 28px); } }
+  .maker { display: flex; gap: 12px; align-items: flex-start; margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: var(--ink); color: var(--on-dark); font-size: .86rem; line-height: 1.5; }
+  .maker svg { flex: none; color: var(--sand); margin-top: 1px; }
+  .maker strong { color: var(--white); font-weight: 600; }
   .plano { margin: 0; background: #dcdcdc; border-radius: var(--radius-xl); padding: clamp(14px, 2vw, 24px); }
   .plano :global(img) { border-radius: var(--radius); width: 100%; }
   .plano figcaption { font-size: 0.82rem; color: #45443f; padding: 12px 6px 0; }

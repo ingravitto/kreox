@@ -1,0 +1,49 @@
+---
+// "Del diseño a la obra": el proceso de KREOX como fabricante especialista. Solo hechos confirmados
+// (diseño propio, inyección y envasado en planta, material reciclado, mejoras probadas en obra, venta directa).
+import { useT } from '../i18n/ui';
+const { lang } = useT(Astro.url);
+const T = lang === 'en'
+  ? {
+      label: 'From design to the job',
+      steps: [
+        ['Our own design', 'Every leveller is designed around how the applicator works: place it, set the laser, pour.'],
+        ['Moulded in our factory', 'We mould and pack in our own factory, using recycled material.'],
+        ['Tested on site', 'Improvements such as the fibre-reinforced ring and the reinforced base are tested on real jobs before launch.'],
+        ['Direct from the factory', 'No middlemen: order on WhatsApp and it ships from the factory, with spare parts by piece.'],
+      ],
+    }
+  : {
+      label: 'Del diseño a la obra',
+      steps: [
+        ['Diseño propio', 'Cada nivelador se diseña pensando en cómo trabaja el aplicador: clavar, tirar el láser y verter.'],
+        ['Inyección en planta propia', 'Moldeamos y envasamos en nuestra planta, con material reciclado.'],
+        ['Probado en obra', 'Las mejoras, como la anilla con fibra o la base reforzada, se prueban en obra real antes de lanzarlas.'],
+        ['Directo de fábrica', 'Sin intermediarios: pides por WhatsApp y sale de fábrica, con recambios por pieza.'],
+      ],
+    };
+---
+<div class="pf" data-reveal>
+  <p class="pf-label">{T.label}</p>
+  <ol>
+    {T.steps.map(([t, d], i) => (
+      <li>
+        <span class="pf-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <strong>{t}</strong>
+        <span>{d}</span>
+      </li>
+    ))}
+  </ol>
+</div>
+<style>
+  .pf { margin-top: clamp(40px, 5vw, 64px); padding-top: clamp(28px, 3vw, 40px); border-top: 1px solid var(--line-dark); }
+  .pf-label { margin: 0 0 22px; font-size: var(--fs-label); font-weight: 600; letter-spacing: var(--tr-label); text-transform: uppercase; color: var(--sand); }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; counter-reset: pf; }
+  @media (min-width: 760px) { ol { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { ol { grid-template-columns: repeat(4, 1fr); gap: 28px; } }
+  li { position: relative; display: flex; flex-direction: column; gap: 6px; padding-top: 18px; border-top: 2px solid rgba(199, 178, 154, .35); }
+  li:first-child { border-top-color: var(--sand); }
+  .pf-n { font-size: .78rem; font-weight: 600; letter-spacing: .08em; color: var(--sand); font-variant-numeric: tabular-nums; }
+  strong { color: var(--white); font-size: 1.05rem; font-weight: 600; }
+  li > span:last-child { color: var(--on-dark-soft); font-size: .92rem; line-height: 1.55; }
+</style>
