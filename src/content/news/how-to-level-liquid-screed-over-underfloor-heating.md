@@ -53,7 +53,7 @@ For your specific job, use the [leveller calculator](/en/screed-levellers/calcul
 
 ## Why not use metal tripods
 
-A metal tripod weighs about 1 kg, corrodes with the alkaline pH of the screed and all three legs must be firmly seated. For 100 m², that is about 100 kg of tripods versus 2 kg of Insulation Screed Levellers. See the full comparison in [screed leveller versus metal tripod](/en/screed-levellers/screed-leveller-vs-metal-tripod/).
+A metal tripod weighs about 1 kg, rusts with the screed and all three legs must be firmly seated. For 100 m², that is about 100 kg of tripods versus 2 kg of Insulation Screed Levellers. See the full comparison in [screed leveller versus metal tripod](/en/screed-levellers/screed-leveller-vs-metal-tripod/).
 
 ## After pouring
 

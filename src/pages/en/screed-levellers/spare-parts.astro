@@ -23,7 +23,7 @@ const items = [
 // FAQ built only from the data on this page (parts, compatibility and boxes) and WhatsApp contact.
 const [washer, base, ring] = items;
 const faqs = [
-  { q: 'What spare parts are there for KREOX levellers?', a: `Three parts: the ${washer.name.toLowerCase()} (for ${washer.para}), the ${base.name.toLowerCase()} and the ${ring.name.toLowerCase()} (both for the ${base.para}).` },
+  { q: 'What spare parts are there for KREOX levellers?', a: `There are three. The ${washer.name.toLowerCase()} is for ${washer.para}. The ${base.name.toLowerCase()} and the ${ring.name.toLowerCase()} are for the ${base.para}.` },
   { q: 'Which spare part does the Insulation Screed Leveller use?', a: `The ${washer.name.toLowerCase()}, the part that marks the height of the screed. The current version has a fibre additive and a colour that is easier to see on site.` },
   { q: 'Why buy spare parts instead of new levellers?', a: 'Because the levellers are reusable: they are removed after pouring, cleaned and used again. If a part wears out, only that part is replaced.' },
   { q: 'How are the spare parts sold?', a: `In boxes: ${washer.name.toLowerCase()}, ${washer.caja} units; ${base.name.toLowerCase()}, ${base.caja} units; ${ring.name.toLowerCase()}, ${ring.caja} units.` },
@@ -45,7 +45,7 @@ const schema = (await Promise.all(items.map(async (it) =>
     eyebrow="Spare parts and accessories"
     title="Spare parts for"
     accent="screed levellers"
-    lead="When a part wears out, <strong>you replace only that part</strong>: you extend the life of the system and lower the cost per job compared with buying new tripods."
+    lead="If a part wears out, <strong>you replace only that part</strong>. Your levellers last longer and every job costs you less."
     bg={imgHeroBg}
     crumbs={[{ name: 'Levelling', url: R.nivelacion }, { name: 'Spare parts', url }]}
   />

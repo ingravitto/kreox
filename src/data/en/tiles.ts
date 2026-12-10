@@ -6,7 +6,7 @@ const img = (slug: string) => TILE_PRODUCTS.find((p) => p.slug === slug)!.img;
 
 const STEPS_SYSTEM = [
   { title: 'Place the Kalzo spacer clip', text: 'The Kalzo has been developed to break quickly and easily, always at the designed point, leaving the base under the tile.' },
-  { title: 'Insert the Kuña levelling wedge', text: 'With the second tile in place, insert the Kuña in the joint and tighten it by hand or with Alikates.' },
+  { title: 'Insert the Kuña levelling wedge', text: 'Lay the second tile, put the Kuña in the joint and tighten it by hand or with the Alikates.' },
   { title: 'Release tension', text: 'It is advisable to tap the tile gently with a mallet once it is level to avoid tension.' },
   { title: 'Remove the system', text: 'Once the screed has set, strike the side of the Kalzo with the mallet. The Kuña is reusable and the leftover Kalzo is recyclable.' },
 ];

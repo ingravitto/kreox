@@ -20,7 +20,7 @@ export interface TileProduct {
 
 const STEPS_SISTEMA = [
   { title: 'Colocar Kalzo Separador', text: 'El Kalzo se ha desarrollado para que su rotura sea rápida y sencilla y siempre rompa por el lugar diseñado, quedando la base bajo la baldosa.' },
-  { title: 'Colocar Kuña Niveladora', text: 'Con la segunda baldosa en su sitio, se coloca la Kuña en la junta y se ajusta de forma manual o con Alikates.' },
+  { title: 'Colocar Kuña Niveladora', text: 'Pon la segunda baldosa, mete la Kuña en la junta y apriétala a mano o con los Alikates.' },
   { title: 'Liberar tensión', text: 'Es aconsejable macear suavemente la baldosa una vez nivelada para evitar tensiones.' },
   { title: 'Retirar el sistema', text: 'Una vez fraguado el mortero, se golpea el Kalzo por su parte lateral con la maza. La Kuña es reutilizable y el sobrante del Kalzo, reciclable.' },
 ];
@@ -34,7 +34,7 @@ export const TILE_PRODUCTS: TileProduct[] = [
     img: kalzo,
     alt: 'Kalzos separadores KREOX de varios colores según grosor de junta',
     intro: 'Diseñado y fabricado para facilitar y garantizar la colocación de baldosas cerámicas, de pequeño o gran formato, sin cejas entre piezas.',
-    body: 'El Kalzo separador de KREOX rompe de forma rápida y sencilla y siempre por el lugar diseñado para ello, dejando la base bajo la baldosa. Su altura y anchura están pensadas para funcionar con todas las kuñas del mercado.',
+    body: 'El Kalzo separador de KREOX rompe rápido y siempre por el mismo sitio, y la base se queda bajo la baldosa. Su altura y anchura están pensadas para funcionar con todas las kuñas del mercado.',
     presentacion: ['Bolsa de 100 unidades', 'Bolsa de 300 unidades'],
     extra: [{ label: 'Juntas', value: 'Kalzo 0,5 · 1,0 · 1,5 · 2,0 · 3,0' }, { label: 'Compatibilidad', value: 'Todas las kuñas del mercado' }],
     steps: STEPS_SISTEMA,
@@ -47,7 +47,7 @@ export const TILE_PRODUCTS: TileProduct[] = [
     img: kunaNiv,
     alt: 'Kuña niveladora KREOX para sistema de nivelación de baldosas',
     intro: 'Como novedad, la Kuña es más ancha: una vez colocada abarca más superficie y garantiza una planitud uniforme entre baldosas.',
-    body: 'Permite abarcar espesores de losa entre 3 y 15 mm sin ningún suplemento para aumentar la altura, y queda centrada entre ambas baldosas para conseguir un apriete uniforme. Es reutilizable.',
+    body: 'Vale para baldosas de 3 a 15 mm de grosor sin suplementos. Queda centrada entre las dos piezas y aprieta igual en ambas. Es reutilizable.',
     presentacion: ['Bolsa de 300 unidades'],
     extra: [{ label: 'Espesor de losa', value: '3 a 15 mm sin suplementos' }, { label: 'Reutilizable', value: 'Sí' }],
     steps: STEPS_SISTEMA,
