@@ -12,13 +12,14 @@ interface Props { tone?: 'light' | 'paper' }
 const { tone = 'light' } = Astro.props;
 const { lang, locale } = useT(Astro.url);
 const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/img/tiktok/*.jpg', { eager: true });
-const videos = (data.videos as { id: string; title: string; url: string; date: string }[])
+const videos = (data.videos as { id: string; title: string; url: string; date: string; duration?: number }[])
   .map((v) => ({ ...v, img: covers[`../assets/img/tiktok/${v.id}.jpg`]?.default }))
   .filter((v) => v.img);
 const T = lang === 'en'
   ? { eyebrow: 'On TikTok', title: 'Straight from site', follow: 'Follow @kreox.es', open: ' (opens TikTok in a new window)', prev: 'Previous videos', next: 'Next videos', label: 'KREOX videos on TikTok', video: 'KREOX video on TikTok' }
   : { eyebrow: 'En TikTok', title: 'Directo desde la obra', follow: 'Síguenos en @kreox.es', open: ' (abre TikTok en una ventana nueva)', prev: 'Vídeos anteriores', next: 'Vídeos siguientes', label: 'Vídeos de KREOX en TikTok', video: 'Vídeo de KREOX en TikTok' };
-const fmt = (d: string) => new Date(d).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' });
+const fmt = (d: string) => new Date(d).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
+const dur = (s?: number) => (s ? `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}` : '');
 ---
 {videos.length > 0 && (
   <section class:list={['section tt', { 'section--paper': tone === 'paper' }]} aria-labelledby="tt-h" data-tt>
@@ -38,12 +39,10 @@ const fmt = (d: string) => new Date(d).toLocaleDateString(locale, { day: 'numeri
         {videos.map((v) => (
           <li>
             <a href={v.url} target="_blank" rel="noopener">
-              <Image src={v.img!} alt={v.title ? `${T.video}: ${v.title}` : T.video} widths={[240, 480]} sizes="(min-width: 960px) 240px, 60vw" />
-              <span class="tt-play" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg></span>
-              <span class="tt-txt">
-                <time datetime={v.date}>{fmt(v.date)}</time>
-                {v.title && <span class="tt-t">{v.title}</span>}
-              </span>
+              <Image src={v.img!} alt={v.title ? `${T.video}: ${v.title}` : T.video} widths={[260, 520]} sizes="(min-width: 960px) 260px, 62vw" />
+              <span class="tt-hover" aria-hidden="true"><svg viewBox="0 0 16 16" width="20" height="20"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg></span>
+              <span class="tt-badge" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg>{dur(v.duration)}</span>
+              <span class="visually-hidden">{fmt(v.date)}</span>
               <span class="visually-hidden">{T.open}</span>
             </a>
           </li>
@@ -67,15 +66,18 @@ const fmt = (d: string) => new Date(d).toLocaleDateString(locale, { day: 'numeri
   .tt-nav { display: inline-grid; place-content: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--white); color: var(--ink); cursor: pointer; }
   .tt-nav:hover { border-color: var(--ink); }
   @media (max-width: 759px) { .tt-nav { display: none; } }
-  .tt-track { list-style: none; margin: 0; padding: 0 0 8px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 240px); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; overscroll-behavior-x: contain; }
+  .tt-track { list-style: none; margin: 0 0 -24px; padding: 8px 4px 34px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(210px, 260px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .tt-track::-webkit-scrollbar { display: none; }
   .tt-track:focus-visible { outline: 2px solid var(--sand-strong); outline-offset: 4px; }
   .tt-track li { scroll-snap-align: start; }
-  .tt-track a { position: relative; display: block; overflow: hidden; aspect-ratio: 3 / 4; border-radius: var(--radius-xl); background: var(--ink); color: var(--white); text-decoration: none; }
-  .tt-track :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
-  .tt-track a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,18,17,0) 50%, rgba(18,18,17,.9)); }
-  .tt-track a:hover :global(img) { transform: scale(1.04); }
-  .tt-play { position: absolute; z-index: 1; top: 12px; left: 12px; display: grid; place-content: center; width: 38px; height: 38px; border-radius: 50%; background: var(--white); color: var(--ink); box-shadow: 0 8px 24px rgba(0,0,0,.3); }
-  .tt-txt { position: absolute; z-index: 1; left: 14px; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 4px; }
-  .tt-txt time { font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--sand); }
-  .tt-t { font-size: .92rem; font-weight: 500; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .tt-track a { position: relative; display: block; overflow: hidden; aspect-ratio: 3 / 4; border-radius: var(--radius-xl); background: var(--ink); box-shadow: 0 10px 24px -16px rgba(18,18,17,.5); transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+  .tt-track :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease), filter .35s var(--ease); }
+  .tt-hover { position: absolute; z-index: 1; top: 50%; left: 50%; display: grid; place-content: center; width: 58px; height: 58px; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--ink); box-shadow: 0 10px 30px rgba(0,0,0,.35); opacity: 0; transform: translate(-50%, -50%) scale(.85); transition: opacity .3s var(--ease), transform .3s var(--ease); }
+  .tt-hover svg { margin-left: 3px; }
+  .tt-badge { position: absolute; z-index: 1; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px 6px 9px; border-radius: 999px; background: rgba(18,18,17,.62); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #fff; font-size: .74rem; font-weight: 600; letter-spacing: .04em; font-variant-numeric: tabular-nums; line-height: 1; }
+  .tt-track a:hover, .tt-track a:focus-visible { transform: translateY(-4px); box-shadow: 0 20px 34px -20px rgba(18,18,17,.6); }
+  .tt-track a:hover :global(img), .tt-track a:focus-visible :global(img) { transform: scale(1.05); filter: brightness(.82); }
+  .tt-track a:hover .tt-hover, .tt-track a:focus-visible .tt-hover { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .tt-track a:focus-visible { outline: 2px solid var(--sand-strong); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .tt-track a, .tt-track :global(img), .tt-hover { transition: none; } .tt-track a:hover, .tt-track a:focus-visible { transform: none; } }
 </style>
