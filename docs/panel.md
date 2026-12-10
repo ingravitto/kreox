@@ -21,7 +21,7 @@ Repositorio → **Settings → Secrets and variables → Actions**.
 | Nombre | Qué poner |
 |---|---|
 | `PANEL_USERS` | Una línea por persona: `usuario:contraseña` (contraseña de 10 caracteres o más). Ej.: `juan:…` y en otra línea `natalia:…`. Se guardan cifradas en el servidor. |
-| `PANEL_GITHUB_TOKEN` | Token *fine-grained* de GitHub: Settings de tu cuenta → Developer settings → Personal access tokens → Fine-grained → *Generate new token*. Repositorio: solo `ingravitto/kreox`. Permisos: **Contents: Read and write** y **Actions: Read and write**. Caducidad: 1 año (apúntate renovarlo). |
+| `PANEL_GITHUB_TOKEN` | Token *fine-grained* de GitHub: Settings de tu cuenta → Developer settings → Personal access tokens → Fine-grained → *Generate new token*. Repositorio: solo `ingravitto/kreox`. Permisos (bloque *Repositories*, no *Account*): **Contents**, **Actions** y **Secrets**, los tres en *Read and write* (Secrets lo usa TikTok para renovar su acceso). Caducidad: 1 año (apúntate renovarlo). |
 | `GOOGLE_SA_JSON` | (Métricas, opcional) Contenido completo del archivo JSON de la cuenta de servicio de Google. |
 
 ### Variables (pestaña *Variables*)
