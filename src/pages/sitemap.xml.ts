@@ -5,9 +5,10 @@ import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { SITE, NIVELACION, AZULEJOS } from '../data/site';
 import { TILE_PRODUCTS } from '../data/azulejos';
-import { getNoticias, noticiaUrl, getNews, newsUrl } from '../data/noticias';
+import { getNoticias, noticiaUrl, getNews, newsUrl, getNotizie, notiziaUrl } from '../data/noticias';
 import { TILE_PRODUCTS_EN } from '../data/en/tiles';
-import { PATHS, alternates } from '../i18n/routes';
+import { TILE_PRODUCTS_IT } from '../data/it/tiles';
+import { PATHS, LANGS, alternates } from '../i18n/routes';
 
 import piko from '../assets/img/piko-nivelador-suelo-radiante-kreox.png';
 import pikoPlano from '../assets/img/piko-medidas-plano.png';
@@ -51,6 +52,14 @@ const STATIC_EN = [
   E.noticias, E.empresa, E.contacto, E.avisoLegal, E.privacidad, E.cookies,
 ];
 
+// Versione italiana (stesse pagine; /it/grazie/ non si indicizza).
+const I = PATHS.it;
+const STATIC_IT = [
+  I.home, I.nivelacion, I.piko, I.universal, I.recambios, I.lamina, I.calculadora, I.vsTripode, I.faq,
+  I.azulejos, ...TILE_PRODUCTS_IT.map((p) => `${I.azulejos}${p.slug}/`),
+  I.noticias, I.empresa, I.contacto, I.avisoLegal, I.privacidad, I.cookies,
+];
+
 type Img = { src: ImageMetadata; title: string };
 type Vid = { file: string; thumb: ImageMetadata; title: string; description: string; duration: number };
 
@@ -91,6 +100,24 @@ const IMAGES: Record<string, Img[]> = {
     { src: anillaMetal, title: 'Universal metal levelling ring' },
   ],
   [E.lamina]: [{ src: lamina, title: 'Underslab polythene sheet' }],
+  [I.home]: [{ src: hero, title: 'Livellatori KREOX PIKO e Livellatore Universale sul massetto autolivellante' }],
+  [I.nivelacion]: [{ src: pikoSuelo, title: 'Livellatori PIKO su riscaldamento a pavimento con laser' }, { src: estudio, title: 'Livellatori KREOX PIKO e Livellatore Universale' }],
+  [I.piko]: [
+    { src: piko, title: 'PIKO di KREOX, livellatore per massetto autolivellante su riscaldamento a pavimento' },
+    { src: pikoPlano, title: 'Misure del PIKO' },
+    { src: pikoSuelo, title: 'PIKO piantato nel pannello del riscaldamento a pavimento con laser' },
+  ],
+  [I.universal]: [
+    { src: uni, title: 'Livellatore Universale di KREOX per massetti' },
+    { src: uniPlano, title: 'Misure del Livellatore Universale' },
+    { src: uniVertido, title: 'Getto di massetto autolivellante con Livellatori Universali' },
+  ],
+  [I.recambios]: [
+    { src: arandela, title: 'Rondella livellatrice di ricambio' },
+    { src: base, title: 'Base del Livellatore Universale di ricambio' },
+    { src: anillaMetal, title: 'Anello metallico del Livellatore Universale' },
+  ],
+  [I.lamina]: [{ src: lamina, title: 'Telo in polietilene sotto massetto' }],
 };
 
 const REEL: Vid = { file: '/videos/reel-kreox-piko-universal.mp4', thumb: pikoSuelo, title: 'Nivelar un suelo nunca fue tan fácil: PIKO y Nivelador Universal', description: 'Cómo se nivela mortero autonivelante con PIKO en suelo radiante y con Nivelador Universal en recrecidos, en 30 segundos.', duration: 32 };
@@ -105,6 +132,9 @@ const VIDEOS: Record<string, Vid[]> = {
   [E.home]: [{ file: '/videos/hero-niveladores-kreox-v3.mp4', thumb: hero, title: 'KREOX levellers on liquid screed', description: 'KREOX Insulation and Universal Screed Levellers on freshly poured liquid screed.', duration: 10 }],
   [E.piko]: [{ file: '/videos/piko-vertido-suelo-radiante-v2.mp4', thumb: pikoFin, title: 'Insulation Screed Leveller: pouring liquid screed over underfloor heating', description: 'Liquid screed covers the underfloor heating and rises up to the ring of the Insulation Screed Levellers, set with a laser.', duration: 8 }],
   [E.universal]: [{ file: '/videos/universal-vertido-recrecido-v3.mp4', thumb: uniFin, title: 'Universal Screed Leveller: liquid screed on a slab', description: 'Liquid screed flows over the slab between KREOX Universal Screed Levellers.', duration: 10 }],
+  [I.home]: [{ file: '/videos/hero-niveladores-kreox-v3.mp4', thumb: hero, title: 'Livellatori KREOX sul massetto autolivellante', description: 'PIKO e Livellatore Universale di KREOX sul massetto autolivellante appena gettato.', duration: 10 }],
+  [I.piko]: [{ file: '/videos/piko-vertido-suelo-radiante-v2.mp4', thumb: pikoFin, title: 'PIKO: getto di massetto autolivellante sul riscaldamento a pavimento', description: 'Il massetto autolivellante copre il riscaldamento a pavimento e sale fino all’anello dei PIKO, regolato sulla linea del laser.', duration: 8 }],
+  [I.universal]: [{ file: '/videos/universal-vertido-recrecido-v3.mp4', thumb: uniFin, title: 'Livellatore Universale: massetto autolivellante su solaio', description: 'Il massetto autolivellante avanza sul sottofondo tra i Livellatori Universali di KREOX.', duration: 10 }],
 };
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -123,10 +153,11 @@ async function entry(path: string, lastmod?: string) {
       return `<video:video><video:thumbnail_loc>${abs(t.src)}</video:thumbnail_loc><video:title>${esc(v.title)}</video:title><video:description>${esc(v.description)}</video:description><video:content_loc>${abs(v.file)}</video:content_loc><video:duration>${v.duration}</video:duration><video:family_friendly>yes</video:family_friendly></video:video>`;
     }),
   );
-  // hreflang: cada URL declara sus versiones en español e inglés (y x-default = español).
+  // hreflang: cada URL declara sus versiones en cada idioma (y x-default = español).
   const alt = alternates(path);
-  const links = alt.es && alt.en
-    ? ['es', 'en'].map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${abs(alt[l as 'es' | 'en']!)}"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${abs(alt.es)}"/>`
+  const langs = LANGS.filter((l) => alt[l]);
+  const links = langs.length > 1
+    ? langs.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${abs(alt[l]!)}"/>`).join('') + (alt.es ? `<xhtml:link rel="alternate" hreflang="x-default" href="${abs(alt.es)}"/>` : '')
     : '';
   return `<url><loc>${SITE.url}${path}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}${links}${imgs.join('')}${vids.join('')}</url>`;
 }
@@ -134,11 +165,14 @@ async function entry(path: string, lastmod?: string) {
 export const GET: APIRoute = async () => {
   const noticias = await getNoticias();
   const news = await getNews();
+  const notizie = await getNotizie();
   const urls = [
     ...(await Promise.all(STATIC.map((u) => entry(u)))),
     ...(await Promise.all(noticias.map((n) => entry(noticiaUrl(n), (n.data.updated ?? n.data.date).toISOString().slice(0, 10))))),
     ...(await Promise.all(STATIC_EN.map((u) => entry(u)))),
     ...(await Promise.all(news.map((n) => entry(newsUrl(n), (n.data.updated ?? n.data.date).toISOString().slice(0, 10))))),
+    ...(await Promise.all(STATIC_IT.map((u) => entry(u)))),
+    ...(await Promise.all(notizie.map((n) => entry(notiziaUrl(n), (n.data.updated ?? n.data.date).toISOString().slice(0, 10))))),
   ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`;
   return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });

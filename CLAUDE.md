@@ -28,10 +28,18 @@ Archivo Markdown nuevo en `src/content/noticias/<slug>.md` con este frontmatter:
 - **Nombres de producto en inglés:** el PIKO se llama **"Insulation Screed Leveller"** y el Nivelador Universal **"Universal Screed Leveller"** (en frases sucesivas: "the insulation leveller" / "the universal leveller"). "PIKO" y "Nivelador Universal" solo se usan en español y como `alternateName` del schema (y en el aviso legal, como marcas). Kalzo, Kuña y Alikates no se traducen. Textos compartidos: claves `prodPiko` / `prodUni` de `src/i18n/ui.ts`.
 - Rutas: /en/screed-levellers/ (insulation-screed-leveller, universal-screed-leveller, spare-parts, calculator, screed-leveller-vs-metal-tripod, underslab-polythene-sheet) y /en/tile-levelling-system/.
 - Al cambiar palabras en inglés, no tocar CSS, JS, identificadores ni nombres de archivo (p. ej. `color`, `center`, `piko-nuevo-color.jpg`).
-- El idioma sale de la URL (`/en/…`). Textos de interfaz compartidos: `src/i18n/ui.ts` (`useT(Astro.url)` devuelve `lang`, `t()` y las rutas `P`). Rutas ES↔EN: `src/i18n/routes.ts` (alimenta hreflang, selector de idioma y sitemap). Página nueva con versión inglesa = añadir su pareja ahí.
+- El idioma sale de la URL (`/en/…`, `/it/…`). Textos de interfaz compartidos: `src/i18n/ui.ts` (`useT(Astro.url)` devuelve `lang`, `t()` y las rutas `P`). Rutas ES↔EN: `src/i18n/routes.ts` (alimenta hreflang, selector de idioma y sitemap). Página nueva con versión inglesa = añadir su pareja ahí.
 - Datos en inglés: `src/data/en/` (FAQ, azulejos) y `NAV_EN`; WhatsApp en inglés con `waTarifa(interes, 'en')` y `waInfo('en')`.
 - Portada, contacto y FAQ son vistas compartidas (`src/views/`) con los textos de los dos idiomas; el resto de páginas inglesas están en `src/pages/en/`. Si cambia un texto o dato en español, actualizar también el inglés.
 - Noticias en inglés: colección `news` (`src/content/news/`); su pareja española se declara en `NEWS_PAIRS` de `src/i18n/routes.ts`.
+
+## Versión en italiano (/it/)
+- **Italiano de Italia** (it-IT), con "tu" y el vocabulario del oficio: "massetto autolivellante" (cementizio / in anidrite), "riscaldamento a pavimento", "pannello isolante", "massetto su solaio" (recrecido), "solaio", "sottofondo", "quota" (cota), "getto" (vertido), "anello", "rondella", "treppiedi in acciaio" (trípodes/arañas), "laser con ricevitore", "dislivelli", "scatola", "pz". "Tirar el láser" = **"prendere la quota col laser"**.
+- **Nombres de producto:** "PIKO" se queda igual y el Nivelador Universal es **"Livellatore Universale"** (claves `prodPiko` / `prodUni` de `ui.ts`). Kalzo, Kuña y Alikates no se traducen (Kalzo distanziatore, Kuña cuneo livellante, Kuña antimacchia, Alikates pinza).
+- Rutas en `PATHS.it` (`src/i18n/routes.ts`): /it/livellatori-massetto/ (piko, livellatore-universale, ricambi, telo-polietilene-sotto-massetto, calcolatore, treppiedi-per-massetto), /it/sistema-livellante-piastrelle/, /it/notizie/, /it/azienda/, /it/contatti/, /it/domande-frequenti/.
+- Datos en italiano: `src/data/it/` (FAQ, azulejos), `NAV_IT` y `WA_MSG.it` en `site.ts`. Los componentes eligen el texto con `{ es, en, it }[lang]`; no volver a ternarios `lang === 'en' ? … : …`.
+- Noticias en italiano: colección `notizie` (`src/content/notizie/`), solo las guías de nivelación; su pareja española se declara en `NOTIZIE_PAIRS` de `routes.ts`.
+- Si cambia un texto o dato en español, actualizar también el inglés y el italiano.
 
 ## Panel (/panel/) y Analytics
 - El panel (PHP, `public/panel/`) guarda cambios en `main` y lanza el despliegue. Guía: `docs/panel.md`.

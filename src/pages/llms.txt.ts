@@ -1,8 +1,9 @@
 import type { APIRoute } from 'astro';
 import { SITE, NIVELACION, AZULEJOS, PRODUCTOS, M2_POR_NIVELADOR } from '../data/site';
 import { TILE_PRODUCTS } from '../data/azulejos';
-import { getNoticias, noticiaUrl, getNews, newsUrl } from '../data/noticias';
+import { getNoticias, noticiaUrl, getNews, newsUrl, getNotizie, notiziaUrl } from '../data/noticias';
 import { TILE_PRODUCTS_EN } from '../data/en/tiles';
+import { TILE_PRODUCTS_IT } from '../data/it/tiles';
 import { PATHS } from '../i18n/routes';
 
 // Resumen para asistentes de IA (https://llmstxt.org). Se regenera en cada build con los datos actuales.
@@ -13,6 +14,8 @@ export const GET: APIRoute = async () => {
   const noticias = (await getNoticias()).filter((n) => n.data.category === 'nivelacion');
   const news = await getNews();
   const E = PATHS.en;
+  const I = PATHS.it;
+  const notizie = await getNotizie();
   const txt = `# KREOX
 
 > Fabricante español (${SITE.address.city}, ${SITE.address.region}) de sistemas de nivelación para mortero autonivelante y de soluciones para la colocación de azulejos. Especialistas en productos para aplicadores de mortero autonivelante (${SITE.legalName}). Productos diseñados y fabricados en España; niveladores patentados.
@@ -57,6 +60,19 @@ ${noticias.map((n) => `- [${n.data.title}](${U}${noticiaUrl(n)}) (${n.data.date.
 - Tile levelling system: ${TILE_PRODUCTS_EN.map((p) => `[${p.name}](${U}${E.azulejos}${p.slug}/)`).join(' · ')}
 ${news.map((n) => `- [${n.data.title}](${U}${newsUrl(n)}) (${n.data.date.toISOString().slice(0, 10)})`).join('\n')}
 - [Company](${U}${E.empresa}) · [Contact](${U}${E.contacto}). Sales contact is via WhatsApp (${SITE.whatsappDisplay}). Export: ${SITE.emailExport}
+
+## Italiano
+
+> Produttore spagnolo (${SITE.address.city}, ${SITE.address.region}) di livellatori per massetto autolivellante e di un sistema livellante per piastrelle (${SITE.legalName}). Progettati e prodotti in Spagna; livellatori brevettati. Pagine in italiano: ${U}${I.home}
+
+- [PIKO](${U}${I.piko}): livellatore che si pianta nel pannello isolante del riscaldamento a pavimento; segna la quota del massetto autolivellante con un anello regolabile col laser (normale o con ricevitore). Sostituisce il treppiede in acciaio: circa ${P.pesoG} g contro ~1 kg, non arrugginisce, riutilizzabile. Scatola da ${P.caja}.
+- [Livellatore Universale](${U}${I.universal}) (Nivelador Universal in Spagna): livellatore con base piatta rinforzata per massetti su qualsiasi fondo. Circa ${N.pesoG} g, regolabile col laser, riutilizzabile, con ricambi. Scatola da ${N.caja}.
+- Massetti: autolivellante cementizio e in anidrite.
+- Densità consigliata: circa 1 livellatore per m² (100 m² ≈ ${Math.ceil(100 / M2_POR_NIVELADOR)} livellatori).
+- [Ricambi](${U}${I.recambios}) · [Calcolatore](${U}${I.calculadora}) · [Treppiedi per massetto: l’alternativa](${U}${I.vsTripode}) · [Livellatori per massetto](${U}${I.nivelacion}) · [Domande frequenti](${U}${I.faq})
+- Sistema livellante per piastrelle: ${TILE_PRODUCTS_IT.map((p) => `[${p.name}](${U}${I.azulejos}${p.slug}/)`).join(' · ')}
+${notizie.map((n) => `- [${n.data.title}](${U}${notiziaUrl(n)}) (${n.data.date.toISOString().slice(0, 10)})`).join('\n')}
+- [Azienda](${U}${I.empresa}) · [Contatti](${U}${I.contacto}). Il contatto commerciale è su WhatsApp (${SITE.whatsappDisplay}). Export: ${SITE.emailExport}
 `;
   return new Response(txt, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };
