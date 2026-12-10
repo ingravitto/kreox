@@ -10,4 +10,4 @@ imageAlt: 'Instalación de pavimento con Kalzos rojos y Kuñas Antimanchas blanc
 
 Hoy hemos instalado revestimientos y pavimentos con nuestro [Kalzo](/colocacion-azulejos/kalzo-separador/) y la [Kuña Antimanchas](/colocacion-azulejos/kuna-antimanchas/).
 
-El Kalzo facilita y garantiza la colocación de baldosas cerámicas, y la Kuña Antimanchas evita marcas no deseadas en la superficie. La jornada nos permitió comprobar de nuevo su facilidad de uso y sus resultados, tanto en revestimiento como en pavimento.
+El Kalzo deja las baldosas sin cejas y la Kuña Antimanchas no deja marcas en la pieza. Volvimos a comprobar lo fácil que es trabajar con ellos, en pared y en suelo.

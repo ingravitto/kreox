@@ -8,8 +8,8 @@ image: ../../assets/img/noticias/rotura-perfecta-kalzo.jpg
 imageAlt: 'Kalzos rojos con kuñas blancas en la junta entre dos baldosas de gran formato'
 ---
 
-En construcción, la precisión y la eficiencia son cruciales. Los sistemas de nivelación de baldosas KREOX están diseñados para una **rotura perfecta sin dejar sobrantes**.
+El sistema de nivelación de baldosas de KREOX está pensado para que **rompa limpio y sin dejar sobrantes**.
 
-Con ellos, la colocación y retirada son más simples y rápidas: su diseño permite manipularlos con facilidad, incluso sin herramientas adicionales, lo que ahorra tiempo en obra.
+Se pone y se quita rápido, incluso sin herramientas. En obra eso es tiempo que ganas.
 
-La rotura limpia, sin residuos, mejora el acabado y reduce el tiempo de limpieza antes del siguiente paso. Descubre el [Kalzo Separador](/colocacion-azulejos/kalzo-separador/).
+Si rompe limpio, la junta queda mejor y limpias menos antes del siguiente paso. Mira el [Kalzo Separador](/colocacion-azulejos/kalzo-separador/).

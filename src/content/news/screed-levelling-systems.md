@@ -1,7 +1,7 @@
 ---
 seoTitle: 'Screed levelling systems: a guide | KREOX'
-title: 'Screed levelling systems: professional precision and efficiency with KREOX'
-description: 'What a screed levelling system is, why to use professional levellers and what the KREOX Insulation and Universal Screed Levellers bring to the job.'
+title: 'Screed levelling systems: what they are and which one to use'
+description: 'What a screed levelling system is, what it does and when to use the Insulation Screed Leveller (UFH) or the Universal Screed Leveller (screeds on a slab).'
 date: 2026-03-11
 category: nivelacion
 products: [piko, universal, recambios]
@@ -9,57 +9,54 @@ image: ../../assets/img/noticias/sistemas-nivelacion-piko-universal-patentado.jp
 imageAlt: 'KREOX Insulation and Universal Screed Levellers in blue with lime green rings and the patented product seal'
 faq:
   - q: 'What is a screed levelling system?'
-    a: 'Tools that precisely control the height, thickness and spread of the screed during floor installation, to obtain perfectly level surfaces.'
+    a: 'Levellers spread across the floor before the pour. Each one has a ring you set to the laser, and it shows how high the screed goes.'
   - q: 'Where are they used?'
-    a: 'In underfloor heating, floor screeds, levelling before applying floor finishes, technical and industrial floors, and refurbishment and new-build projects.'
+    a: 'Over underfloor heating, for screeds on a slab, to level before the final floor finish, on technical and industrial floors, and in both new builds and refurbishments.'
 ---
 
-**A screed levelling system is a set of tools that precisely control the height, thickness and spread of the screed while a floor is installed, so the surface comes out perfectly level.** KREOX makes two of them in Spain: the [Insulation Screed Leveller](/en/screed-levellers/insulation-screed-leveller/) for underfloor heating and the [Universal Screed Leveller](/en/screed-levellers/universal-screed-leveller/) for screeds on any surface.
+**A screed levelling system is a set of levellers spread across the floor before the pour.** Each leveller has a ring. You shoot the laser, move the ring up or down to the line and pour the screed up to it. That way you always know where to stop, and the whole floor ends up at the same datum.
 
-Applying **liquid screed** has become one of the most widely used solutions in modern construction to achieve perfectly level surfaces. However, to achieve **precise, even levelling** it is essential to use specific tools that control the height and thickness of the material during installation.
+Liquid screed flows on its own, but it does not know what height to stop at. Without reference points it is easy to come up short in one area and go over in another. The levellers give you that reference, point by point.
 
-**Screed levelling systems** make work on site more precise, faster and safer: they guarantee an even surface, reduce errors during application and optimise material use.
+## Where they are used
 
-## What a screed levelling system is
+- **Underfloor heating (UFH)**, over the insulation board.
+- **Screeds** on a slab, subfloor or old floor.
+- Levelling before the final floor finish.
+- Technical and industrial floors.
+- New builds and refurbishments.
 
-They are tools designed to precisely control the height, thickness and spread of the screed during floor installation. They are used especially in:
+## What you get
 
-- **Underfloor heating** installations
-- Floor screeds
-- Levelling surfaces before applying floor finishes
-- Technical and industrial floors
-- Refurbishment and new-build projects
+- **You know the datum at every point:** the ring shows it.
+- **A faster pour:** no measuring as you go.
+- **The right amount of screed:** no more, no less.
+- **A flat floor:** important under UFH or a technical floor finish.
 
-## Why use professional levellers
+## Which leveller to use
 
-Liquid screed flows and levels naturally, but without a control system the thickness can vary or irregularities can appear. Levellers bring:
+### Insulation Screed Leveller, over underfloor heating
 
-- **More precision:** the height of the screed is set exactly.
-- **More speed:** clear reference points during pouring.
-- **Less wasted material:** no excess or shortfall of screed.
-- **Professional results:** an even surface, key in technical floors and underfloor heating.
-
-## KREOX levelling solutions
-
-### Insulation Screed Leveller for underfloor heating
-
-The [Insulation Screed Leveller](/en/screed-levellers/insulation-screed-leveller/) is designed for installations over **underfloor heating** insulation boards: it is quick to install, adjusts the height precisely and stays stable during pouring.
+The [Insulation Screed Leveller](/en/screed-levellers/insulation-screed-leveller/) is pushed into the **underfloor heating** insulation board. It goes in in seconds and does not move during the pour.
 
 ![KREOX Insulation Screed Leveller in blue with the high-visibility lime green ring and the patented product seal](../../assets/img/noticias/piko-nuevo-color.jpg)
 
-### Universal Screed Leveller for screeds
+### Universal Screed Leveller, for screeds on a slab
 
-The [Universal Screed Leveller](/en/screed-levellers/universal-screed-leveller/) is a versatile solution for screeds: a base optimised for more stability, precise adjustment, high resistance to continuous use and compatibility with different types of surface.
+The [Universal Screed Leveller](/en/screed-levellers/universal-screed-leveller/) has a flat, reinforced base. It sits on a slab, subfloor or old floor, with no legs to seat.
 
 ![KREOX Universal Screed Leveller in blue with high-visibility lime green base and ring](../../assets/img/noticias/nivelador-universal-nuevo-color.jpg)
 
-## Continuous innovation
+Not sure how many you need? Allow roughly **one per m²**, or use the [leveller calculator](/en/screed-levellers/calculator/).
 
-- **New ring with fibre additive:** more resistance to continuous use, less wear in contact with the screed, firmer adjustment and a longer service life. Its new colour improves visibility on site.
-- **Reinforced base on the Universal Screed Leveller:** harder, better behaviour during setting and safer removal of the system.
+## What we have improved
 
-All these improvements were **tested in real site conditions** before launch.
+- **Ring with fibre:** lasts more jobs, wears less in the screed and holds the height better. Its lime green colour stands out on site.
+- **Reinforced base on the Universal Screed Leveller:** harder, and safer to remove once the screed has set.
+- **Zinc-plated metal ring on the Universal:** now silver and protected against rust.
 
-## Spare parts to extend the life of the system
+Every improvement is tested on real jobs before it goes on sale.
 
-KREOX offers [spare parts](/en/screed-levellers/spare-parts/) to replace only the parts that wear out: adjustment rings, universal leveller bases and metal rings. This extends the service life of the system without replacing all the equipment.
+## Spare parts
+
+If a part wears out, you do not need a whole new leveller. There are [spare parts](/en/screed-levellers/spare-parts/) for the levelling washer, the Universal base and its metal ring.

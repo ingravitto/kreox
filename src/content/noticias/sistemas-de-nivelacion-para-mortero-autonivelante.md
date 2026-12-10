@@ -1,7 +1,7 @@
 ---
 seoTitle: 'Sistemas de nivelación para mortero autonivelante: guía'
-title: 'Sistemas de nivelación para mortero autonivelante: precisión y eficiencia profesional con KREOX'
-description: 'Qué es un sistema de nivelación para mortero autonivelante, por qué usar niveladores profesionales y qué aportan PIKO y el Nivelador Universal de KREOX.'
+title: 'Sistemas de nivelación para mortero autonivelante: qué son y cuál usar'
+description: 'Qué es un sistema de nivelación para mortero autonivelante, para qué sirve y cuándo usar el PIKO (suelo radiante) o el Nivelador Universal (recrecidos).'
 date: 2026-03-11
 category: nivelacion
 products: [piko, universal, recambios]
@@ -9,55 +9,54 @@ image: ../../assets/img/noticias/sistemas-nivelacion-piko-universal-patentado.jp
 imageAlt: 'Niveladores PIKO y Nivelador Universal de KREOX en azul con anillas verde lima y el sello de producto patentado'
 faq:
   - q: '¿Qué es un sistema de nivelación para mortero autonivelante?'
-    a: 'Son herramientas que controlan con precisión la altura, el espesor y la distribución del mortero durante la instalación de pavimentos, para obtener superficies perfectamente niveladas.'
-  - q: '¿Dónde se utilizan?'
-    a: 'En suelo radiante, recrecidos de pavimentos, nivelación antes de revestir, pavimentos técnicos e industriales y obras de rehabilitación y obra nueva.'
+    a: 'Son niveladores que se reparten por el suelo antes del vertido. Cada uno lleva una anilla que se ajusta al láser y marca hasta dónde llega el mortero.'
+  - q: '¿Dónde se usan?'
+    a: 'En suelo radiante, en recrecidos, para nivelar antes de poner el pavimento final, en pavimentos técnicos e industriales, y tanto en obra nueva como en rehabilitación.'
 ---
 
-La aplicación de **mortero autonivelante** se ha convertido en una de las soluciones más utilizadas en la construcción moderna para conseguir superficies perfectamente niveladas. Sin embargo, para lograr una **nivelación precisa y homogénea** es fundamental utilizar herramientas específicas que permitan controlar la altura y el espesor del material durante su instalación.
+**Un sistema de nivelación para mortero autonivelante es un conjunto de niveladores que se reparten por el suelo antes del vertido.** Cada nivelador lleva una anilla. Tiras el láser, subes o bajas la anilla hasta la línea y viertes el mortero hasta ella. Así sabes en todo momento hasta dónde llegar y el suelo queda a la misma cota en toda la superficie.
 
-Los **sistemas de nivelación para mortero autonivelante** permiten trabajar con más precisión, rapidez y seguridad en obra: garantizan una superficie uniforme, reducen errores durante la aplicación y optimizan el consumo de material.
+El mortero autonivelante corre solo, pero no sabe a qué altura parar. Sin puntos de referencia es fácil quedarse corto en una zona y pasarse en otra. Los niveladores te dan esa referencia punto a punto.
 
-## Qué es un sistema de nivelación para mortero autonivelante
+## Dónde se usan
 
-Son herramientas diseñadas para controlar con precisión la altura, el espesor y la distribución del mortero durante la instalación de pavimentos. Se utilizan especialmente en:
+- **Suelo radiante**, sobre la placa de aislamiento.
+- **Recrecidos** sobre forjado, solera o un suelo antiguo.
+- Para nivelar antes de poner el pavimento final.
+- Pavimentos técnicos e industriales.
+- Obra nueva y rehabilitación.
 
-- Instalaciones de **suelo radiante**
-- Recrecidos de pavimentos
-- Nivelación de superficies antes de revestimientos
-- Pavimentos técnicos e industriales
-- Obras de rehabilitación y obra nueva
+## Qué ganas con ellos
 
-## Por qué usar niveladores profesionales
+- **Sabes la cota en cada punto:** la anilla te la marca.
+- **Vas más rápido en el vertido:** no tienes que medir sobre la marcha.
+- **Gastas el mortero justo:** ni te pasas ni te quedas corto.
+- **El suelo queda plano:** importante si va a llevar suelo radiante o un pavimento técnico.
 
-El mortero autonivelante fluye y se nivela de forma natural, pero sin un sistema de control pueden aparecer desviaciones en el espesor o irregularidades. Los niveladores aportan:
+## Qué nivelador usar
 
-- **Más precisión:** la altura del mortero se ajusta con exactitud.
-- **Más rapidez:** puntos de referencia claros durante el vertido.
-- **Menos material desperdiciado:** se evitan excesos o faltas de mortero.
-- **Resultados profesionales:** superficie uniforme, clave en pavimentos técnicos y suelo radiante.
+### PIKO, si hay suelo radiante
 
-## Soluciones de nivelación KREOX
-
-### PIKO para suelo radiante
-
-El [PIKO](/nivelacion-mortero-autonivelante/piko/) está diseñado para instalaciones sobre placas de aislamiento de **suelo radiante**: se instala rápido, regula la altura con precisión y se mantiene estable durante el vertido.
+El [PIKO](/nivelacion-mortero-autonivelante/piko/) se clava en la placa de aislamiento del **suelo radiante**. Se pone en segundos y no se mueve durante el vertido.
 
 ![PIKO de KREOX en azul con la anilla verde lima de alta visibilidad y el sello de producto patentado](../../assets/img/noticias/piko-nuevo-color.jpg)
 
-### Nivelador Universal para recrecidos
+### Nivelador Universal, si es un recrecido
 
-El [Nivelador Universal](/nivelacion-mortero-autonivelante/nivelador-universal/) es una solución versátil para recrecidos: base optimizada para más estabilidad, regulación precisa, alta resistencia al uso continuo y compatibilidad con distintos tipos de superficie.
+El [Nivelador Universal](/nivelacion-mortero-autonivelante/nivelador-universal/) tiene una base plana y reforzada. Se apoya sobre forjado, solera o un suelo antiguo, sin patas que asentar.
 
 ![Nivelador Universal de KREOX en azul con base y anilla verde lima de alta visibilidad](../../assets/img/noticias/nivelador-universal-nuevo-color.jpg)
 
-## Innovación continua
+¿No sabes cuántos te hacen falta? Calcula aproximadamente **uno por m²** o usa la [calculadora de niveladores](/nivelacion-mortero-autonivelante/calculadora/).
 
-- **Nueva anilla con aditivo de fibra:** más resistencia al uso continuo, menos desgaste en contacto con el mortero, regulación más firme y mayor vida útil. Su nuevo color mejora la visibilidad en obra.
-- **Base reforzada del Nivelador Universal:** más dureza, mejor comportamiento durante el fraguado y más seguridad al retirar el sistema.
+## Lo que hemos mejorado
 
-Todas estas mejoras se han **probado en condiciones reales de obra** antes de su lanzamiento.
+- **Anilla con fibra:** aguanta más obras, se gasta menos con el mortero y sujeta mejor la altura. Su color verde lima se ve bien en obra.
+- **Base reforzada del Nivelador Universal:** más dura y más segura al retirarla después del fraguado.
+- **Anilla metálica zincada del Universal:** ahora en color plata y protegida contra el óxido.
 
-## Recambios para alargar la vida del sistema
+Todas las mejoras se prueban en obra real antes de sacarlas.
 
-KREOX ofrece [recambios](/nivelacion-mortero-autonivelante/recambios/) para sustituir solo las piezas que se desgastan: anillas de regulación, bases del nivelador universal y anillas metálicas. Así se alarga la vida útil del sistema sin cambiar todo el equipo.
+## Recambios
+
+Si una pieza se gasta, no hace falta cambiar el nivelador entero. Hay [recambios](/nivelacion-mortero-autonivelante/recambios/) de la arandela niveladora, de la base del Universal y de su anilla metálica.
