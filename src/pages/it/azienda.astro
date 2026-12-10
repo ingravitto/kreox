@@ -7,7 +7,8 @@ import Base from '../../layouts/Base.astro';
 import CtaContacto from '../../components/CtaContacto.astro';
 import { SITE, waInfo } from '../../data/site';
 import { PATHS } from '../../i18n/routes';
-import imgFabrica from '../../assets/img/hero-productos-kreox.jpg';
+import imgFabrica from '../../assets/img/planta-kreox-inyectoras.jpg';
+import GaleriaPlanta from '../../components/GaleriaPlanta.astro';
 import SelloPatentado from '../../components/SelloPatentado.astro';
 import EneIcon from '../../components/EneIcon.astro';
 
@@ -37,9 +38,10 @@ const R = PATHS.it;
         <p class="lead">Progettiamo e produciamo in Spagna il <a class="link" href={R.piko}>PIKO</a>, il <a class="link" href={R.universal}>Livellatore Universale</a> e il <a class="link" href={R.azulejos}>sistema livellante per piastrelle</a> Kalzo, Kuña e Alikates.</p>
         <p class="muted">Titolare del marchio: {SITE.legalName}</p>
       </div>
-      <Image src={imgFabrica} alt="Gamma di prodotti KREOX: PIKO, Livellatore Universale, Kalzo e Kuñas" widths={[600, 1100]} sizes="(min-width: 960px) 520px, 92vw" class="photo" />
+      <Image src={imgFabrica} alt="Stabilimento KREOX con presse a iniezione per plastica e un tecnico in camice bianco" widths={[600, 1100]} sizes="(min-width: 960px) 520px, 92vw" class="photo" />
     </div>
   </section>
+  <GaleriaPlanta />
   <section class="section section--paper">
     <div class="container">
       <div class="section-head"><h2>Cosa vuol dire essere produttori</h2></div>
@@ -70,7 +72,6 @@ const R = PATHS.it;
         <span class="eyebrow">Come lavoriamo</span>
         <h2>Dallo stampo al cantiere, senza intermediari</h2>
         <p>Progettiamo, produciamo e spediamo noi i livellatori KREOX e il sistema livellante per piastrelle. Gestiamo noi tutta la distribuzione: gli ordini partono direttamente dalla fabbrica e per l’export c’è un contatto dedicato.</p>
-        <p class="muted">KREOX è socia di AIMPLAS, AIJU e IBIAE.</p>
       </div>
       <address class="card place">
         <strong>{SITE.legalName}</strong>

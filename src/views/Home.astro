@@ -4,16 +4,11 @@ import Base from '../layouts/Base.astro';
 import Steps from '../components/Steps.astro';
 import Marquee from '../components/Marquee.astro';
 import WeightBars from '../components/WeightBars.astro';
-import NoticiaCard from '../components/NoticiaCard.astro';
 import CtaContacto from '../components/CtaContacto.astro';
 import TikTokCarrusel from '../components/TikTokCarrusel.astro';
 import ProcesoFabrica from '../components/ProcesoFabrica.astro';
 import AutoVideo from '../components/AutoVideo.astro';
 import { PRODUCTOS, M2_POR_NIVELADOR, waConsulta } from '../data/site';
-import { TILE_PRODUCTS } from '../data/azulejos';
-import { TILE_PRODUCTS_EN } from '../data/en/tiles';
-import { TILE_PRODUCTS_IT } from '../data/it/tiles';
-import { getNoticias, getNews, getNotizie } from '../data/noticias';
 import { useT } from '../i18n/ui';
 
 import imgHero from '../assets/img/hf-hero-video-poster.jpg';
@@ -22,15 +17,11 @@ import imgUni from '../assets/img/nivelador-universal-recrecido-kreox.png';
 import imgArandela from '../assets/img/arandela-niveladora-recambio.png';
 import imgBase from '../assets/img/base-niveladora-universal-recambio.png';
 import imgAnilla from '../assets/img/anilla-metalica-niveladora-universal.png';
-import imgLineas from '../assets/img/lineas-azulejos.jpg';
 import imgFabrica from '../assets/img/fabrica-kreox-video-poster.jpg';
 import imgHow from '../assets/img/hf-piko-laser-anilla-noche.jpg';
 
 // Portada compartida por / (español) y /en/ (inglés): mismo diseño, textos de T según el idioma de la URL.
 const { lang, P } = useT(Astro.url);
-const tiles = { es: TILE_PRODUCTS, en: TILE_PRODUCTS_EN, it: TILE_PRODUCTS_IT }[lang].map((p) => ({ ...p, href: `${P.azulejos}${p.slug}/` }));
-const posts = lang === 'en' ? await getNews() : lang === 'it' ? await getNotizie() : await getNoticias();
-const destacadas = [...posts.filter((n) => n.data.category === 'nivelacion'), ...posts.filter((n) => n.data.category !== 'nivelacion')].slice(0, 3);
 
 const T = {
   en: {
@@ -65,13 +56,11 @@ const T = {
       reelAria: 'Video: how a floor is levelled with KREOX screed levellers', noVideo: 'Your browser cannot play this video.', download: 'Download it here', pause: 'Pause video', sound: 'Turn sound on',
       reelCap: 'How a floor is levelled, in 30 seconds',
       see: 'See', nPiko: 'Insulation Screed Leveller', nUni: 'Universal Screed Leveller', heroUni: 'Universal leveller', chipPiko: 'Insulation', chipUni: 'Universal',
-      tilesEyebrow: 'We also make', tilesTitle: 'A tile levelling system', tilesAll: 'See the tile range',
       heroEyebrow: 'Specialist manufacturers of screed levellers',
       coEyebrow: 'Who we are', coTitle: 'Specialists in products for liquid screed applicators',
       coLead: 'Everything we make is for the people who lay liquid screed. We design and make the Insulation Screed Leveller (UFH) and the Universal Screed Leveller (screeds) in Spain. We sell them to you direct from the factory, with spare parts by the piece.',
       coGen: 'Patented levellers', coSpain: 'Made in Spain', coRecycled: 'Recycled material', coMeet: 'About us',
       fabAlt: 'KREOX factory: injection moulding machines with robot, freshly made Kalzos and packing', fabCap: 'Our own factory in Spain',
-      newsEyebrow: 'News', newsTitle: 'The latest from KREOX', newsAll: 'All news',
     },
   it: {
       title: 'Livellatori per massetto autolivellante senza treppiedi | KREOX',
@@ -105,13 +94,11 @@ const T = {
       reelAria: 'Video: come si livella un pavimento con PIKO e Livellatore Universale', noVideo: 'Il tuo browser non riesce a riprodurre il video.', download: 'Scaricalo qui', pause: 'Metti in pausa il video', sound: 'Attiva l’audio',
       reelCap: 'Come si livella un pavimento, in 30 secondi',
       see: 'Vedi', nPiko: 'PIKO', nUni: 'Livellatore Universale', heroUni: 'Livellatore Universale', chipPiko: 'PIKO', chipUni: 'Universale',
-      tilesEyebrow: 'Produciamo anche', tilesTitle: 'Sistema livellante per piastrelle', tilesAll: 'Vedi la gamma per piastrelle',
       heroEyebrow: 'Produttori di livellatori per autolivellante',
       coEyebrow: 'Chi siamo', coTitle: 'Specialisti in prodotti per chi posa l’autolivellante',
       coLead: 'Tutto quello che facciamo è per chi posa il massetto autolivellante. Progettiamo e produciamo in Spagna il PIKO (riscaldamento a pavimento) e il Livellatore Universale (massetti su solaio). Te li vendiamo direttamente dalla fabbrica, con ricambi per singolo pezzo.',
       coGen: 'Livellatori brevettati', coSpain: 'Fatto in Spagna', coRecycled: 'Materiale riciclato', coMeet: 'Chi siamo',
       fabAlt: 'Stabilimento KREOX: presse a iniezione con robot, Kalzo appena prodotti e confezionamento', fabCap: 'Il nostro stabilimento',
-      newsEyebrow: 'Notizie', newsTitle: 'Le ultime da KREOX', newsAll: 'Tutte le notizie',
     },
   es: {
       title: 'KREOX · Niveladores de mortero autonivelante sin trípodes',
@@ -145,13 +132,11 @@ const T = {
       reelAria: 'Vídeo: cómo se nivela un suelo con PIKO y Nivelador Universal', noVideo: 'Tu navegador no puede reproducir el vídeo.', download: 'Descárgalo aquí', pause: 'Pausar vídeo', sound: 'Activar sonido',
       reelCap: 'Cómo se nivela un suelo, en 30 segundos',
       see: 'Ver', nPiko: 'PIKO', nUni: 'Nivelador Universal', heroUni: 'Nivelador Universal', chipPiko: 'PIKO', chipUni: 'Universal',
-      tilesEyebrow: 'También fabricamos', tilesTitle: 'Sistema de nivelación de azulejos', tilesAll: 'Ver la gama de azulejos',
       heroEyebrow: 'Fabricantes de niveladores para autonivelante',
       coEyebrow: 'Quiénes somos', coTitle: 'Especialistas en productos para aplicadores de autonivelante',
       coLead: 'Todo lo que hacemos es para quien aplica mortero autonivelante. Diseñamos y fabricamos en España el PIKO (suelo radiante) y el Nivelador Universal (recrecidos). Te los vendemos directos de fábrica, con recambios por pieza.',
       coGen: 'Niveladores patentados', coSpain: 'Hecho en España', coRecycled: 'Material reciclado', coMeet: 'Conócenos',
       fabAlt: 'Planta de fabricación de KREOX: máquinas de inyección con robot, Kalzos recién fabricados y envasado', fabCap: 'Nuestra propia planta de fabricación',
-      newsEyebrow: 'Noticias', newsTitle: 'Lo último de KREOX', newsAll: 'Todas las noticias',
     },
 }[lang];
 
@@ -286,31 +271,6 @@ const T = {
     </div>
   </section>
 
-
-
-  <!-- AZULEJOS -->
-  <section class="tiles section section--paper">
-    <Image src={imgLineas} alt="" widths={[960]} sizes="60vw" class="lineart" />
-    <div class="container rel">
-      <div class="head-row">
-        <div class="section-head" data-reveal>
-          <span class="eyebrow">{T.tilesEyebrow}</span>
-          <h2>{T.tilesTitle}</h2>
-        </div>
-        <a class="btn btn--ghost side" href={P.azulejos} data-reveal>{T.tilesAll}</a>
-      </div>
-      <div class="grid grid-4">
-        {tiles.map((p, i) => (
-          <a class="tile" href={p.href} data-reveal style={`--d:${i * 0.08}s`}>
-            <div class="tile-img"><Image src={p.img} alt={p.alt} widths={[300, 600]} sizes="(min-width: 960px) 280px, 45vw" /></div>
-            <h3>{p.name}</h3>
-            <span class="arrow-link">{T.see}</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <!-- EMPRESA -->
   <section class="section section--graphite grain">
     <div class="container split">
@@ -335,20 +295,6 @@ const T = {
 
   <!-- TIKTOK (se actualiza solo cada día; oculto si no hay vídeos) -->
   <TikTokCarrusel tone="paper" />
-
-  <!-- NOTICIAS -->
-  <section class="section">
-    <div class="container">
-      <div class="head-row">
-        <div class="section-head" data-reveal>
-          <span class="eyebrow">{T.newsEyebrow}</span>
-          <h2>{T.newsTitle}</h2>
-        </div>
-        <a class="btn btn--ghost side" href={P.noticias} data-reveal>{T.newsAll}</a>
-      </div>
-      <div class="grid grid-3">{destacadas.map((n) => <NoticiaCard n={n} />)}</div>
-    </div>
-  </section>
 
   <CtaContacto tema="home" interes="general" />
 </Base>
@@ -431,15 +377,6 @@ const T = {
   .how-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .45; }
   .how-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,18,17,.9), rgba(18,18,17,.7) 50%, rgba(18,18,17,.95)); }
 
-  /* Azulejos */
-  .tiles { overflow: hidden; }
-  @media (max-width: 759px) { .tiles .grid-4 { grid-template-columns: 1fr 1fr; gap: 14px; } .tiles .tile h3 { font-size: 1rem; } }
-  .lineart { position: absolute; right: -8%; top: 4%; width: min(60vw, 820px); opacity: .5; mix-blend-mode: multiply; pointer-events: none; }
-  .tile { display: block; text-decoration: none; }
-  .tile-img { border-radius: var(--radius); overflow: hidden; margin-bottom: 16px; }
-  .tile-img :global(img) { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform .8s var(--ease); }
-  .tile:hover .tile-img :global(img) { transform: scale(1.06); }
-  .tile h3 { margin-bottom: 6px; }
 
   .fab { margin: 0; }
   .fab-v { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-xl); border: 1px solid var(--line-dark); box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); }

@@ -5,7 +5,8 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import CtaContacto from '../components/CtaContacto.astro';
 import { NIVELACION, AZULEJOS, SITE } from '../data/site';
-import imgFabrica from '../assets/img/hero-productos-kreox.jpg';
+import imgFabrica from '../assets/img/planta-kreox-inyectoras.jpg';
+import GaleriaPlanta from '../components/GaleriaPlanta.astro';
 import SelloPatentado from '../components/SelloPatentado.astro';
 import EneIcon from '../components/EneIcon.astro';
 import NoticiaCard from '../components/NoticiaCard.astro';
@@ -37,9 +38,10 @@ const noticias = (await getNoticias()).filter((n) => n.data.category === 'empres
         <p class="lead">Diseñamos y fabricamos en España los niveladores <a class="link" href={`${NIVELACION}piko/`}>PIKO</a> y <a class="link" href={`${NIVELACION}nivelador-universal/`}>Universal</a> para mortero autonivelante, y el <a class="link" href={AZULEJOS}>sistema de nivelación para azulejos</a> Kalzo, Kuña y Alikates.</p>
         <p class="muted">Titular de la marca: {SITE.legalName}</p>
       </div>
-      <Image src={imgFabrica} alt="Gama de productos KREOX: niveladores PIKO y Universal, Kalzos y Kuñas" widths={[600, 1100]} sizes="(min-width: 960px) 520px, 92vw" class="photo" />
+      <Image src={imgFabrica} alt="Planta de KREOX: naves con inyectoras de plástico y un técnico de bata blanca" widths={[600, 1100]} sizes="(min-width: 960px) 520px, 92vw" class="photo" />
     </div>
   </section>
+  <GaleriaPlanta />
   <section class="section section--paper">
     <div class="container">
       <div class="section-head"><h2>Lo que supone ser fabricante</h2></div>
@@ -70,7 +72,6 @@ const noticias = (await getNoticias()).filter((n) => n.data.category === 'empres
         <span class="eyebrow">Cómo trabajamos</span>
         <h2>Del molde a la obra, sin intermediarios</h2>
         <p>Diseñamos, fabricamos y enviamos nosotros mismos los niveladores para mortero autonivelante y el sistema de colocación de azulejos KREOX. La distribución es nuestra: los pedidos salen directamente de fábrica, y tenemos un contacto específico para exportación.</p>
-        <p class="muted">KREOX forma parte de AIMPLAS, AIJU e IBIAE.</p>
       </div>
       <address class="card place">
         <strong>{SITE.legalName}</strong>

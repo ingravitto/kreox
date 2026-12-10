@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/img/kreox-logo-blanco.png';
-import Partners from './Partners.astro';
+import RedesSociales from './RedesSociales.astro';
 import { SITE, NAVS, waInfo } from '../data/site';
 import { useT } from '../i18n/ui';
 const { lang, t, P } = useT(Astro.url);
@@ -46,15 +46,9 @@ const year = new Date().getFullYear();
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />
           {t('export')}: <a href={`mailto:${SITE.emailExport}`}>{SITE.emailExport}</a>
         </address>
-        <ul class="social">
-          <li><a href={SITE.social.youtube} rel="me">YouTube</a></li>
-          <li><a href={SITE.social.linkedin} rel="me">LinkedIn</a></li>
-          <li><a href={SITE.social.instagram} rel="me">Instagram</a></li>
-          <li><a href={SITE.social.tiktok} rel="me">TikTok</a></li>
-        </ul>
       </div>
     </div>
-    <Partners />
+    <RedesSociales />
   </div>
   <div class="giant" aria-hidden="true"><span class="wordmark">Kreox</span></div>
   <div class="container legal">
@@ -73,8 +67,8 @@ const year = new Date().getFullYear();
   @media (max-width: 959px) {
     .top { grid-template-columns: 1fr 1fr; gap: 36px 20px; }
     .brand, .f-contact { grid-column: 1 / -1; }
-    ul:not(.social) { gap: 2px; }
-    ul:not(.social) a { display: block; padding: 8px 0; }
+    ul { gap: 2px; }
+    ul a { display: block; padding: 8px 0; }
   }
   .brand :global(.flogo) { width: 120px; height: auto; }
   .claim { margin: 14px 0 18px; font-size: var(--fs-label); letter-spacing: var(--tr-label); text-transform: uppercase; color: var(--sand); }
@@ -85,9 +79,6 @@ const year = new Date().getFullYear();
   a { color: var(--on-dark); text-decoration: none; transition: color .2s; }
   a:hover { color: var(--sand); }
   address { font-style: normal; line-height: 1.95; }
-  .social { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-  .social a { display: inline-block; padding: 7px 14px; border: 1px solid var(--line-dark); border-radius: 999px; font-size: 0.78rem; }
-  .social a:hover { border-color: var(--sand); }
   .giant { text-align: center; margin-top: clamp(40px, 6vw, 80px); line-height: 0; }
   .giant .wordmark { display: inline-block; font-size: clamp(6rem, 26vw, 24rem); transform: translateY(12%); }
   .legal { display: flex; flex-wrap: wrap; gap: 20px; border-top: 1px solid var(--line-dark); padding-top: 22px; padding-bottom: 30px; font-size: 0.8rem; position: relative; background: var(--ink); }

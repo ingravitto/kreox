@@ -7,7 +7,8 @@ import Base from '../../layouts/Base.astro';
 import CtaContacto from '../../components/CtaContacto.astro';
 import { SITE, waInfo } from '../../data/site';
 import { PATHS } from '../../i18n/routes';
-import imgFabrica from '../../assets/img/hero-productos-kreox.jpg';
+import imgFabrica from '../../assets/img/planta-kreox-inyectoras.jpg';
+import GaleriaPlanta from '../../components/GaleriaPlanta.astro';
 import SelloPatentado from '../../components/SelloPatentado.astro';
 import EneIcon from '../../components/EneIcon.astro';
 
@@ -37,9 +38,10 @@ const R = PATHS.en;
         <p class="lead">We design and make in Spain the <a class="link" href={R.piko}>Insulation</a> and <a class="link" href={R.universal}>Universal</a> Screed Levellers, and the Kalzo, Kuña and Alikates <a class="link" href={R.azulejos}>tile levelling system</a>.</p>
         <p class="muted">Brand owner: {SITE.legalName}</p>
       </div>
-      <Image src={imgFabrica} alt="KREOX product range: Insulation and Universal Screed Levellers, Kalzos and Kuñas" widths={[600, 1100]} sizes="(min-width: 960px) 520px, 92vw" class="photo" />
+      <Image src={imgFabrica} alt="KREOX factory floor with plastic injection moulding machines and a technician in a white coat" widths={[600, 1100]} sizes="(min-width: 960px) 520px, 92vw" class="photo" />
     </div>
   </section>
+  <GaleriaPlanta />
   <section class="section section--paper">
     <div class="container">
       <div class="section-head"><h2>What being a manufacturer means</h2></div>
@@ -70,7 +72,6 @@ const R = PATHS.en;
         <span class="eyebrow">How we work</span>
         <h2>From the mould to the job, no middlemen</h2>
         <p>We design, manufacture and ship KREOX screed levellers and the tile levelling system ourselves. We handle all distribution ourselves: orders ship straight from the factory, and we have a dedicated contact for export.</p>
-        <p class="muted">KREOX is a member of AIMPLAS, AIJU and IBIAE.</p>
       </div>
       <address class="card place">
         <strong>{SITE.legalName}</strong>

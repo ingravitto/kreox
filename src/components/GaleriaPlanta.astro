@@ -1,0 +1,70 @@
+---
+// Fotos reales de producción (fotogramas del vídeo de la planta de KREOX): inyección, piezas, envasado y envío.
+import { Image } from 'astro:assets';
+import { useT } from '../i18n/ui';
+import robot from '../assets/img/planta-kreox-robot-inyeccion.jpg';
+import piezas from '../assets/img/planta-kreox-piezas-recien-inyectadas.jpg';
+import envasado from '../assets/img/planta-kreox-envasado.jpg';
+import cajas from '../assets/img/planta-kreox-cajas-envio.jpg';
+const { lang } = useT(Astro.url);
+const T = {
+  es: {
+    eyebrow: 'En nuestra planta', title: 'Así se fabrica en KREOX',
+    lead: 'Fotos reales de la planta: de la inyectora a la caja que llega a tu obra.',
+    items: [
+      ['Inyección', 'Inyectoras con robot que saca cada pieza del molde.', 'Robot de una inyectora de plástico en la planta de KREOX'],
+      ['Piezas recién salidas', 'Cada tanda se revisa antes de pasar a envasado.', 'Piezas de plástico rojas recién inyectadas sobre la cinta'],
+      ['Envasado', 'Contamos, embolsamos y sellamos en la propia planta.', 'Operaria sellando una bolsa KREOX llena de piezas'],
+      ['Listo para salir', 'Los pedidos salen directos de fábrica, sin almacenes intermedios.', 'Caja de cartón KREOX en una carretilla, lista para el envío'],
+    ],
+  },
+  en: {
+    eyebrow: 'In our factory', title: 'How KREOX products are made',
+    lead: 'Real photos from the factory: from the moulding machine to the box that reaches your site.',
+    items: [
+      ['Moulding', 'Injection moulding machines with a robot that takes each part out of the mould.', 'Robot on a plastic injection moulding machine at the KREOX factory'],
+      ['Fresh from the mould', 'Every batch is checked before it goes to packing.', 'Freshly moulded red plastic parts on the conveyor'],
+      ['Packing', 'We count, bag and seal in our own factory.', 'Worker sealing a KREOX bag full of parts'],
+      ['Ready to ship', 'Orders leave straight from the factory, with no middle warehouses.', 'KREOX cardboard box on a trolley, ready to ship'],
+    ],
+  },
+  it: {
+    eyebrow: 'Nel nostro stabilimento', title: 'Così si produce in KREOX',
+    lead: 'Foto vere dello stabilimento: dalla pressa a iniezione alla scatola che arriva in cantiere.',
+    items: [
+      ['Stampaggio', 'Presse a iniezione con robot che toglie ogni pezzo dallo stampo.', 'Robot di una pressa a iniezione nello stabilimento KREOX'],
+      ['Appena stampati', 'Ogni lotto si controlla prima di passare al confezionamento.', 'Pezzi in plastica rossi appena stampati sul nastro'],
+      ['Confezionamento', 'Contiamo, insacchettiamo e sigilliamo nel nostro stabilimento.', 'Operaia che sigilla un sacchetto KREOX pieno di pezzi'],
+      ['Pronto a partire', 'Gli ordini partono direttamente dalla fabbrica, senza magazzini intermedi.', 'Scatola di cartone KREOX su un carrello, pronta per la spedizione'],
+    ],
+  },
+}[lang];
+const imgs = [robot, piezas, envasado, cajas];
+---
+<section class="section section--dark">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">{T.eyebrow}</span>
+      <h2>{T.title}</h2>
+      <p class="lead">{T.lead}</p>
+    </div>
+    <ol class="gp">
+      {T.items.map(([title, text, alt], i) => (
+        <li data-reveal style={`--d:${i * 0.08}s`}>
+          <figure>
+            <Image src={imgs[i]} alt={alt} widths={[400, 640, 960]} sizes="(min-width: 1100px) 270px, (min-width: 640px) 45vw, 92vw" />
+            <figcaption><span class="n">{String(i + 1).padStart(2, '0')}</span><strong>{title}</strong><span>{text}</span></figcaption>
+          </figure>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  .gp { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  figure { margin: 0; }
+  figure :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line-dark); }
+  figcaption { display: grid; gap: 4px; margin-top: 14px; color: var(--on-dark-soft); font-size: .92rem; }
+  figcaption strong { color: var(--white); font-size: 1.05rem; }
+  .n { color: var(--sand); font-size: var(--fs-label); letter-spacing: var(--tr-label); }
+</style>
