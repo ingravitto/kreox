@@ -1,0 +1,44 @@
+---
+// Versione italiana di /noticias/ (solo le guide tradotte in italiano)
+import PageHero from '../../../components/PageHero.astro';
+import imgHeroBg from '../../../assets/img/hero-productos-kreox.jpg';
+import Base from '../../../layouts/Base.astro';
+import NoticiaCard from '../../../components/NoticiaCard.astro';
+import { getNotizie, CATEGORIE_IT } from '../../../data/noticias';
+import { PATHS } from '../../../i18n/routes';
+const R = PATHS.it;
+const notizie = await getNotizie();
+const groups = (Object.keys(CATEGORIE_IT) as (keyof typeof CATEGORIE_IT)[])
+  .map((k) => ({ k, label: CATEGORIE_IT[k], items: notizie.filter((n) => n.data.category === k) }))
+  .filter((g) => g.items.length);
+---
+<Base
+  overlay
+  title="Guide sul massetto autolivellante e notizie | KREOX"
+  description="Guide e notizie di KREOX su come livellare il massetto autolivellante, il PIKO, il Livellatore Universale e i treppiedi in acciaio."
+  breadcrumbs={[{ name: 'Notizie', url: R.noticias }]}
+>
+  <PageHero compact eyebrow="Notizie" title="Guide e notizie di" accent="KREOX" lead="Guide pratiche per il cantiere e novità sui nostri livellatori per massetto." bg={imgHeroBg} crumbs={[{ name: 'Notizie', url: R.noticias }]} />
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <nav class="cats" aria-label="Categorie">
+          {groups.map((g) => <a class="chip" href={`#${g.k}`}>{g.label} ({g.items.length})</a>)}
+        </nav>
+        <p class="muted">Altre notizie sono disponibili in <a class="link" href="/noticias/" hreflang="es" lang="es">spagnolo</a>.</p>
+      </div>
+      {groups.map((g) => (
+        <section class="group" id={g.k}>
+          <h2>{g.label}</h2>
+          <div class="grid grid-3 grid-fill">{g.items.map((n) => <NoticiaCard n={n} />)}</div>
+        </section>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .cats { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cats a { text-decoration: none; }
+  .group { margin-top: 48px; }
+  .group h2 { font-size: 1.4rem; margin-bottom: 28px; }
+</style>

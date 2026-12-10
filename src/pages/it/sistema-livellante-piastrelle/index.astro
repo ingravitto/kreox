@@ -1,0 +1,70 @@
+---
+// Versione italiana di /colocacion-azulejos/
+import PageHero from '../../../components/PageHero.astro';
+import { Image } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import Faq from '../../../components/Faq.astro';
+import CtaContacto from '../../../components/CtaContacto.astro';
+import { waConsulta } from '../../../data/site';
+import { PATHS } from '../../../i18n/routes';
+import { TILE_PRODUCTS_IT, TILE_FAQ_IT } from '../../../data/it/tiles';
+import { faqSchema } from '../../../data/schema';
+import imgSistema from '../../../assets/img/sistema-nivelacion-azulejos-kreox.png';
+
+const R = PATHS.it;
+---
+<Base
+  overlay
+  title="Sistema livellante per la posa di piastrelle | KREOX"
+  description="Kalzo distanziatore, Kuña cuneo livellante, Kuña antimacchia e Alikates di KREOX: un sistema livellante per piastrelle prodotto in Spagna con materiale riciclato."
+  breadcrumbs={[{ name: 'Posa di piastrelle', url: R.azulejos }]}
+  schema={[faqSchema(TILE_FAQ_IT)]}
+>
+  <PageHero
+    eyebrow="Prodotti per la"
+    title="Posa di"
+    accent="piastrelle"
+    lead="Kalzo, Kuñas e Alikates per posare piastrelle in ceramica in piano e senza dislivelli, prodotti in Spagna con materiale riciclato."
+    product={imgSistema}
+    productAlt="Kalzo e Kuña KREOX: materiale 100% riciclato, più presa e rottura pulita"
+    crumbs={[{ name: 'Posa di piastrelle', url: R.azulejos }]}
+  >
+    <div class="chips" style="margin-top:24px"><span class="chip chip--sand">Compatibile con tutti i cunei</span><span class="chip">Rottura pulita</span><span class="chip">Piastrelle da 3 a 15 mm</span></div>
+    <div class="btn-row">
+      <a class="btn btn--sand" href={waConsulta('azulejos', 'it')} target="_blank" rel="noopener">Scrivici su WhatsApp<span class="visually-hidden"> (apre WhatsApp)</span></a>
+    </div>
+  </PageHero>
+
+  <section class="section section--paper">
+    <div class="container">
+      <div class="section-head"><h2>Prodotti</h2></div>
+      <div class="grid grid-4">
+        {TILE_PRODUCTS_IT.map((p) => (
+          <a class="card prod" href={`${R.azulejos}${p.slug}/`}>
+            <Image src={p.img} alt={p.alt} widths={[300, 600]} sizes="(min-width: 900px) 260px, 45vw" />
+            <h3>{p.name}</h3>
+            <p class="muted">{p.intro}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container--narrow">
+      <div class="card">
+        <h3>Lavori anche con il massetto autolivellante?</h3>
+        <p class="muted">Se getti anche massetto autolivellante, il PIKO e il Livellatore Universale sostituiscono il treppiede in acciaio.</p>
+        <a href={R.nivelacion}>Vedi i livellatori per massetto →</a>
+      </div>
+    </div>
+  </section>
+
+  <Faq faqs={TILE_FAQ_IT} />
+  <CtaContacto interes="azulejos" />
+</Base>
+<style>
+  .prod { text-decoration: none; color: inherit; }
+  .prod :global(img) { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; margin-bottom: 14px; }
+  .prod p { margin: 0; }
+</style>
