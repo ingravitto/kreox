@@ -1,0 +1,16 @@
+---
+// Versione italiana di /gracias/ (non indicizzata)
+import Base from '../../layouts/Base.astro';
+import { PATHS } from '../../i18n/routes';
+const R = PATHS.it;
+---
+<Base title="Grazie | KREOX" description="Abbiamo ricevuto il tuo messaggio. L’ufficio commerciale di KREOX ti risponderà il prima possibile." noindex>
+  <section class="section">
+    <div class="container prose">
+      <h1>Grazie! Abbiamo ricevuto il tuo messaggio</h1>
+      <p class="lead">Il nostro ufficio commerciale ti risponderà il prima possibile. Se è urgente, scrivici su WhatsApp.</p>
+      <p>Intanto puoi calcolare quanti livellatori ti servono con il nostro <a href={R.calculadora}>calcolatore</a>.</p>
+      <a class="btn btn--dark" href={R.home}>Torna alla home</a>
+    </div>
+  </section>
+</Base>

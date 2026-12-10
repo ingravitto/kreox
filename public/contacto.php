@@ -17,10 +17,10 @@ function campo(string $nombre, int $max = 200): string {
     return mb_substr($v, 0, $max);
 }
 
-// Idioma del formulario: /en/contact/ envía lang=en y vuelve a las páginas en inglés.
-$en = ($_POST['lang'] ?? '') === 'en';
-$pContacto = $en ? '/en/contact/' : '/contacto/';
-$pGracias  = $en ? '/en/thank-you/' : '/gracias/';
+// Idioma del formulario: /en/contact/ envía lang=en y /it/contatti/ lang=it; se vuelve a las páginas de ese idioma.
+$lang = in_array($_POST['lang'] ?? '', ['en', 'it'], true) ? $_POST['lang'] : 'es';
+$pContacto = ['es' => '/contacto/', 'en' => '/en/contact/', 'it' => '/it/contatti/'][$lang];
+$pGracias  = ['es' => '/gracias/', 'en' => '/en/thank-you/', 'it' => '/it/grazie/'][$lang];
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     volver('/contacto/');
@@ -46,14 +46,14 @@ if ($nombre === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || !$privacidad
     volver($pContacto . '?error=1');
 }
 
-$asunto = '[Web KREOX]' . ($en ? ' [EN]' : '') . ' Consulta · ' . ($intereses[$interes] ?? 'Sin especificar');
+$asunto = '[Web KREOX]' . ($lang !== 'es' ? ' [' . strtoupper($lang) . ']' : '') . ' Consulta · ' . ($intereses[$interes] ?? 'Sin especificar');
 $cuerpo = "Nueva solicitud desde kreox.es\n\n"
     . "Nombre: $nombre\n"
     . "Empresa: $empresa\n"
     . "Email: $email\n"
     . "Teléfono: $telefono\n"
     . 'Interés: ' . ($intereses[$interes] ?? $interes) . "\n"
-    . 'Idioma de la web: ' . ($en ? 'inglés (/en/)' : 'español') . "\n\n"
+    . 'Idioma de la web: ' . ['es' => 'español', 'en' => 'inglés (/en/)', 'it' => 'italiano (/it/)'][$lang] . "\n\n"
     . "Mensaje:\n$mensaje\n\n"
     . 'Aceptó la política de privacidad: sí · ' . date('d/m/Y H:i') . "\n";
 

@@ -1,0 +1,27 @@
+---
+// Versione italiana di /politica-privacidad/
+import Legal from '../../layouts/Legal.astro';
+import { SITE } from '../../data/site';
+---
+<Legal title="Informativa sulla privacy" description="Come KREOX (KREOX 2026 S.L.) tratta i dati personali che ci invii con il modulo di contatto e quali sono i tuoi diritti." url="/it/privacy/" updated="dicembre 2026">
+  <h2>Titolare del trattamento</h2>
+  <ul>
+    <li><strong>Titolare:</strong> {SITE.legalName} (marchio KREOX)</li>
+    <li><strong>Codice fiscale (CIF):</strong> {SITE.cif}</li>
+    <li><strong>Indirizzo:</strong> {SITE.address.street}, {SITE.address.postalCode} {SITE.address.city} ({SITE.address.region}), Spagna</li>
+    <li><strong>Telefono:</strong> {SITE.phone}</li>
+    <li><strong>Email:</strong> <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+  </ul>
+  <h2>Quali dati trattiamo e perché</h2>
+  <p>Con il modulo di contatto raccogliamo nome ed email e, se li indichi, telefono, azienda, argomento della richiesta e messaggio. Li usiamo <strong>solo per rispondere alla tua richiesta e inviarti i prezzi o le informazioni commerciali che chiedi</strong>.</p>
+  <h2>Base giuridica</h2>
+  <p>Il consenso che dai spuntando la casella di accettazione (art. 6.1.a GDPR) e, se serve, l’esecuzione di misure precontrattuali su tua richiesta (art. 6.1.b GDPR).</p>
+  <h2>Conservazione</h2>
+  <p>Conserviamo i dati per il tempo necessario a gestire la tua richiesta e, dopo, per i termini previsti dalla legge.</p>
+  <h2>Destinatari</h2>
+  <p>Non cediamo i tuoi dati a terzi, salvo obbligo di legge. Il fornitore di hosting e posta elettronica tratta i dati per nostro conto come responsabile del trattamento.</p>
+  <h2>I tuoi diritti</h2>
+  <p>Puoi esercitare i diritti di accesso, rettifica, cancellazione, opposizione, limitazione e portabilità scrivendo a <a href={`mailto:${SITE.email}`}>{SITE.email}</a> o all’indirizzo postale indicato. Puoi anche presentare un reclamo all’Agenzia spagnola per la protezione dei dati (<a href="https://www.aepd.es">www.aepd.es</a>).</p>
+  <h2>Normativa</h2>
+  <p>Regolamento (UE) 2016/679 (GDPR), legge organica spagnola 3/2018 (LOPDGDD) e legge spagnola 34/2002 (LSSI-CE). Questa versione in italiano è solo informativa; in caso di differenze prevale la <a href="/politica-privacidad/" hreflang="es" lang="es">versione spagnola</a>.</p>
+</Legal>

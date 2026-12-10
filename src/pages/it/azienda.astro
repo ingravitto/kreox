@@ -1,0 +1,96 @@
+---
+// Versione italiana di /empresa/
+import PageHero from '../../components/PageHero.astro';
+import imgHeroBg from '../../assets/img/fabrica-kreox-video-poster.jpg';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import CtaContacto from '../../components/CtaContacto.astro';
+import { SITE, waInfo } from '../../data/site';
+import { PATHS } from '../../i18n/routes';
+import imgFabrica from '../../assets/img/hero-productos-kreox.jpg';
+import SelloPatentado from '../../components/SelloPatentado.astro';
+import EneIcon from '../../components/EneIcon.astro';
+
+const R = PATHS.it;
+---
+<Base
+  overlay
+  title="KREOX · Produttore spagnolo di sistemi di livellamento"
+  description="KREOX, specialisti in prodotti per chi posa il massetto autolivellante. Progettiamo e produciamo in Spagna i livellatori PIKO e Universale e i loro ricambi."
+  breadcrumbs={[{ name: 'Azienda', url: R.empresa }]}
+>
+  <PageHero
+    eyebrow="Produttore spagnolo"
+    title="Specialisti in prodotti per"
+    accent="chi posa l’autolivellante"
+    lead="Il PIKO e il Livellatore Universale escono dal nostro stabilimento: li progettiamo, li stampiamo, li confezioniamo e te li spediamo."
+    bg={imgHeroBg}
+    bgAlt="Stabilimento KREOX: presse a iniezione con robot, Kalzo appena prodotti e confezionamento"
+    bgVideo="/videos/fabrica-kreox-ibi.mp4"
+    crumbs={[{ name: 'Azienda', url: R.empresa }]}
+  />
+  <section class="section">
+    <div class="container split">
+      <div data-reveal>
+        <span class="eyebrow">Come ci definiamo</span>
+        <h2>Siamo produttori spagnoli</h2>
+        <p class="lead">Progettiamo e produciamo in Spagna il <a class="link" href={R.piko}>PIKO</a>, il <a class="link" href={R.universal}>Livellatore Universale</a> e il <a class="link" href={R.azulejos}>sistema livellante per piastrelle</a> Kalzo, Kuña e Alikates.</p>
+        <p class="muted">Titolare del marchio: {SITE.legalName}</p>
+      </div>
+      <Image src={imgFabrica} alt="Gamma di prodotti KREOX: PIKO, Livellatore Universale, Kalzo e Kuñas" widths={[600, 1100]} sizes="(min-width: 960px) 520px, 92vw" class="photo" />
+    </div>
+  </section>
+  <section class="section section--paper">
+    <div class="container">
+      <div class="section-head"><h2>Cosa vuol dire essere produttori</h2></div>
+      <div class="grid grid-4">
+        <div class="card"><h3>Prezzi competitivi</h3><p class="muted mt-0">Prezzo diretto dal produttore.</p></div>
+        <div class="card"><h3>Provato in cantiere</h3><p class="muted mt-0">Ogni miglioria si prova in cantieri veri prima di metterla in vendita.</p></div>
+        <div class="card"><h3>Ordini veloci</h3><p class="muted mt-0">Produzione propria, senza attese di importazione.</p></div>
+        <div class="card"><h3>Made in Spain</h3><p class="muted mt-0">Progettati e prodotti in Spagna con materiale riciclato.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container split">
+      <div>
+        <h2>Innovazione e brevetti</h2>
+        <p>I nostri livellatori sono <strong>prodotti brevettati</strong>. Ogni anno li miglioriamo con quello che ci dicono i posatori in cantiere. Le ultime novità: l’anello con fibra, il colore più visibile, la base rinforzata del Livellatore Universale e il suo nuovo anello metallico zincato, color argento.</p>
+        <p>I nostri prodotti hanno anche una presa migliore e sono fatti con materiale riciclato.</p>
+      </div>
+      <div class="seals">
+        <SelloPatentado size={170} />
+        <div class="made-badge"><EneIcon size={110} /><span>Progettato e prodotto in Spagna</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="section section--paper">
+    <div class="container split split--top">
+      <div>
+        <span class="eyebrow">Come lavoriamo</span>
+        <h2>Dallo stampo al cantiere, senza intermediari</h2>
+        <p>Progettiamo, produciamo e spediamo noi i livellatori KREOX e il sistema livellante per piastrelle. Gestiamo noi tutta la distribuzione: gli ordini partono direttamente dalla fabbrica e per l’export c’è un contatto dedicato.</p>
+        <p class="muted">KREOX è socia di AIMPLAS, AIJU e IBIAE.</p>
+      </div>
+      <address class="card place">
+        <strong>{SITE.legalName}</strong>
+        <span>{SITE.address.street}</span>
+        <span>{SITE.address.postalCode} {SITE.address.city} ({SITE.address.region}), Spagna</span>
+        <a href={waInfo('it')} target="_blank" rel="noopener">WhatsApp {SITE.whatsappDisplay}<span class="visually-hidden"> (si apre in una nuova finestra)</span></a>
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <a href={`mailto:${SITE.emailExport}`}>Export: {SITE.emailExport}</a>
+        <a class="arrow-link" href={R.contacto}>Vai ai contatti</a>
+      </address>
+    </div>
+  </section>
+  <CtaContacto tema="empresa" interes="general" />
+</Base>
+<style>
+  .photo { border-radius: var(--radius-xl); width: 100%; }
+  .seals { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: center; background: var(--ink); border-radius: var(--radius); padding: 40px 32px; }
+  .place { display: grid; gap: 6px; font-style: normal; }
+  .place strong { margin-bottom: 4px; }
+  .place a:not(.arrow-link) { color: var(--ink); }
+  .place .arrow-link { margin-top: 10px; }
+  .made-badge { display: grid; justify-items: center; gap: 10px; color: var(--white); font-size: .85rem; text-align: center; max-width: 160px; }
+</style>

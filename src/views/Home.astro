@@ -12,7 +12,8 @@ import AutoVideo from '../components/AutoVideo.astro';
 import { PRODUCTOS, M2_POR_NIVELADOR, waConsulta } from '../data/site';
 import { TILE_PRODUCTS } from '../data/azulejos';
 import { TILE_PRODUCTS_EN } from '../data/en/tiles';
-import { getNoticias, getNews } from '../data/noticias';
+import { TILE_PRODUCTS_IT } from '../data/it/tiles';
+import { getNoticias, getNews, getNotizie } from '../data/noticias';
 import { useT } from '../i18n/ui';
 
 import imgHero from '../assets/img/hf-hero-video-poster.jpg';
@@ -27,13 +28,12 @@ import imgHow from '../assets/img/hf-piko-laser-anilla-noche.jpg';
 
 // Portada compartida por / (español) y /en/ (inglés): mismo diseño, textos de T según el idioma de la URL.
 const { lang, P } = useT(Astro.url);
-const EN = lang === 'en';
-const tiles = EN ? TILE_PRODUCTS_EN.map((p) => ({ ...p, href: `${P.azulejos}${p.slug}/` })) : TILE_PRODUCTS.map((p) => ({ ...p, href: `${P.azulejos}${p.slug}/` }));
-const posts = EN ? await getNews() : await getNoticias();
+const tiles = { es: TILE_PRODUCTS, en: TILE_PRODUCTS_EN, it: TILE_PRODUCTS_IT }[lang].map((p) => ({ ...p, href: `${P.azulejos}${p.slug}/` }));
+const posts = lang === 'en' ? await getNews() : lang === 'it' ? await getNotizie() : await getNoticias();
 const destacadas = [...posts.filter((n) => n.data.category === 'nivelacion'), ...posts.filter((n) => n.data.category !== 'nivelacion')].slice(0, 3);
 
-const T = EN
-  ? {
+const T = {
+  en: {
       title: 'Screed levellers for liquid screed & UFH | KREOX',
       description: 'Spanish manufacturer of Insulation and Universal Screed Levellers for liquid screed, and tile levelling systems. Message us on WhatsApp.',
       heroAlt: 'KREOX Insulation and Universal Screed Levellers on freshly poured liquid screed',
@@ -44,7 +44,7 @@ const T = EN
       toLevelers: 'Go to the levellers',
       marquee: ['Patented product', 'Made in Spain', 'Recycled material', 'Sold direct from the factory', 'Spare parts by piece', 'Standard laser or laser with receiver', 'For underfloor heating and screeds'],
       prodEyebrow: 'Levelling with liquid screed', prodTitle: 'One for underfloor heating, one for screeds',
-      prodSide: 'Mark the level with a laser, adjust the ring and pour. Choose according to your substrate.',
+      prodSide: 'Shoot the laser, adjust the ring and pour. Choose according to your substrate.',
       pikoAlt: 'KREOX Insulation Screed Leveller for underfloor heating', pikoChip: 'Underfloor heating',
       pikoText: (g: number) => `Pushed into the insulation board. Replaces the tripod with just ${g} g.`, box: 'Box', seePiko: 'See the insulation leveller',
       uniAlt: 'KREOX Universal Screed Leveller for screeds', uniChip: 'Screeds', uniText: 'Flat, reinforced base to rest it on any surface.', base: 'Base', seeUni: 'See the universal leveller',
@@ -58,7 +58,7 @@ const T = EN
       howEyebrow: 'How it works', howTitle: 'Place, set the laser, adjust, pour', howText: 'Use the laser you already have, standard or with a receiver.',
       steps: [
         { title: 'Place', text: `Roughly one leveller per m²: insulation levellers pushed into the insulation, universal levellers resting on the substrate.` },
-        { title: 'Mark with a laser', text: 'Standard laser or laser with receiver: both work.' },
+        { title: 'Shoot the laser', text: 'Standard laser or laser with receiver: both work.' },
         { title: 'Adjust the ring', text: 'Up to the laser line. The ring is your visual reference.' },
         { title: 'Pour and reuse', text: 'Screed up to the ring; remove, clean and on to the next job.' },
       ],
@@ -72,8 +72,48 @@ const T = EN
       coGen: 'Patented levellers', coSpain: 'Made in Spain', coRecycled: 'Recycled material', coMeet: 'About us',
       fabAlt: 'KREOX factory: injection moulding machines with robot, freshly made Kalzos and packing', fabCap: 'Our own factory in Spain',
       newsEyebrow: 'News', newsTitle: 'The latest from KREOX', newsAll: 'All news',
-    }
-  : {
+    },
+  it: {
+      title: 'Livellatori per massetto autolivellante senza treppiedi | KREOX',
+      description: 'Produttore spagnolo di livellatori per massetto autolivellante, PIKO e Livellatore Universale, e di sistemi per la posa di piastrelle. Ti consigliamo su WhatsApp.',
+      heroAlt: 'Livellatori PIKO e Universale di KREOX su massetto autolivellante appena gettato',
+      heroVideo: 'PIKO e Livellatore Universale su massetto autolivellante',
+      h1: 'Livellatori per massetto autolivellante', h1Accent: 'prodotti in Spagna',
+      lead: 'PIKO e Livellatore Universale sostituiscono il treppiede in acciaio: <strong>fino a 50 volte più leggeri, senza ruggine e riutilizzabili</strong>.',
+      discoverPiko: 'Vedi il PIKO', statPiko: 'Pesa un PIKO', statTripod: 'Pesa un treppiede', statRust: 'Ruggine', statBox: 'PIKO per scatola',
+      toLevelers: 'Vai ai livellatori',
+      marquee: ['Prodotto brevettato', 'Prodotto in Spagna', 'Materiale riciclato', 'Vendita diretta dalla fabbrica', 'Ricambi per singolo pezzo', 'Laser normale o con ricevitore', 'Per riscaldamento a pavimento e massetti'],
+      prodEyebrow: 'Livellamento con massetto autolivellante', prodTitle: 'Uno per il riscaldamento a pavimento, uno per i massetti su solaio',
+      prodSide: 'Prendi la quota col laser, regola l’anello e versa. Scegli in base al fondo del cantiere.',
+      pikoAlt: 'PIKO di KREOX, livellatore per riscaldamento a pavimento', pikoChip: 'Riscaldamento a pavimento',
+      pikoText: (g: number) => `Si pianta nel pannello isolante. Sostituisce il treppiede con soli ${g} g.`, box: 'Scatola', seePiko: 'Vedi il PIKO',
+      uniAlt: 'Livellatore Universale di KREOX per massetti su solaio', uniChip: 'Massetti su solaio', uniText: 'Base piatta e rinforzata per appoggiarlo su qualsiasi superficie.', base: 'Base', seeUni: 'Vedi l’Universale',
+      tool: 'Strumento', howMany: 'Quanti livellatori mi servono?', units: 'm² → pz', calc: 'Calcola',
+      partsEyebrow: 'Ricambi', partsTitle: 'Cambi solo il pezzo consumato', washer: 'Rondella del livellatore', uniBase: 'Base del Livellatore Universale', ring: 'Anello metallico del Livellatore Universale', seeParts: 'Vedi i ricambi',
+      cmpEyebrow: 'Confronto', cmpTitle: 'L’alternativa ai treppiedi di livellamento', compare: 'Confronta',
+      wEyebrow: 'Contro il treppiede in acciaio', wTitle: 'Quanto pesa livellare 100 m²',
+      wLead: 'Un treppiede in acciaio pesa circa 1 kg, arrugginisce e bisogna appoggiare bene le tre gambe. I livellatori KREOX si posano in pochi secondi e si lavano con acqua. Il loro anello ti mostra la quota a colpo d’occhio.',
+      fullCmp: 'Treppiedi di livellamento: il confronto',
+      howAlt: 'Raggio laser che tocca l’anello di un PIKO piantato nell’isolante del riscaldamento a pavimento',
+      howEyebrow: 'Come funziona', howTitle: 'Pianta, prendi la quota, regola e versa', howText: 'Va bene il laser che hai già, normale o con ricevitore.',
+      steps: [
+        { title: 'Posa', text: `Circa un livellatore per m²: PIKO piantato nell’isolante o Universale appoggiato.` },
+        { title: 'Prendi la quota col laser', text: 'Laser normale o con ricevitore: vanno bene tutti e due.' },
+        { title: 'Regola l’anello', text: 'Fino alla linea del laser. L’anello è il tuo riferimento visivo.' },
+        { title: 'Versa e riusa', text: 'Massetto fino all’anello; togli, lava e via al prossimo cantiere.' },
+      ],
+      reelAria: 'Video: come si livella un pavimento con PIKO e Livellatore Universale', noVideo: 'Il tuo browser non riesce a riprodurre il video.', download: 'Scaricalo qui', pause: 'Metti in pausa il video', sound: 'Attiva l’audio',
+      reelCap: 'Come si livella un pavimento, in 30 secondi',
+      see: 'Vedi', nPiko: 'PIKO', nUni: 'Livellatore Universale', heroUni: 'Livellatore Universale', chipPiko: 'PIKO', chipUni: 'Universale',
+      tilesEyebrow: 'Produciamo anche', tilesTitle: 'Sistema livellante per piastrelle', tilesAll: 'Vedi la gamma per piastrelle',
+      heroEyebrow: 'Produttori di livellatori per autolivellante',
+      coEyebrow: 'Chi siamo', coTitle: 'Specialisti in prodotti per chi posa l’autolivellante',
+      coLead: 'Tutto quello che facciamo è per chi posa il massetto autolivellante. Progettiamo e produciamo in Spagna il PIKO (riscaldamento a pavimento) e il Livellatore Universale (massetti su solaio). Te li vendiamo direttamente dalla fabbrica, con ricambi per singolo pezzo.',
+      coGen: 'Livellatori brevettati', coSpain: 'Fatto in Spagna', coRecycled: 'Materiale riciclato', coMeet: 'Chi siamo',
+      fabAlt: 'Stabilimento KREOX: presse a iniezione con robot, Kalzo appena prodotti e confezionamento', fabCap: 'Il nostro stabilimento',
+      newsEyebrow: 'Notizie', newsTitle: 'Le ultime da KREOX', newsAll: 'Tutte le notizie',
+    },
+  es: {
       title: 'KREOX · Niveladores de mortero autonivelante sin trípodes',
       description: 'Fabricante español de niveladores para mortero autonivelante, PIKO y Universal, y de sistemas para colocar azulejos. Te asesoramos por WhatsApp.',
       heroAlt: 'Niveladores PIKO y Universal de KREOX sobre mortero autonivelante recién vertido',
@@ -112,7 +152,8 @@ const T = EN
       coGen: 'Niveladores patentados', coSpain: 'Hecho en España', coRecycled: 'Material reciclado', coMeet: 'Conócenos',
       fabAlt: 'Planta de fabricación de KREOX: máquinas de inyección con robot, Kalzos recién fabricados y envasado', fabCap: 'Nuestra propia planta de fabricación',
       newsEyebrow: 'Noticias', newsTitle: 'Lo último de KREOX', newsAll: 'Todas las noticias',
-    };
+    },
+}[lang];
 
 ---
 <Base

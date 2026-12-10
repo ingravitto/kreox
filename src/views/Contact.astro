@@ -10,9 +10,8 @@ import { faqSchema } from '../data/schema';
 import { useT } from '../i18n/ui';
 
 const { lang, P } = useT(Astro.url);
-const EN = lang === 'en';
-const T = EN
-  ? {
+const T = {
+  en: {
       title: 'Contact KREOX on WhatsApp | Leveller manufacturer',
       description: `Talk to KREOX on WhatsApp (${SITE.whatsappDisplay}) about screed levellers, prices and quantities for your job, or write to ${SITE.email}.`,
       crumb: 'Contact', eyebrow: 'Talk to us', heroTitle: 'Tell us about', heroAccent: 'your job',
@@ -37,8 +36,34 @@ const T = EN
         { q: 'Where is KREOX?', a: `At ${SITE.address.street}, ${SITE.address.postalCode} ${SITE.address.city} (${SITE.address.region}, Spain), where we design and make our products.` },
         { q: 'What is the contact form for?', a: 'For technical questions or if you prefer to write by email. Our sales team will reply.' },
       ],
-    }
-  : {
+    },
+  it: {
+      title: 'Contatti su WhatsApp | KREOX, produttore di livellatori',
+      description: `Parla con KREOX su WhatsApp (${SITE.whatsappDisplay}) di livellatori per massetto autolivellante, prezzi e quantità per il tuo cantiere, o scrivi a ${SITE.email}.`,
+      crumb: 'Contatti', eyebrow: 'Parliamone', heroTitle: 'Raccontaci', heroAccent: 'il tuo cantiere',
+      heroLead: 'Il modo più veloce è WhatsApp. Dicci i metri quadri e su cosa getti il massetto, e ti diciamo quale livellatore usare e quanti.',
+      waBig: 'Scrivici su WhatsApp', opens: ' (apre WhatsApp)', newWin: ' (si apre in una nuova finestra)',
+      otherEyebrow: 'Altre richieste', otherTitle: 'Ufficio commerciale', otherText: 'Per dubbi tecnici o export, scrivici o usa il modulo.',
+      phone: 'Telefono', sales: 'Commerciale', exportLbl: 'Export', address: 'Indirizzo', country: ', Spagna',
+      formTitle: 'Scrivici', waAlt: 'Preferisci WhatsApp?',
+      err: `Non siamo riusciti a inviare il modulo. Controlla i campi o scrivici a ${SITE.email}.`,
+      name: 'Nome', namePh: 'Il tuo nome', nameErr: 'Scrivi il tuo nome.',
+      emailPh: 'nome@azienda.it', emailErr: 'Scrivi un’email valida.',
+      tel: 'Telefono', optional: '(facoltativo)', telPh: '+39 333 000 0000', company: 'Azienda', companyPh: 'Nome della tua azienda',
+      topic: 'Di cosa si tratta?', tNiv: 'Livellatori (PIKO / Universale)', tAzu: 'Piastrelle', tExp: 'Export', tOtra: 'Altro',
+      msg: 'Messaggio', msgPh: 'Raccontaci il cantiere o il tuo dubbio: metri quadri, tipo di fondo, tempi…',
+      privacy1: 'Accetto l’', privacy2: 'informativa sulla privacy', privErr: 'Ci serve il tuo consenso per risponderti.',
+      submit: 'Invia richiesta', required: 'Campi obbligatori', sending: 'Invio in corso…',
+      faqTitle: 'Domande sul contatto',
+      faqs: [
+        { q: 'Come ottengo i prezzi di KREOX?', a: `Scrivici su WhatsApp al ${SITE.whatsappDisplay}, dicci cosa ti serve e ti mandiamo prezzi e consigli per il tuo cantiere.` },
+        { q: 'Posso chiedere solo dei livellatori per massetto autolivellante?', a: 'Sì. Dicci cosa ti interessa (livellatori, ricambi o piastrelle) e ti aiutiamo con quello che serve al tuo cantiere.' },
+        { q: 'A chi scrivo per l’export?', a: `Per l’export scrivi a ${SITE.emailExport}. Per ordini e tutte le altre richieste, scrivici su WhatsApp o a ${SITE.email}.` },
+        { q: 'Dove si trova KREOX?', a: `In ${SITE.address.street}, ${SITE.address.postalCode} ${SITE.address.city} (${SITE.address.region}, Spagna), dove progettiamo e produciamo i nostri prodotti.` },
+        { q: 'A cosa serve il modulo di contatto?', a: 'Per domande tecniche o se preferisci scrivere via email. Ti risponde il nostro ufficio commerciale.' },
+      ],
+    },
+  es: {
       title: 'Contacto por WhatsApp | KREOX, fabricante de niveladores',
       description: `Habla con KREOX por WhatsApp (${SITE.whatsappDisplay}) sobre niveladores para autonivelante, precios y cantidades para tu obra, o escribe a ${SITE.email}.`,
       crumb: 'Contacto', eyebrow: 'Hablemos', heroTitle: 'Cuéntanos', heroAccent: 'tu obra',
@@ -64,7 +89,8 @@ const T = EN
         { q: '¿Dónde está KREOX?', a: `En ${SITE.address.street}, ${SITE.address.postalCode} ${SITE.address.city} (${SITE.address.region}), donde diseñamos y fabricamos nuestros productos.` },
         { q: '¿Para qué sirve el formulario de contacto?', a: 'Para consultas técnicas o si prefieres escribir por email. Te responde nuestro departamento comercial.' },
       ],
-    };
+    },
+}[lang];
 const faqs = T.faqs;
 ---
 <Base

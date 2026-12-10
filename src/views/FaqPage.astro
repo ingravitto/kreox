@@ -9,34 +9,44 @@ import { FAQ_NIVELACION, FAQ_PIKO, FAQ_UNIVERSAL, FAQ_CALCULADORA, FAQ_TRIPODE }
 import { FAQ_NIVELACION_EN, FAQ_PIKO_EN, FAQ_UNIVERSAL_EN, FAQ_CALCULADORA_EN, FAQ_TRIPODE_EN } from '../data/en/faqs';
 import { TILE_FAQ } from '../data/azulejos';
 import { TILE_FAQ_EN } from '../data/en/tiles';
+import { FAQ_NIVELACION_IT, FAQ_PIKO_IT, FAQ_UNIVERSAL_IT, FAQ_CALCULADORA_IT, FAQ_TRIPODE_IT } from '../data/it/faqs';
+import { TILE_FAQ_IT } from '../data/it/tiles';
 import { faqSchema } from '../data/schema';
 import { useT } from '../i18n/ui';
 
 const { lang, P } = useT(Astro.url);
-const EN = lang === 'en';
 const url = P.faq;
-const grupos = EN
-  ? [
+const grupos = {
+  en: [
       { id: 'levelling', title: 'Levelling with liquid screed', link: { href: P.nivelacion, label: 'Levelling systems' }, faqs: FAQ_NIVELACION_EN },
       { id: 'piko', title: 'Insulation Screed Leveller · underfloor heating', link: { href: P.piko, label: 'Product page' }, faqs: FAQ_PIKO_EN },
       { id: 'universal', title: 'Universal Screed Leveller · screeds', link: { href: P.universal, label: 'Product page' }, faqs: FAQ_UNIVERSAL_EN },
       { id: 'quantities', title: 'Quantities and calculation', link: { href: P.calculadora, label: 'Leveller calculator' }, faqs: FAQ_CALCULADORA_EN },
       { id: 'tripod', title: 'Levelling tripods and the alternative', link: { href: P.vsTripode, label: 'Levelling tripods compared' }, faqs: FAQ_TRIPODE_EN },
       { id: 'tiles', title: 'Tile installation', link: { href: P.azulejos, label: 'Tile levelling system' }, faqs: TILE_FAQ_EN },
-    ]
-  : [
+    ],
+  it: [
+      { id: 'livellamento', title: 'Livellamento con massetto autolivellante', link: { href: P.nivelacion, label: 'Sistemi di livellamento' }, faqs: FAQ_NIVELACION_IT },
+      { id: 'piko', title: 'PIKO · riscaldamento a pavimento', link: { href: P.piko, label: 'Scheda del PIKO' }, faqs: FAQ_PIKO_IT },
+      { id: 'universale', title: 'Livellatore Universale · massetti su solaio', link: { href: P.universal, label: 'Scheda del Livellatore Universale' }, faqs: FAQ_UNIVERSAL_IT },
+      { id: 'quantita', title: 'Quantità e calcolo', link: { href: P.calculadora, label: 'Calcolatore di livellatori' }, faqs: FAQ_CALCULADORA_IT },
+      { id: 'treppiedi', title: 'Treppiedi di livellamento e l’alternativa', link: { href: P.vsTripode, label: 'Confronto con i treppiedi' }, faqs: FAQ_TRIPODE_IT },
+      { id: 'piastrelle', title: 'Posa di piastrelle', link: { href: P.azulejos, label: 'Sistema livellante per piastrelle' }, faqs: TILE_FAQ_IT },
+    ],
+  es: [
       { id: 'nivelacion', title: 'Nivelación con mortero autonivelante', link: { href: P.nivelacion, label: 'Sistemas de nivelación' }, faqs: FAQ_NIVELACION },
       { id: 'piko', title: 'PIKO · suelo radiante', link: { href: P.piko, label: 'Ficha del PIKO' }, faqs: FAQ_PIKO },
       { id: 'universal', title: 'Nivelador Universal · recrecidos', link: { href: P.universal, label: 'Ficha del Nivelador Universal' }, faqs: FAQ_UNIVERSAL },
       { id: 'cantidades', title: 'Cantidades y cálculo', link: { href: P.calculadora, label: 'Calculadora de niveladores' }, faqs: FAQ_CALCULADORA },
       { id: 'tripode', title: 'Trípodes de nivelación (arañas) y su alternativa', link: { href: P.vsTripode, label: 'Comparativa con los trípodes' }, faqs: FAQ_TRIPODE },
       { id: 'azulejos', title: 'Colocación de azulejos', link: { href: P.azulejos, label: 'Sistema para azulejos' }, faqs: TILE_FAQ },
-    ];
+    ],
+}[lang];
 // Schema: cada pregunta una sola vez
 const seen = new Set<string>();
 const all = grupos.flatMap((g) => g.faqs).filter((f) => (seen.has(f.q) ? false : (seen.add(f.q), true)));
-const T = EN
-  ? {
+const T = {
+  en: {
       title: 'FAQ about screed levellers | KREOX',
       description: 'Clear answers about the Insulation and Universal Screed Levellers, how many per m², metal tripods, spare parts and the KREOX tile system.',
       crumb: 'FAQ', eyebrow: 'Help', heroTitle: 'Frequently asked', heroAccent: 'questions',
@@ -45,8 +55,18 @@ const T = EN
       empty1: 'We could not find that question.', empty2: 'Write to us', empty3: 'and we will answer it.',
       result: 'result', results: 'results',
       ctaTitle: 'Can’t find your answer?', ctaText: 'Message us on WhatsApp: our sales team will advise you with no obligation.',
-    }
-  : {
+    },
+  it: {
+      title: 'Domande frequenti sui livellatori per massetto | KREOX',
+      description: 'Risposte chiare su PIKO, Livellatore Universale, quanti livellatori per m², treppiedi in acciaio, ricambi e posa di piastrelle KREOX.',
+      crumb: 'Domande frequenti', eyebrow: 'Aiuto', heroTitle: 'Domande', heroAccent: 'frequenti',
+      lead: `${all.length} risposte chiare sui nostri livellatori per massetto autolivellante e sul sistema per la posa di piastrelle.`,
+      search: 'Cerca una domanda', searchPh: 'Es.: riscaldamento a pavimento, laser, m²…', topics: 'Argomenti',
+      empty1: 'Non abbiamo trovato questa domanda.', empty2: 'Scrivici', empty3: 'e ti rispondiamo.',
+      result: 'risultato', results: 'risultati',
+      ctaTitle: 'Non trovi la risposta?', ctaText: 'Scrivici su WhatsApp: il nostro ufficio commerciale ti consiglia senza impegno.',
+    },
+  es: {
       title: 'Preguntas frecuentes sobre niveladores | KREOX',
       description: 'Respuestas claras sobre PIKO, Nivelador Universal, cuántos niveladores por m², trípodes de acero, recambios y colocación de azulejos KREOX.',
       crumb: 'Preguntas frecuentes', eyebrow: 'Ayuda', heroTitle: 'Preguntas', heroAccent: 'frecuentes',
@@ -55,7 +75,8 @@ const T = EN
       empty1: 'No hemos encontrado esa pregunta.', empty2: 'Escríbenos', empty3: 'y te respondemos.',
       result: 'resultado', results: 'resultados',
       ctaTitle: '¿No encuentras tu respuesta?', ctaText: 'Escríbenos por WhatsApp: nuestro departamento comercial te asesora sin compromiso.',
-    };
+    },
+}[lang];
 ---
 <Base
   overlay

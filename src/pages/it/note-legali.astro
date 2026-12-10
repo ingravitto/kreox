@@ -1,0 +1,26 @@
+---
+// Versione italiana di /aviso-legal/
+import Legal from '../../layouts/Legal.astro';
+import { SITE } from '../../data/site';
+---
+<Legal title="Note legali" description="Note legali di kreox.es, il sito di KREOX (KREOX 2026 S.L.): dati del titolare, condizioni d’uso e proprietà intellettuale." url="/it/note-legali/" updated="dicembre 2026">
+  <h2>Titolare del sito</h2>
+  <p>In conformità alla legge spagnola 34/2002 sui servizi della società dell’informazione e il commercio elettronico (LSSI-CE), i dati del titolare di questo sito sono:</p>
+  <ul>
+    <li><strong>Ragione sociale:</strong> {SITE.legalName}</li>
+    <li><strong>Codice fiscale (CIF):</strong> {SITE.cif}</li>
+    <li><strong>Sede:</strong> {SITE.address.street}, {SITE.address.postalCode} {SITE.address.city} ({SITE.address.region}), Spagna</li>
+    <li><strong>Telefono:</strong> {SITE.phone}</li>
+    <li><strong>Email:</strong> <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+    <li><strong>Marchio:</strong> KREOX</li>
+  </ul>
+  <h2>Condizioni d’uso</h2>
+  <p>Chi accede a questo sito diventa utente e accetta queste condizioni. L’utente si impegna a usare i contenuti in modo corretto, nel rispetto della legge, della buona fede e dell’ordine pubblico.</p>
+  <p>Il titolare può modificare le informazioni del sito senza preavviso e non risponde dei contenuti di siti di terzi raggiungibili tramite link.</p>
+  <h2>Informazioni sui prodotti</h2>
+  <p>I dati tecnici, le quantità e i calcoli pubblicati (compreso il calcolatore di livellatori) sono indicativi. Per ogni cantiere conferma quantità e uso con il nostro ufficio commerciale.</p>
+  <h2>Proprietà intellettuale e industriale</h2>
+  <p>I contenuti di questo sito (testi, fotografie, video, design, loghi e marchi, compreso il marchio KREOX e i nomi PIKO, Nivelador Universal, Kalzo, Kuña e Alikates) appartengono al titolare o a terzi che ne hanno autorizzato l’uso. I prodotti indicati come brevettati sono tutelati dalla normativa sulla proprietà industriale. Sono vietate la riproduzione, la distribuzione o la modifica senza autorizzazione scritta.</p>
+  <h2>Legge applicabile</h2>
+  <p>Queste condizioni sono regolate dalla legge spagnola. Questa versione in italiano è solo informativa; in caso di differenze prevale la <a href="/aviso-legal/" hreflang="es" lang="es">versione spagnola</a>.</p>
+</Legal>
