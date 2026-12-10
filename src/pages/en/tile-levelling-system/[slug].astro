@@ -40,7 +40,7 @@ const schema = [
   faqSchema(faqs),
 ];
 ---
-<Base overlay title={p.title} description={p.description} ogType="product" image={p.img.src} breadcrumbs={[{ name: 'Tile installation', url: R.azulejos }, { name: p.name, url }]} schema={schema}>
+<Base overlay title={p.title} description={p.description} ogType="product" image={p.img} breadcrumbs={[{ name: 'Tile installation', url: R.azulejos }, { name: p.name, url }]} schema={schema}>
   <PageHero
     eyebrow="Tile installation"
     title={p.name}

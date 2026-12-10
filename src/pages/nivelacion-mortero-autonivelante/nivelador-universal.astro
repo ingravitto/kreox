@@ -1,4 +1,5 @@
 ---
+import { webImg } from '../../lib/webimg';
 import ProductPage from '../../components/ProductPage.astro';
 import { NIVELACION, PRODUCTOS, M2_POR_NIVELADOR } from '../../data/site';
 import { FAQ_UNIVERSAL } from '../../data/faqs';
@@ -23,7 +24,7 @@ const schema = [
     name: P.nombreCompleto,
     alternateName: ['Nivelador Universal KREOX'],
     description: 'Nivelador con base plana y reforzada para marcar la altura de acabado del mortero autonivelante en recrecidos sobre cualquier superficie. Regulable por láser, reutilizable, sin óxido y con recambios por piezas. Unos 250 g por unidad.',
-    images: [imgProducto.src, imgPlano.src],
+    images: [await webImg(imgProducto, { format: 'webp' }), await webImg(imgPlano, { format: 'webp' })],
     weightG: P.pesoG,
     related: `${NIVELACION}piko/`,
     props: [
@@ -49,7 +50,7 @@ const schema = [
     title: 'Nivelador Universal: recrecidos sin trípodes de acero | KREOX',
     description: 'Nivelador Universal KREOX: base plana y reforzada para recrecidos con mortero autonivelante sobre cualquier superficie. Reutilizable y con recambios.',
     schema,
-    image: imgProducto.src,
+    image: imgBg,
   }}
   hero={{
     eyebrow: 'Nivelador de mortero autonivelante',
@@ -83,11 +84,11 @@ const schema = [
   ]}
   steps={[
     { title: 'Apoya el nivelador', text: `Sobre la superficie a recrecer: la base plana lo mantiene estable. Aproximadamente uno por m².` },
-    { title: 'Marca la cota', text: 'Con un láser nivelador, habitual o con receptor.' },
-    { title: 'Ajusta la anilla', text: 'Deslízala hasta la línea marcada por el láser.' },
+    { title: 'Tira el láser', text: 'Láser nivelador habitual o con receptor.' },
+    { title: 'Ajusta la anilla', text: 'Deslízala hasta la línea del láser.' },
     { title: 'Vierte y retira', text: 'Mortero hasta la anilla; retira el nivelador y límpialo para la siguiente obra.' },
   ]}
-  video={{ src: '/videos/nivelador-universal-instalacion.mp4', poster: '/videos/nivelador-universal-instalacion-poster.jpg', text: 'Instalación real: marcado con láser con receptor y ajuste de la anilla.', duration: 119 }}
+  video={{ src: '/videos/nivelador-universal-instalacion.mp4', poster: '/videos/nivelador-universal-instalacion-poster.jpg', text: 'Instalación real: se tira el láser con receptor y se ajusta la anilla.', duration: 119 }}
   parts={[
     { img: imgBase, alt: 'Base niveladora universal de recambio', name: 'Base niveladora universal', caja: 'Reforzada · caja de 40' },
     { img: imgAnilla, alt: 'Anilla metálica niveladora universal de recambio', name: 'Anilla metálica zincada · Novedad', caja: 'Caja de 40' },

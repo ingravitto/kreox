@@ -1,4 +1,5 @@
 ---
+import { webImg } from '../../../lib/webimg';
 // English version of /nivelacion-mortero-autonivelante/recambios/
 import PageHero from '../../../components/PageHero.astro';
 import imgHeroBg from '../../../assets/img/hero-productos-kreox.jpg';
@@ -28,9 +29,9 @@ const faqs = [
   { q: 'How are the spare parts sold?', a: `In boxes: ${washer.name.toLowerCase()}, ${washer.caja} units; ${base.name.toLowerCase()}, ${base.caja} units; ${ring.name.toLowerCase()}, ${ring.caja} units.` },
   { q: 'How do I get spare part prices?', a: 'Message us on WhatsApp with the parts you need and we will send you leveller and spare part prices.' },
 ];
-const schema = items.map((it) =>
-  productSchema({ id: `${url}#${it.id}`, name: it.name, description: `${it.text} Spare part for ${it.para}. Box of ${it.caja} units.`, images: [it.img.src], category: 'Screed levellers', props: [['Compatible with', it.para], ['Packaging', `Box of ${it.caja} units`]] }),
-).concat([faqSchema(faqs)]);
+const schema = (await Promise.all(items.map(async (it) =>
+  productSchema({ id: `${url}#${it.id}`, name: it.name, description: `${it.text} Spare part for ${it.para}. Box of ${it.caja} units.`, images: [await webImg(it.img, { format: 'webp' })], category: 'Screed levellers', props: [['Compatible with', it.para], ['Packaging', `Box of ${it.caja} units`]] }),
+))).concat([faqSchema(faqs)]);
 ---
 <Base
   overlay

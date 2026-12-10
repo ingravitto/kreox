@@ -1,4 +1,5 @@
 ---
+import { webImg } from '../../../lib/webimg';
 // English version of /nivelacion-mortero-autonivelante/nivelador-universal/
 import ProductPage from '../../../components/ProductPage.astro';
 import { PRODUCTOS, M2_POR_NIVELADOR } from '../../../data/site';
@@ -26,7 +27,7 @@ const schema = [
     name: 'KREOX Universal Screed Leveller',
     alternateName: ['Nivelador Universal', 'Nivelador Universal KREOX', P.nombreCompleto, 'Universal raised leveller'],
     description: 'Leveller with a flat, reinforced base to mark the datum height of liquid screed in screeds on any surface. Laser adjustable, reusable, rust-free and with spare parts by piece. About 250 g per unit.',
-    images: [imgProducto.src, imgPlano.src],
+    images: [await webImg(imgProducto, { format: 'webp' }), await webImg(imgPlano, { format: 'webp' })],
     weightG: P.pesoG,
     category: 'Screed levellers',
     related: R.piko,
@@ -52,7 +53,7 @@ const schema = [
     title: 'Universal Screed Leveller for liquid screed | KREOX',
     description: 'The KREOX Universal Screed Leveller has a flat, reinforced base for liquid screed on any surface. Reusable, with spare parts. Made in Spain.',
     schema,
-    image: imgProducto.src,
+    image: imgBg,
   }}
   hero={{
     eyebrow: 'Flat-base screed leveller',

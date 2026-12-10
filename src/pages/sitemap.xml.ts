@@ -97,10 +97,10 @@ const REEL: Vid = { file: '/videos/reel-kreox-piko-universal.mp4', thumb: pikoSu
 
 const VIDEOS: Record<string, Vid[]> = {
   '/': [{ file: '/videos/hero-niveladores-kreox-v3.mp4', thumb: hero, title: 'Niveladores KREOX sobre mortero autonivelante', description: 'PIKO y Nivelador Universal de KREOX sobre mortero autonivelante recién vertido.', duration: 10 }, REEL],
-  [`${NIVELACION}piko/`]: [{ file: '/videos/piko-vertido-suelo-radiante-v2.mp4', thumb: pikoFin, title: 'PIKO: vertido de mortero autonivelante sobre suelo radiante', description: 'El mortero autonivelante cubre el suelo radiante y sube hasta la anilla de los niveladores PIKO, marcada con láser.', duration: 8 }, REEL],
+  [`${NIVELACION}piko/`]: [{ file: '/videos/piko-vertido-suelo-radiante-v2.mp4', thumb: pikoFin, title: 'PIKO: vertido de mortero autonivelante sobre suelo radiante', description: 'El mortero autonivelante cubre el suelo radiante y sube hasta la anilla de los niveladores PIKO, ajustada a la línea del láser.', duration: 8 }, REEL],
   [`${NIVELACION}nivelador-universal/`]: [
     { file: '/videos/universal-vertido-recrecido-v3.mp4', thumb: uniFin, title: 'Nivelador Universal: recrecido con mortero autonivelante', description: 'El mortero autonivelante avanza sobre la solera entre los Niveladores Universales de KREOX.', duration: 10 },
-    { file: '/videos/nivelador-universal-instalacion.mp4', thumb: uniPlano, title: 'Instalación del Nivelador Universal en obra', description: 'Marcado de la cota con láser con receptor y ajuste de la anilla del Nivelador Universal.', duration: 119 },
+    { file: '/videos/nivelador-universal-instalacion.mp4', thumb: uniPlano, title: 'Instalación del Nivelador Universal en obra', description: 'Se tira el láser con receptor y se ajusta la anilla del Nivelador Universal.', duration: 119 },
   ],
   [E.home]: [{ file: '/videos/hero-niveladores-kreox-v3.mp4', thumb: hero, title: 'KREOX levellers on liquid screed', description: 'KREOX Insulation and Universal Screed Levellers on freshly poured liquid screed.', duration: 10 }],
   [E.piko]: [{ file: '/videos/piko-vertido-suelo-radiante-v2.mp4', thumb: pikoFin, title: 'Insulation Screed Leveller: pouring liquid screed over underfloor heating', description: 'Liquid screed covers the underfloor heating and rises up to the ring of the Insulation Screed Levellers, set with a laser.', duration: 8 }],

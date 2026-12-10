@@ -20,7 +20,7 @@ import { getNoticias, getNews } from '../data/noticias';
 
 interface Props {
   kind: 'piko' | 'universal';
-  seo: { title: string; description: string; schema: Record<string, unknown>[]; image: string };
+  seo: { title: string; description: string; schema: Record<string, unknown>[]; image: string | ImageMetadata };
   hero: { eyebrow: string; title: string; accent: string; lead: string; bg: ImageMetadata; bgAlt: string; product: ImageMetadata; productAlt: string };
   kpis: { v: string; u?: string; l: string }[];
   plano: { img: ImageMetadata; alt: string };
@@ -71,7 +71,7 @@ const L = EN
       makerT: 'Fabricado por KREOX. ', makerD: 'Diseño propio, inyectado en nuestra planta y patentado. Recambios directos de fábrica.', dataEyebrow: 'Ficha técnica · al milímetro', dataTitle: `Datos técnicos del ${p.name}`, plano: 'Medidas en milímetros según el plano del fabricante.',
       howEyebrow: 'Cómo funciona', howTitle: isPiko ? 'Del aislamiento a la cota,' : 'De la solera a la cota,', howAccent: `en ${nSteps} pasos.`, howText: 'Pulsa cada paso o baja con el scroll y verás el proceso en un corte de la obra.',
       installEyebrow: 'Instalación real', installTitle: 'Así se coloca en obra',
-      installChecks: ['Marcado de la cota con láser con receptor.', 'También funciona con láser habitual.', 'Ajuste de la anilla hasta la línea marcada por el láser.'],
+      installChecks: ['Se tira el láser con receptor.', 'También vale el láser habitual.', 'Se ajusta la anilla hasta la línea del láser.'],
       videoAria: `Vídeo de instalación del ${p.name}`, noVideo: 'Tu navegador no puede reproducir el vídeo.', download: 'Descárgalo aquí', pause: 'Pausar vídeo', sound: 'Activar sonido',
       onSite: 'En obra',
       marquee: ['Sin óxido', 'Reutilizable', 'Láser habitual o con receptor', 'Anilla visual de nivel', 'Recambios por piezas', 'Producto patentado'],

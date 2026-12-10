@@ -1,7 +1,7 @@
 ---
 title: 'Cómo nivelar mortero autonivelante sobre suelo radiante, paso a paso'
 seoTitle: 'Cómo nivelar mortero autonivelante en suelo radiante | KREOX'
-description: 'Guía para nivelar mortero autonivelante sobre suelo radiante con niveladores PIKO: cuántos colocar, cómo marcar la cota con láser y cómo verter.'
+description: 'Guía para nivelar mortero autonivelante sobre suelo radiante con niveladores PIKO: cuántos colocar, cómo tirar el láser y ajustar la anilla, y cómo verter.'
 date: 2026-11-13
 category: nivelacion
 products: [piko, recambios]
@@ -10,13 +10,13 @@ imageAlt: 'Mortero autonivelante recién vertido sobre suelo radiante, enrasado 
 faq:
   - q: '¿Cuántos niveladores hacen falta para nivelar un suelo radiante?'
     a: 'Como referencia, uno por m² aproximadamente, repartidos en cuadrícula de 1 m. Para 100 m² son unos 100 PIKO, es decir, una caja de 100 unidades.'
-  - q: '¿Se puede marcar la cota con un láser normal?'
-    a: 'Sí. El PIKO se ajusta tanto con láser habitual como con láser con receptor: basta con llevar la anilla a la línea que marca el láser.'
+  - q: '¿Puedo tirar la cota con un láser normal, sin receptor?'
+    a: 'Sí. El PIKO se ajusta tanto con láser habitual como con láser con receptor: basta con llevar la anilla a la línea del láser.'
   - q: '¿Qué se hace con los niveladores después del vertido?'
     a: 'Se retiran, se limpian con agua y se guardan para la siguiente obra. Si la arandela se desgasta, se cambia solo esa pieza.'
 ---
 
-**Para nivelar mortero autonivelante sobre suelo radiante se colocan niveladores clavados en la placa de aislamiento, aproximadamente uno por m², se marca la cota de acabado con un láser, se ajusta la anilla de cada nivelador a esa línea y se vierte el mortero hasta cubrir la anilla.** Con el [PIKO de KREOX](/nivelacion-mortero-autonivelante/piko/) todo el proceso se hace sin trípodes de acero, con un nivelador de unos 20 gramos que no se oxida y se reutiliza.
+**Para nivelar mortero autonivelante sobre suelo radiante se colocan niveladores clavados en la placa de aislamiento, aproximadamente uno por m², se tira el láser a la cota de acabado, se ajusta la anilla de cada nivelador a esa línea y se vierte el mortero hasta cubrir la anilla.** Con el [PIKO de KREOX](/nivelacion-mortero-autonivelante/piko/) todo el proceso se hace sin trípodes de acero, con un nivelador de unos 20 gramos que no se oxida y se reutiliza.
 
 ## Qué necesitas
 
@@ -28,9 +28,9 @@ faq:
 
 El PIKO tiene una punta que entra en la placa de aislamiento del suelo radiante sin herramientas. Repártelos por toda la superficie, aproximadamente **uno por m²** (en cuadrícula de 1 m), para tener puntos de referencia en toda la estancia.
 
-## Paso 2 · Marca la cota de acabado con láser
+## Paso 2 · Tira el láser a la cota de acabado
 
-Coloca el láser y marca la altura a la que debe quedar la superficie del mortero. Esa línea es la referencia para todos los niveladores.
+Planta el láser y tíralo a la altura a la que debe quedar la superficie del mortero. Esa línea es la referencia para todos los niveladores.
 
 ## Paso 3 · Ajusta la anilla de cada PIKO
 

@@ -1,4 +1,5 @@
 ---
+import { webImg } from '../../lib/webimg';
 import PageHero from '../../components/PageHero.astro';
 import imgHeroBg from '../../assets/img/fondo-piedra-productos-kreox.jpg';
 import { Image } from 'astro:assets';
@@ -42,11 +43,11 @@ const article = {
   mainEntityOfPage: `${SITE.url}${url}`,
   author: { '@type': 'Organization', name: n.data.author === 'Equipo KREOX' ? 'KREOX' : n.data.author },
   publisher: { '@id': ORG_ID },
-  ...(n.data.image ? { image: [new URL(n.data.image.src, SITE.url).href] } : {}),
+  ...(n.data.image ? { image: [new URL(await webImg(n.data.image, { format: 'jpg' }), SITE.url).href] } : {}),
 };
 const schema = [article, ...(n.data.faq.length ? [faqSchema(n.data.faq)] : [])];
 ---
-<Base overlay title={n.data.seoTitle ?? `${n.data.title} | KREOX`} description={n.data.description} ogType="article" image={n.data.image?.src} breadcrumbs={[{ name: 'Noticias', url: '/noticias/' }, { name: n.data.title, url }]} schema={schema}>
+<Base overlay title={n.data.seoTitle ?? `${n.data.title} | KREOX`} description={n.data.description} ogType="article" image={n.data.image} breadcrumbs={[{ name: 'Noticias', url: '/noticias/' }, { name: n.data.title, url }]} schema={schema}>
   <PageHero compact eyebrow={CATEGORIAS[n.data.category]} title={n.data.title} lead={n.data.description} bg={imgHeroBg} crumbs={[{ name: 'Noticias', url: '/noticias/' }, { name: n.data.title, url }]} />
   <article class="section">
     <div class="container">

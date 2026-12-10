@@ -16,7 +16,7 @@ faq:
     a: 'La base niveladora universal, la anilla metálica niveladora universal y la arandela niveladora.'
 ---
 
-**Para marcar la cota de un recrecido con mortero autonivelante se apoyan niveladores sobre el soporte, aproximadamente uno por m², se marca la altura de acabado con un láser, se ajusta la anilla de cada nivelador a esa línea y se vierte el mortero hasta la anilla.** Sobre forjado, solera o pavimento existente, donde no se puede clavar nada, se usa el [Nivelador Universal de KREOX](/nivelacion-mortero-autonivelante/nivelador-universal/), que se apoya sobre su base plana.
+**Para marcar la cota de un recrecido con mortero autonivelante se apoyan niveladores sobre el soporte, aproximadamente uno por m², se tira el láser a la altura de acabado, se ajusta la anilla de cada nivelador a esa línea y se vierte el mortero hasta la anilla.** Sobre forjado, solera o pavimento existente, donde no se puede clavar nada, se usa el [Nivelador Universal de KREOX](/nivelacion-mortero-autonivelante/nivelador-universal/), que se apoya sobre su base plana.
 
 ## Qué necesitas
 
@@ -28,9 +28,9 @@ faq:
 
 Coloca los Niveladores Universales sobre la superficie que vas a recrecer, aproximadamente **uno por m²** (en cuadrícula de 1 m). Su base plana y reforzada los mantiene estables.
 
-## Paso 2 · Marca la cota con láser
+## Paso 2 · Tira el láser
 
-Marca con el láser la altura de acabado del recrecido.
+Tira el láser a la altura de acabado del recrecido.
 
 ## Paso 3 · Ajusta las anillas
 

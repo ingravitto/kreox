@@ -1,4 +1,5 @@
 ---
+import { webImg } from '../../lib/webimg';
 import ProductPage from '../../components/ProductPage.astro';
 import { NIVELACION, PRODUCTOS, M2_POR_NIVELADOR } from '../../data/site';
 import { FAQ_PIKO } from '../../data/faqs';
@@ -27,7 +28,7 @@ const schema = [
     name: P.nombreCompleto,
     alternateName: ['PIKO KREOX', 'Nivelador Aislamiento 1 PiKo'],
     description: 'Nivelador para mortero autonivelante que se clava en la placa de aislamiento del suelo radiante y marca la altura de acabado con una anilla regulable por láser. Sustituye al trípode de acero: unos 20 g por unidad, no se oxida y es reutilizable.',
-    images: [imgProducto.src, imgPlano.src],
+    images: [await webImg(imgProducto, { format: 'webp' }), await webImg(imgPlano, { format: 'webp' })],
     weightG: P.pesoG,
     related: `${NIVELACION}nivelador-universal/`,
     props: [
@@ -52,7 +53,7 @@ const schema = [
     title: 'PIKO: nivelador para suelo radiante, sin trípodes | KREOX',
     description: 'PIKO de KREOX sustituye al trípode de acero en suelo radiante: 20 g, sin óxido, reutilizable y compatible con láser. Producto patentado, fabricado en España.',
     schema,
-    image: imgProducto.src,
+    image: imgBg,
   }}
   hero={{
     eyebrow: 'Nivelador de mortero autonivelante',
@@ -85,8 +86,8 @@ const schema = [
   ]}
   steps={[
     { title: 'Clava el PIKO', text: `En la placa de aislamiento del suelo radiante, sin herramientas. Aproximadamente uno por m².` },
-    { title: 'Marca la cota', text: 'Con un láser nivelador, habitual o con receptor.' },
-    { title: 'Ajusta la anilla', text: 'Deslízala hasta la línea marcada por el láser.' },
+    { title: 'Tira el láser', text: 'Láser nivelador habitual o con receptor.' },
+    { title: 'Ajusta la anilla', text: 'Deslízala hasta la línea del láser.' },
     { title: 'Vierte y retira', text: 'Mortero hasta la anilla. Después retira el PIKO y límpialo para la próxima obra.' },
   ]}
   gallery={[
@@ -107,7 +108,7 @@ const schema = [
     poster: '/videos/reel-kreox-piko-universal-poster.jpg',
     eyebrow: 'En 30 segundos',
     title: 'Nivelar un suelo nunca fue tan fácil',
-    checks: ['Lo clavas en el aislamiento.', 'Marcas la altura con el láser.', 'Subes la anilla y viertes el mortero.'],
+    checks: ['Lo clavas en el aislamiento.', 'Tiras el láser.', 'Subes la anilla y viertes el mortero.'],
     text: 'Vídeo con sonido y subtítulos en español.',
     duration: 32,
   }}

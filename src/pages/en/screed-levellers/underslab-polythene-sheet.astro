@@ -1,4 +1,5 @@
 ---
+import { webImg } from '../../../lib/webimg';
 // English version of /nivelacion-mortero-autonivelante/lamina-bajo-solera/
 import PageHero from '../../../components/PageHero.astro';
 import { Image } from 'astro:assets';
@@ -19,7 +20,7 @@ const schema = [
     id: url,
     name: 'Underslab polythene sheet',
     description: 'Polythene sheet to waterproof concrete slabs, foundations and pavements. It is laid over the drainage gravel and under the mesh.',
-    images: [img.src],
+    images: [await webImg(img, { format: 'webp' })],
     category: 'Flooring accessories',
     props: [['Use', 'Waterproofing under slabs, foundations and pavements'], ['Material', 'Polythene']],
   }),

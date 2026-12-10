@@ -9,7 +9,7 @@ image: ../../assets/img/hf-anhidrita-suelo-radiante-piko.jpg
 imageAlt: 'Mortero de anhidrita de color crema bombeado sobre suelo radiante, enrasado a la anilla de los niveladores PIKO; al fondo, la placa de aislamiento aún sin cubrir y el láser en su trípode'
 faq:
   - q: '¿Los niveladores KREOX sirven para mortero de anhidrita?'
-    a: 'Sí. El PIKO y el Nivelador Universal valen para mortero autonivelante de cemento y de anhidrita. La cota se marca igual: anilla a la línea del láser y mortero hasta la anilla.'
+    a: 'Sí. El PIKO y el Nivelador Universal valen para mortero autonivelante de cemento y de anhidrita. Se trabaja igual: se tira el láser, anilla a su línea y mortero hasta la anilla.'
   - q: '¿Cuántos niveladores necesito para bombear anhidrita?'
     a: 'Uno por m² aproximadamente, en cuadrícula de 1 m. Para 100 m² son unos 100 niveladores: una caja de PIKO o tres cajas de Nivelador Universal.'
   - q: '¿Qué nivelador uso con anhidrita sobre suelo radiante?'
@@ -18,7 +18,7 @@ faq:
     a: 'Porque hacen lo mismo pesando mucho más: un trípode de acero ronda 1 kg y hay que asentar sus tres patas en cada punto. Un PIKO pesa unos 20 g y cien caben en una caja.'
 ---
 
-**Para nivelar un mortero de anhidrita sin trípodes se colocan niveladores de plástico, uno por m² aproximadamente, se marca la cota de acabado con el láser, se ajusta la anilla de cada nivelador a esa línea y se bombea la anhidrita hasta la altura de las anillas.** Sobre suelo radiante se usa el [PIKO](/nivelacion-mortero-autonivelante/piko/), que se clava en la placa de aislamiento; en recrecidos sobre forjado, solera o pavimento existente, el [Nivelador Universal](/nivelacion-mortero-autonivelante/nivelador-universal/), que se apoya sobre su base plana.
+**Para nivelar un mortero de anhidrita sin trípodes se colocan niveladores de plástico, uno por m² aproximadamente, se tira el láser a la cota de acabado, se ajusta la anilla de cada nivelador a esa línea y se bombea la anhidrita hasta la altura de las anillas.** Sobre suelo radiante se usa el [PIKO](/nivelacion-mortero-autonivelante/piko/), que se clava en la placa de aislamiento; en recrecidos sobre forjado, solera o pavimento existente, el [Nivelador Universal](/nivelacion-mortero-autonivelante/nivelador-universal/), que se apoya sobre su base plana.
 
 ## Anhidrita y niveladores: lo que cambia y lo que no
 
@@ -32,9 +32,9 @@ Los niveladores KREOX marcan la cota igual con anhidrita que con autonivelante d
 
 Repártelos por toda la superficie, aproximadamente **uno por m²** en cuadrícula de 1 m. En suelo radiante, el PIKO se clava en la placa de aislamiento sin herramientas. En recrecidos, el Nivelador Universal se deja apoyado sobre el soporte.
 
-### 2 · Marca la cota con el láser
+### 2 · Tira el láser
 
-Coloca el láser en su trípode y marca la altura de acabado. Sirve el láser habitual o un láser con receptor.
+Planta el láser en su trípode y tíralo a la altura de acabado. Sirve el láser habitual o un láser con receptor.
 
 ### 3 · Ajusta la anilla de cada nivelador
 

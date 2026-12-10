@@ -1,4 +1,5 @@
 ---
+import { webImg } from '../../lib/webimg';
 import PageHero from '../../components/PageHero.astro';
 import imgHeroBg from '../../assets/img/fondo-piedra-productos-kreox.jpg';
 import { Image } from 'astro:assets';
@@ -16,7 +17,7 @@ const schema = [
     id: url,
     name: 'Lámina de polietileno bajo solera',
     description: 'Lámina de polietileno para impermeabilizar soleras de hormigón, cimientos y aceras. Se instala sobre la grava de drenaje y bajo el mallazo.',
-    images: [img.src],
+    images: [await webImg(img, { format: 'webp' })],
     props: [['Uso', 'Impermeabilización bajo solera, cimientos y aceras'], ['Material', 'Polietileno']],
   }),
 ];

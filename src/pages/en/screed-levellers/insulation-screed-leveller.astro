@@ -1,4 +1,5 @@
 ---
+import { webImg } from '../../../lib/webimg';
 // English version of /nivelacion-mortero-autonivelante/piko/ (in English the PIKO is called "Insulation Screed Leveller")
 import ProductPage from '../../../components/ProductPage.astro';
 import { PRODUCTOS, M2_POR_NIVELADOR } from '../../../data/site';
@@ -30,7 +31,7 @@ const schema = [
     name: 'KREOX Insulation Screed Leveller',
     alternateName: ['PIKO', 'PIKO KREOX', P.nombreCompleto, 'Leveller Insulation 1 Tip'],
     description: 'Screed leveller that is pushed into the insulation board of underfloor heating and marks the datum height with a laser-adjustable ring. It replaces the metal tripod: about 20 g per unit, rust-free and reusable.',
-    images: [imgProducto.src, imgPlano.src],
+    images: [await webImg(imgProducto, { format: 'webp' }), await webImg(imgPlano, { format: 'webp' })],
     weightG: P.pesoG,
     category: 'Screed levellers',
     related: R.universal,
@@ -56,7 +57,7 @@ const schema = [
     title: 'Insulation Screed Leveller for UFH | KREOX',
     description: 'The KREOX Insulation Screed Leveller replaces the metal tripod on underfloor heating: 20 g, rust-free, reusable and laser compatible. Made in Spain.',
     schema,
-    image: imgProducto.src,
+    image: imgBg,
   }}
   hero={{
     eyebrow: 'Insulation screed leveller',

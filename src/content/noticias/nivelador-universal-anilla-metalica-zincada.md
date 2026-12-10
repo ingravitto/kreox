@@ -1,7 +1,7 @@
 ---
 title: 'Nueva anilla metálica zincada para el Nivelador Universal'
 seoTitle: 'Nivelador Universal: nueva anilla metálica zincada | KREOX'
-description: 'El Nivelador Universal de KREOX estrena anilla metálica de acero zincado (electrocincado), en color plata y protegida contra la corrosión. También como recambio.'
+description: 'El Nivelador Universal estrena anilla metálica de acero zincado (electrocincado), color plata y protegida contra la corrosión. También como recambio.'
 date: 2026-12-02
 category: nivelacion
 products: [universal, recambios]

@@ -1,7 +1,7 @@
 ---
 title: 'New zinc-plated metal ring for the Universal Screed Leveller'
 seoTitle: 'Universal Screed Leveller: new zinc-plated metal ring | KREOX'
-description: 'The KREOX Universal Screed Leveller now has a zinc-plated (electro-galvanised) metal ring: silver in colour and protected against corrosion. Also as a spare part.'
+description: 'The Universal Screed Leveller now has a zinc-plated (electro-galvanised) metal ring: silver, and protected against corrosion. Also sold as a spare part.'
 date: 2026-12-02
 category: nivelacion
 products: [universal, recambios]
