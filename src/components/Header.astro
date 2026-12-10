@@ -1,24 +1,24 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/img/kreox-logo-blanco.png';
-import { NAV, NAV_EN, SITE, waInfo } from '../data/site';
+import { NAVS, SITE, waInfo } from '../data/site';
 import { useT } from '../i18n/ui';
 import { counterpart } from '../i18n/routes';
 import WaIcon from './WaIcon.astro';
 interface Props { overlay?: boolean }
 const { overlay = false } = Astro.props;
 const path = Astro.url.pathname;
-const isActive = (href: string) => (href === '/' || href === '/en/' ? path === href : path.startsWith(href));
+const isActive = (href: string) => (href === '/' || href === '/en/' || href === '/it/' ? path === href : path.startsWith(href));
 const { lang, t, P } = useT(Astro.url);
-const nav = lang === 'en' ? NAV_EN : NAV;
+const nav = NAVS[lang];
 const pr = nav.products;
 const prodActive = pr.groups.some((g) => path.startsWith(g.href));
 // Selector de idioma: enlaza a la misma página en el otro idioma (o a su portada si no existe).
 const langs = [
   { code: 'es', label: 'ES', name: 'Español', href: path.startsWith('/404') ? '/' : lang === 'es' ? path : counterpart(path, 'es') },
   { code: 'en', label: 'EN', name: 'English', href: lang === 'en' ? path : counterpart(path, 'en') },
+  { code: 'it', label: 'IT', name: 'Italiano', href: lang === 'it' ? path : counterpart(path, 'it') },
 ] as const;
-const other = langs.find((l) => l.code !== lang)!;
 ---
 <header class:list={['site-header', { overlay }]} data-header>
   <div class="container bar">
@@ -72,7 +72,9 @@ const other = langs.find((l) => l.code !== lang)!;
       </nav>
     </div>
 
-    <a class="m-lang" href={other.href} lang={other.code} hreflang={other.code}>{other.label}<span class="visually-hidden"> · {other.name}</span></a>
+    <nav class="m-lang-bar" aria-label={t('langSwitch')}>
+      {langs.filter((l) => l.code !== lang).map((l) => <a class="m-lang" href={l.href} lang={l.code} hreflang={l.code}>{l.label}<span class="visually-hidden"> · {l.name}</span></a>)}
+    </nav>
     <button type="button" class="m-open" aria-haspopup="dialog" aria-controls="m-menu" aria-expanded="false" data-m-open>
       <span class="m-bars" aria-hidden="true"><i></i><i></i><i></i></span>
       <span class="m-open-label">{t('menu')}</span>
@@ -105,7 +107,7 @@ const other = langs.find((l) => l.code !== lang)!;
                 </a>
               </li>
             ))}
-            <li><a class="m-all" href={g.href} aria-current={path === g.href ? 'page' : undefined}>{t('seeAllIn')} {lang === 'en' ? g.label : g.label.toLowerCase()} →</a></li>
+            <li><a class="m-all" href={g.href} aria-current={path === g.href ? 'page' : undefined}>{t('seeAllIn')} {lang === 'es' ? g.label.toLowerCase() : g.label} →</a></li>
           </ul>
         </details>
       ))}
@@ -230,8 +232,9 @@ const other = langs.find((l) => l.code !== lang)!;
   .lang a:hover { color: var(--white); background: rgba(255,255,255,.08); }
   .lang a[aria-current] { background: var(--white); color: var(--ink); }
   .m-langs { margin-left: auto; margin-right: 12px; }
-  .m-lang { margin-left: auto; display: inline-grid; place-content: center; min-width: 46px; height: 46px; padding: 0 12px; border-radius: 999px; border: 0; background: rgba(255,255,255,.09); color: var(--white); text-decoration: none; font-size: .8rem; font-weight: 600; letter-spacing: .08em; }
-  .m-lang + .m-open { margin-left: 6px; }
+  .m-lang-bar { margin-left: auto; display: flex; gap: 4px; }
+  .m-lang { display: inline-grid; place-content: center; min-width: 40px; height: 46px; padding: 0 9px; border-radius: 999px; border: 0; background: rgba(255,255,255,.09); color: var(--white); text-decoration: none; font-size: .8rem; font-weight: 600; letter-spacing: .08em; }
+  .m-lang-bar + .m-open { margin-left: 6px; }
   .m-lang:hover, .m-open:hover { background: rgba(255,255,255,.16); }
   .m-open { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 16px 0 14px; border-radius: 999px; border: 0; background: rgba(255,255,255,.09); color: var(--white); font: 500 .9rem/1 var(--font); cursor: pointer; }
   .m-bars { display: grid; gap: 4px; }
@@ -273,6 +276,6 @@ const other = langs.find((l) => l.code !== lang)!;
   @media (min-width: 1120px) and (max-width: 1279px) { .bar { gap: 18px; } .menu > li > a, .menu-btn { padding: 10px 11px; font-size: .88rem; } }
   @media (min-width: 1120px) {
     .desktop, .actions { display: flex; }
-    .m-open, .m-lang { display: none; }
+    .m-open, .m-lang-bar { display: none; }
   }
 </style>

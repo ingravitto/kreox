@@ -8,13 +8,17 @@ import imgV2 from '../assets/img/video-como-hago-mi-pedido-kreox.jpg';
 interface Props { tone?: 'light' | 'paper' }
 const { tone = 'light' } = Astro.props;
 const { lang } = useT(Astro.url);
-const EN = lang === 'en';
-const T = EN
-  ? { eyebrow: 'Videos · quick help', title: 'Explained in a minute', note: 'Videos in Spanish.', video: 'Video', open: ' (opens YouTube in a new window)' }
-  : { eyebrow: 'Vídeos · ayuda rápida', title: 'Te lo explicamos en un minuto', note: '', video: 'Vídeo', open: ' (abre YouTube en una ventana nueva)' };
+const T = {
+  en: { eyebrow: 'Videos · quick help', title: 'Explained in a minute', note: 'Videos in Spanish.', video: 'Video', open: ' (opens YouTube in a new window)',
+    v: [['What are KREOX levellers?', 'KREOX team member showing a leveller and its ring'], ['How do I place an order?', 'KREOX team member explaining what arrives with an order']] },
+  it: { eyebrow: 'Video · aiuto rapido', title: 'Te lo spieghiamo in un minuto', note: 'Video in spagnolo.', video: 'Video', open: ' (apre YouTube in una nuova finestra)',
+    v: [['Cosa sono i livellatori KREOX?', 'Persona del team KREOX che mostra un livellatore e il suo anello'], ['Come faccio un ordine?', 'Persona del team KREOX che spiega cosa arriva con l’ordine']] },
+  es: { eyebrow: 'Vídeos · ayuda rápida', title: 'Te lo explicamos en un minuto', note: '', video: 'Vídeo', open: ' (abre YouTube en una ventana nueva)',
+    v: [['¿Qué son los niveladores KREOX?', 'Miembro del equipo de KREOX enseñando un nivelador y su anilla'], ['¿Cómo hago mi pedido?', 'Miembro del equipo de KREOX explicando qué llega con el pedido']] },
+}[lang];
 const vids = [
-  { id: '3CxGeVATm6o', img: imgV1, t: EN ? 'What are KREOX levellers?' : '¿Qué son los niveladores KREOX?', alt: EN ? 'KREOX team member showing a leveller and its ring' : 'Miembro del equipo de KREOX enseñando un nivelador y su anilla' },
-  { id: 'TKCxqeGa9zQ', img: imgV2, t: EN ? 'How do I place an order?' : '¿Cómo hago mi pedido?', alt: EN ? 'KREOX team member explaining what arrives with an order' : 'Miembro del equipo de KREOX explicando qué llega con el pedido' },
+  { id: '3CxGeVATm6o', img: imgV1, t: T.v[0][0], alt: T.v[0][1] },
+  { id: 'TKCxqeGa9zQ', img: imgV2, t: T.v[1][0], alt: T.v[1][1] },
 ];
 ---
 <section class:list={['section', { 'section--paper': tone === 'paper' }]}>

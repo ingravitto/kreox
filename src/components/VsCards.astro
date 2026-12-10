@@ -12,15 +12,20 @@ import imgLaser from '../assets/img/piko-laser-receptor-suelo-radiante.jpg';
 
 const { lang, t } = useT(Astro.url);
 const g = PRODUCTOS.piko.pesoG;
-const T = lang === 'en'
-  ? {
+const T = {
+  en: {
       bad: { tag: 'Before', title: 'Metal levelling tripods', items: [['Heavy and bulky', 'about 1 kg per tripod.'], ['Rust and hard to clean', 'the screed rusts the steel.'], ['Slow to place', 'all three legs have to be seated at every point.'], ['Dearer per unit', 'and you replace the whole tripod.']], pics: [[imgTriPesado, 'Heavy', 'Metal levelling tripods carried by a worker'], [imgTriOxido, 'They rust', 'Rusty metal levelling tripods'], [imgTriMortero, 'Legs to seat', 'Metal tripod standing in liquid screed']] },
       good: { tag: 'Now', title: t('prodPiko'), items: [['Light and compact', `about ${g} g; ${PRODUCTOS.piko.caja} per box.`], ['Rust-free, cleaned with water', 'and reused on the next job.'], ['Fast to place', 'pushed into the insulation board, with a visual ring to check the level.'], ['Cheaper per unit', 'with spare parts by piece.']], pics: [[imgCaja, '100 per box', 'Box of 100 Insulation Screed Levellers'], [imgLimpieza, 'Cleaned with water', 'Insulation Screed Levellers being rinsed with water'], [imgLaser, 'Set with a laser', 'Insulation Screed Leveller set with a laser with receiver on underfloor heating']] },
-    }
-  : {
+    },
+  it: {
+      bad: { tag: 'Prima', title: 'Treppiedi in acciaio', items: [['Pesanti e ingombranti', 'circa 1 kg per treppiede.'], ['Ruggine e pulizia difficile', 'il massetto fa arrugginire l’acciaio.'], ['Posa lenta', 'in ogni punto bisogna appoggiare bene le tre gambe.'], ['Più cari al pezzo', 'e si cambia tutto il treppiede.']], pics: [[imgTriPesado, 'Pesanti', 'Treppiedi in acciaio portati da un operaio'], [imgTriOxido, 'Arrugginiscono', 'Treppiedi di livellamento in acciaio arrugginiti'], [imgTriMortero, 'Gambe da appoggiare', 'Treppiede in acciaio nel massetto autolivellante']] },
+      good: { tag: 'Adesso', title: 'PIKO di KREOX', items: [['Leggero e compatto', `circa ${g} g; ${PRODUCTOS.piko.caja} pezzi per scatola.`], ['Niente ruggine, si lava con acqua', 'e si riusa nel cantiere successivo.'], ['Posa veloce', 'si pianta nel pannello isolante e il suo anello mostra la quota.'], ['Più economico al pezzo', 'e con ricambi per singolo pezzo.']], pics: [[imgCaja, '100 per scatola', 'Scatola da 100 PIKO'], [imgLimpieza, 'Si lava con acqua', 'PIKO lavati con acqua'], [imgLaser, 'Regolato col laser', 'PIKO regolato con laser e ricevitore su riscaldamento a pavimento']] },
+    },
+  es: {
       bad: { tag: 'Antes', title: 'Trípodes de acero (arañas)', items: [['Pesados y voluminosos', 'cerca de 1 kg por trípode.'], ['Óxido y limpieza difícil', 'el mortero oxida el acero.'], ['Colocación lenta', 'hay que asentar las tres patas en cada punto.'], ['Más caros por unidad', 'y se cambia el trípode entero.']], pics: [[imgTriPesado, 'Pesados', 'Trípodes de acero cargados por un operario'], [imgTriOxido, 'Se oxidan', 'Trípodes de nivelación de acero oxidados'], [imgTriMortero, 'Patas que asentar', 'Trípode de acero en el mortero autonivelante']] },
       good: { tag: 'Ahora', title: 'PIKO de KREOX', items: [['Ligero y compacto', `unos ${g} g; ${PRODUCTOS.piko.caja} unidades por caja.`], ['Sin óxido, se limpia con agua', 'y se reutiliza en la siguiente obra.'], ['Colocación rápida', 'se clava en el aislamiento y su anilla visual marca el nivel.'], ['Más económico por unidad', 'y con recambios por pieza.']], pics: [[imgCaja, '100 por caja', 'Caja de 100 PIKO'], [imgLimpieza, 'Se limpia con agua', 'PIKO limpiándose con agua'], [imgLaser, 'Ajuste con láser', 'PIKO ajustado con láser con receptor sobre suelo radiante']] },
-    };
+    },
+}[lang];
 const cards = [['bad', T.bad], ['good', T.good]] as const;
 ---
 <div class="vs2">

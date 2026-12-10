@@ -76,7 +76,7 @@ layout_start('SEO de ' . $url, 'seo');
       <dt>Titular (H1)</dt><dd><?= e($pag['h1']) ?></dd>
       <dt>Palabras</dt><dd><?= (int) $pag['words'] ?></dd>
       <dt>Datos estructurados</dt><dd><?= e($pag['schema'] ? implode(', ', $pag['schema']) : '—') ?></dd>
-      <dt>Idioma</dt><dd><?= e($pag['lang'] === 'en' ? 'Inglés' : 'Español') ?></dd>
+      <dt>Idioma</dt><dd><?= e(IDIOMAS[$pag['lang']] ?? 'Español') ?></dd>
     </dl>
   </aside>
 </div>

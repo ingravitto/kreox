@@ -1,5 +1,6 @@
 // Datos únicos de la empresa: se usan en cabecera, pie, schema, llms.txt y páginas legales.
 // Si cambia un teléfono o un email, se cambia SOLO aquí.
+import type { Lang } from '../i18n/routes';
 
 export const SITE = {
   url: 'https://kreox.es',
@@ -33,7 +34,7 @@ export const SITE = {
 const WA_BASE = 'https://api.whatsapp.com/send?phone=34611875047&text=';
 /** Interés de la consulta: personaliza el mensaje ya escrito de WhatsApp según la página. */
 export type Interes = 'piko' | 'universal' | 'recambios' | 'nivelacion' | 'azulejos' | 'general';
-const WA_MSG: Record<'es' | 'en', Record<Interes, string>> = {
+const WA_MSG: Record<Lang, Record<Interes, string>> = {
   es: {
     piko: 'Hola, quiero información sobre el PIKO para suelo radiante.',
     universal: 'Hola, quiero información sobre el Nivelador Universal para recrecidos.',
@@ -50,13 +51,21 @@ const WA_MSG: Record<'es' | 'en', Record<Interes, string>> = {
     azulejos: 'Hello, I would like information about the KREOX tile levelling system.',
     general: 'Hello, I would like information about KREOX levellers.',
   },
+  it: {
+    piko: 'Buongiorno, vorrei informazioni sul PIKO per riscaldamento a pavimento.',
+    universal: 'Buongiorno, vorrei informazioni sul Livellatore Universale per massetti.',
+    recambios: 'Buongiorno, vorrei informazioni sui ricambi per PIKO e Livellatore Universale.',
+    nivelacion: 'Buongiorno, vorrei informazioni sui livellatori KREOX per massetto autolivellante.',
+    azulejos: 'Buongiorno, vorrei informazioni sul sistema KREOX per la posa di piastrelle.',
+    general: 'Buongiorno, vorrei informazioni sui livellatori KREOX.',
+  },
 };
 /** Contacto principal de la web: WhatsApp con un mensaje ya escrito según el producto y el idioma. */
-export function waConsulta(interes: Interes = 'general', lang: 'es' | 'en' = 'es') {
+export function waConsulta(interes: Interes = 'general', lang: Lang = 'es') {
   return WA_BASE + encodeURIComponent(WA_MSG[lang][interes]);
 }
 /** Enlace general de WhatsApp con el mensaje en el idioma de la página. */
-export const waInfo = (lang: 'es' | 'en' = 'es') => waConsulta('general', lang);
+export const waInfo = (lang: Lang = 'es') => waConsulta('general', lang);
 
 export const NIVELACION = '/nivelacion-mortero-autonivelante/';
 export const AZULEJOS = '/colocacion-azulejos/';
@@ -138,6 +147,48 @@ export const NAV_EN: typeof NAV = {
     { label: 'Contact', href: '/en/contact/' },
   ],
 };
+
+const IT_NIV = '/it/livellatori-massetto/';
+const IT_AZU = '/it/sistema-livellante-piastrelle/';
+export const NAV_IT: typeof NAV = {
+  products: {
+    label: 'Prodotti',
+    seeAll: 'Vedi tutta la gamma',
+    groups: [
+      {
+        label: 'Livellatori per massetto',
+        href: IT_NIV,
+        highlight: true,
+        children: [
+          { label: 'PIKO', href: `${IT_NIV}piko/`, note: 'Riscaldamento a pavimento · 20 g, sostituisce il treppiede' },
+          { label: 'Livellatore Universale', href: `${IT_NIV}livellatore-universale/`, note: 'Massetti · base piatta per qualsiasi fondo' },
+          { label: 'Ricambi e accessori', href: `${IT_NIV}ricambi/`, note: 'Cambi solo il pezzo consumato' },
+          { label: 'Telo in polietilene', href: `${IT_NIV}telo-polietilene-sotto-massetto/`, note: 'Impermeabilizzazione sotto il massetto' },
+        ],
+      },
+      {
+        label: 'Posa di piastrelle',
+        href: IT_AZU,
+        children: [
+          { label: 'Kalzo distanziatore', href: `${IT_AZU}kalzo-distanziatore/` },
+          { label: 'Kuña cuneo livellante', href: `${IT_AZU}kuna-cuneo-livellante/` },
+          { label: 'Kuña antimacchia', href: `${IT_AZU}kuna-antimacchia/` },
+          { label: 'Alikates pinza', href: `${IT_AZU}alikates-pinza/` },
+        ],
+      },
+    ],
+    tool: { label: 'Calcolatore di livellatori', note: 'Quanti me ne servono?', cta: 'Calcola', href: `${IT_NIV}calcolatore/` },
+  },
+  links: [
+    { label: 'Notizie', href: '/it/notizie/' },
+    { label: 'Azienda', href: '/it/azienda/' },
+    { label: 'Aiuto', href: '/it/domande-frequenti/' },
+    { label: 'Contatti', href: '/it/contatti/' },
+  ],
+};
+
+/** Menú de cada idioma. */
+export const NAVS: Record<Lang, typeof NAV> = { es: NAV, en: NAV_EN, it: NAV_IT };
 
 // Densidad de KREOX (la de su calculadora oficial, calculadora.kreox.es): un nivelador por m²,
 // repartidos en cuadrícula de 1 m. La calculadora cuenta por zona: ceil(ancho / 1 m) × ceil(largo / 1 m).

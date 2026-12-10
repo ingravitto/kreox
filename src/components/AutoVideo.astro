@@ -45,8 +45,8 @@ const hasMobile = existsSync(new URL(`../../public${srcMobile}`, import.meta.url
     let userPaused = Boolean(reduce || saveData);
     const sync = () => {
       const paused = v.paused;
-      const en = document.documentElement.lang === 'en';
-      btn.setAttribute('aria-label', paused ? (en ? 'Play video' : 'Reproducir vídeo') : (en ? 'Pause video' : 'Pausar vídeo'));
+      const L = ({ en: ['Play video', 'Pause video'], it: ['Riproduci il video', 'Metti in pausa il video'] } as Record<string, string[]>)[document.documentElement.lang] ?? ['Reproducir vídeo', 'Pausar vídeo'];
+      btn.setAttribute('aria-label', paused ? L[0] : L[1]);
       btn.setAttribute('aria-pressed', String(paused));
       btn.classList.toggle('is-paused', paused);
     };

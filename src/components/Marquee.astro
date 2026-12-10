@@ -19,8 +19,8 @@ const { t } = useT(Astro.url);
     b.addEventListener('click', () => {
       const paused = m.classList.toggle('is-paused');
       b.setAttribute('aria-pressed', String(paused));
-      const en = document.documentElement.lang === 'en';
-      b.setAttribute('aria-label', paused ? (en ? 'Resume animation' : 'Reanudar animación') : (en ? 'Pause animation' : 'Pausar animación'));
+      const L = ({ en: ['Resume animation', 'Pause animation'], it: ['Riprendi l’animazione', 'Metti in pausa l’animazione'] } as Record<string, string[]>)[document.documentElement.lang] ?? ['Reanudar animación', 'Pausar animación'];
+      b.setAttribute('aria-label', paused ? L[0] : L[1]);
       b.textContent = paused ? '▶' : '❚❚';
     });
   });

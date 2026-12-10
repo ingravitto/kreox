@@ -1,17 +1,20 @@
-// Idiomas de la web y mapa único de rutas ES ↔ EN.
+// Idiomas de la web y mapa único de rutas ES ↔ EN ↔ IT.
 // Se usa para: <html lang>, hreflang, og:locale, el selector de idioma y las alternativas del sitemap.
-// Si se crea una página nueva con versión en inglés, se añade aquí su pareja.
+// Si se crea una página nueva con versión en inglés o italiano, se añade aquí su pareja.
 
-export type Lang = 'es' | 'en';
-export const LANGS: Lang[] = ['es', 'en'];
+export type Lang = 'es' | 'en' | 'it';
+export const LANGS: Lang[] = ['es', 'en', 'it'];
 
-/** El idioma sale de la URL: todo lo que cuelga de /en/ es inglés. */
-export const langFromPath = (path: string): Lang => (path === '/en' || path.startsWith('/en/') ? 'en' : 'es');
+/** El idioma sale de la URL: todo lo que cuelga de /en/ es inglés y de /it/, italiano. */
+export const langFromPath = (path: string): Lang =>
+  path === '/en' || path.startsWith('/en/') ? 'en' : path === '/it' || path.startsWith('/it/') ? 'it' : 'es';
 
 const ES_NIV = '/nivelacion-mortero-autonivelante/';
 const ES_AZU = '/colocacion-azulejos/';
 const EN_NIV = '/en/screed-levellers/';
 const EN_AZU = '/en/tile-levelling-system/';
+const IT_NIV = '/it/livellatori-massetto/';
+const IT_AZU = '/it/sistema-livellante-piastrelle/';
 
 /** Rutas de cada idioma, para construir enlaces sin escribir URLs a mano en los componentes. */
 export const PATHS = {
@@ -61,6 +64,29 @@ export const PATHS = {
     privacidad: '/en/privacy-policy/',
     cookies: '/en/cookie-policy/',
   },
+  it: {
+    home: '/it/',
+    nivelacion: IT_NIV,
+    piko: `${IT_NIV}piko/`,
+    universal: `${IT_NIV}livellatore-universale/`,
+    recambios: `${IT_NIV}ricambi/`,
+    lamina: `${IT_NIV}telo-polietilene-sotto-massetto/`,
+    calculadora: `${IT_NIV}calcolatore/`,
+    vsTripode: `${IT_NIV}treppiedi-per-massetto/`,
+    azulejos: IT_AZU,
+    kalzo: `${IT_AZU}kalzo-distanziatore/`,
+    kunaNiveladora: `${IT_AZU}kuna-cuneo-livellante/`,
+    kunaAntimanchas: `${IT_AZU}kuna-antimacchia/`,
+    alikates: `${IT_AZU}alikates-pinza/`,
+    noticias: '/it/notizie/',
+    empresa: '/it/azienda/',
+    contacto: '/it/contatti/',
+    faq: '/it/domande-frequenti/',
+    gracias: '/it/grazie/',
+    avisoLegal: '/it/note-legali/',
+    privacidad: '/it/privacy/',
+    cookies: '/it/cookie/',
+  },
 } as const;
 
 export type PathKey = keyof (typeof PATHS)['es'];
@@ -75,22 +101,38 @@ export const NEWS_PAIRS: [string, string][] = [
   ['cuantos-niveladores-por-metro-cuadrado', 'how-many-screed-levellers-per-square-metre'],
 ];
 
-// Pares de páginas (excepto /gracias/, que no se indexa, pero sí se enlaza en el selector).
-const PAIRS: [string, string][] = [
-  ...(Object.keys(PATHS.es) as PathKey[]).map((k) => [PATHS.es[k], PATHS.en[k]] as [string, string]),
-  ...NEWS_PAIRS.map(([es, en]) => [`/noticias/${es}/`, `/en/news/${en}/`] as [string, string]),
+/** Noticias en italiano: slug ES → slug IT (solo las guías de nivelación). */
+export const NOTIZIE_PAIRS: [string, string][] = [
+  ['como-nivelar-mortero-autonivelante-suelo-radiante', 'come-livellare-massetto-autolivellante-riscaldamento-a-pavimento'],
+  ['recrecido-mortero-autonivelante-como-marcar-la-cota', 'massetto-autolivellante-come-prendere-la-quota'],
+  ['sistemas-de-nivelacion-para-mortero-autonivelante', 'sistemi-di-livellamento-per-massetto-autolivellante'],
+  ['nivelar-mortero-anhidrita-sin-tripodes', 'livellare-massetto-in-anidrite-senza-treppiedi'],
+  ['nivelador-universal-anilla-metalica-zincada', 'livellatore-universale-anello-metallico-zincato'],
+  ['cuantos-niveladores-por-metro-cuadrado', 'quanti-livellatori-per-metro-quadro'],
 ];
-const ES_TO_EN = new Map(PAIRS);
-const EN_TO_ES = new Map(PAIRS.map(([es, en]) => [en, es]));
+
+// Grupos de páginas equivalentes (excepto /gracias/, que no se indexa, pero sí se enlaza en el selector).
+type Group = Partial<Record<Lang, string>>;
+const enOf = new Map(NEWS_PAIRS);
+const itOf = new Map(NOTIZIE_PAIRS);
+const GROUPS: Group[] = [
+  ...(Object.keys(PATHS.es) as PathKey[]).map((k) => ({ es: PATHS.es[k], en: PATHS.en[k], it: PATHS.it[k] })),
+  ...[...new Set([...enOf.keys(), ...itOf.keys()])].map((es) => {
+    const g: Group = { es: `/noticias/${es}/` };
+    if (enOf.has(es)) g.en = `/en/news/${enOf.get(es)}/`;
+    if (itOf.has(es)) g.it = `/it/notizie/${itOf.get(es)}/`;
+    return g;
+  }),
+];
+const BY_PATH = new Map<string, Group>();
+for (const g of GROUPS) for (const p of Object.values(g)) BY_PATH.set(p!, g);
 
 /** Versiones de una página en cada idioma (solo las que existen). */
 export function alternates(path: string): Partial<Record<Lang, string>> {
-  if (ES_TO_EN.has(path)) return { es: path, en: ES_TO_EN.get(path)! };
-  if (EN_TO_ES.has(path)) return { es: EN_TO_ES.get(path)!, en: path };
-  return { [langFromPath(path)]: path };
+  return BY_PATH.get(path) ?? { [langFromPath(path)]: path };
 }
 
-/** Página equivalente en el otro idioma; si no existe, la portada de ese idioma. */
+/** Página equivalente en otro idioma; si no existe, la portada de ese idioma. */
 export function counterpart(path: string, to: Lang): string {
   return alternates(path)[to] ?? PATHS[to].home;
 }

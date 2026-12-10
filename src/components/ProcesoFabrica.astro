@@ -3,8 +3,8 @@
 // (diseño propio, inyección y envasado en planta, material reciclado, mejoras probadas en obra, venta directa).
 import { useT } from '../i18n/ui';
 const { lang } = useT(Astro.url);
-const T = lang === 'en'
-  ? {
+const T = {
+  en: {
       label: 'From design to the job',
       steps: [
         ['Our own design', 'Every leveller is designed around how the applicator works: place it, set the laser, pour.'],
@@ -12,8 +12,17 @@ const T = lang === 'en'
         ['Tested on site', 'Improvements such as the fibre-reinforced ring and the reinforced base are tested on real jobs before launch.'],
         ['Direct from the factory', 'No middlemen: order on WhatsApp and it ships from the factory, with spare parts by piece.'],
       ],
-    }
-  : {
+    },
+  it: {
+      label: 'Dal progetto al cantiere',
+      steps: [
+        ['Progetto nostro', 'Ogni livellatore nasce da come lavora chi posa: lo pianti, prendi la quota col laser e versi.'],
+        ['Stampato nel nostro stabilimento', 'Stampiamo e confezioniamo nel nostro stabilimento, con materiale riciclato.'],
+        ['Provato in cantiere', 'Le migliorie, come l’anello con fibra o la base rinforzata, si provano in cantieri veri prima di uscire.'],
+        ['Diretto dalla fabbrica', 'Senza intermediari: ordini su WhatsApp e parte dalla fabbrica, con ricambi per singolo pezzo.'],
+      ],
+    },
+  es: {
       label: 'Del diseño a la obra',
       steps: [
         ['Diseño propio', 'Cada nivelador se diseña pensando en cómo trabaja el aplicador: clavar, tirar el láser y verter.'],
@@ -21,7 +30,8 @@ const T = lang === 'en'
         ['Probado en obra', 'Las mejoras, como la anilla con fibra o la base reforzada, se prueban en obra real antes de lanzarlas.'],
         ['Directo de fábrica', 'Sin intermediarios: pides por WhatsApp y sale de fábrica, con recambios por pieza.'],
       ],
-    };
+    },
+}[lang];
 ---
 <div class="pf" data-reveal>
   <p class="pf-label">{T.label}</p>

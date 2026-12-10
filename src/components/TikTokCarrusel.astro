@@ -15,9 +15,11 @@ const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/img/tikto
 const videos = (data.videos as { id: string; title: string; url: string; date: string; duration?: number }[])
   .map((v) => ({ ...v, img: covers[`../assets/img/tiktok/${v.id}.jpg`]?.default }))
   .filter((v) => v.img);
-const T = lang === 'en'
-  ? { eyebrow: 'On TikTok', title: 'Straight from site', follow: 'Follow @kreox.es', open: ' (opens TikTok in a new window)', prev: 'Previous videos', next: 'Next videos', label: 'KREOX videos on TikTok', video: 'KREOX video on TikTok' }
-  : { eyebrow: 'En TikTok', title: 'Directo desde la obra', follow: 'Síguenos en @kreox.es', open: ' (abre TikTok en una ventana nueva)', prev: 'Vídeos anteriores', next: 'Vídeos siguientes', label: 'Vídeos de KREOX en TikTok', video: 'Vídeo de KREOX en TikTok' };
+const T = {
+  en: { eyebrow: 'On TikTok', title: 'Straight from site', follow: 'Follow @kreox.es', open: ' (opens TikTok in a new window)', prev: 'Previous videos', next: 'Next videos', label: 'KREOX videos on TikTok', video: 'KREOX video on TikTok' },
+  it: { eyebrow: 'Su TikTok', title: 'Direttamente dal cantiere', follow: 'Seguici su @kreox.es', open: ' (apre TikTok in una nuova finestra)', prev: 'Video precedenti', next: 'Video successivi', label: 'Video di KREOX su TikTok', video: 'Video di KREOX su TikTok' },
+  es: { eyebrow: 'En TikTok', title: 'Directo desde la obra', follow: 'Síguenos en @kreox.es', open: ' (abre TikTok en una ventana nueva)', prev: 'Vídeos anteriores', next: 'Vídeos siguientes', label: 'Vídeos de KREOX en TikTok', video: 'Vídeo de KREOX en TikTok' },
+}[lang];
 const fmt = (d: string) => new Date(d).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
 const dur = (s?: number) => (s ? `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}` : '');
 ---

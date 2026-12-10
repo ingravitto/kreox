@@ -169,7 +169,9 @@ const PRODUCTOS = ['piko' => 'PIKO', 'universal' => 'Nivelador Universal', 'reca
 const COLECCIONES = [
     'es' => ['dir' => 'src/content/noticias', 'url' => '/noticias/', 'nombre' => 'Español'],
     'en' => ['dir' => 'src/content/news', 'url' => '/en/news/', 'nombre' => 'Inglés'],
+    'it' => ['dir' => 'src/content/notizie', 'url' => '/it/notizie/', 'nombre' => 'Italiano'],
 ];
+const IDIOMAS = ['es' => 'Español', 'en' => 'Inglés', 'it' => 'Italiano'];
 const IMG_DIR = 'src/assets/img/noticias';
 const SEO_FILE = 'src/data/seo-overrides.json';
 

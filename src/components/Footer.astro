@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/img/kreox-logo-blanco.png';
 import Partners from './Partners.astro';
-import { SITE, waInfo } from '../data/site';
+import { SITE, NAVS, waInfo } from '../data/site';
 import { useT } from '../i18n/ui';
 const { lang, t, P } = useT(Astro.url);
 const year = new Date().getFullYear();
@@ -34,10 +34,7 @@ const year = new Date().getFullYear();
       <nav aria-label={t('footerTilesAria')}>
         <h2>{t('footerTiles')}</h2>
         <ul>
-          <li><a href={P.kalzo}>{lang === 'en' ? 'Kalzo spacer clip' : 'Kalzo Separador'}</a></li>
-          <li><a href={P.kunaNiveladora}>{lang === 'en' ? 'Kuña levelling wedge' : 'Kuña Niveladora'}</a></li>
-          <li><a href={P.kunaAntimanchas}>{lang === 'en' ? 'Stain-resistant Kuña' : 'Kuña Antimanchas'}</a></li>
-          <li><a href={P.alikates}>{lang === 'en' ? 'Alikates tile pliers' : 'Alikates'}</a></li>
+          {NAVS[lang].products.groups[1].children.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
         </ul>
       </nav>
       <div class="f-contact">

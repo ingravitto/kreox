@@ -2,7 +2,7 @@
 // SEO: todas las páginas con su título y descripción tal y como están publicados, y sus avisos.
 $inv = paginas();
 $pags = $inv['paginas'] ?? [];
-$lang = in_array($_GET['lang'] ?? '', ['es', 'en'], true) ? $_GET['lang'] : '';
+$lang = isset(IDIOMAS[$_GET['lang'] ?? '']) ? $_GET['lang'] : '';
 $soloAvisos = ($_GET['f'] ?? '') === 'avisos';
 $q = trim((string) ($_GET['q'] ?? ''));
 $langs = array_unique(array_map(function ($p) { return $p['lang']; }, $pags));
@@ -24,7 +24,7 @@ layout_start('SEO', 'seo');
   <input type="hidden" name="p" value="seo">
   <label>Buscar <input type="search" name="q" value="<?= e($q) ?>" placeholder="piko, recrecido…"></label>
   <?php if (count($langs) > 1): ?>
-  <label>Idioma <select name="lang"><option value="">Todos</option><option value="es"<?= $lang === 'es' ? ' selected' : '' ?>>Español</option><option value="en"<?= $lang === 'en' ? ' selected' : '' ?>>Inglés</option></select></label>
+  <label>Idioma <select name="lang"><option value="">Todos</option><?php foreach (IDIOMAS as $k => $n): ?><option value="<?= e($k) ?>"<?= $lang === $k ? ' selected' : '' ?>><?= e($n) ?></option><?php endforeach; ?></select></label>
   <?php endif; ?>
   <label class="check"><input type="checkbox" name="f" value="avisos"<?= $soloAvisos ? ' checked' : '' ?>> Solo con avisos</label>
   <button class="btn" type="submit">Filtrar</button>

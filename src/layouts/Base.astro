@@ -42,6 +42,7 @@ const ogImage = new URL(typeof image === 'string' ? image : await webImg(image, 
 const robots = noindex || import.meta.env.PUBLIC_NOINDEX === '1' ? 'noindex, nofollow' : 'index, follow, max-image-preview:large';
 
 const { lang, t, P } = useT(Astro.url);
+const OG_LOCALE = { es: 'es_ES', en: 'en_GB', it: 'it_IT' } as const;
 // hreflang: versiones de esta página en cada idioma (x-default = español).
 const alt = alternates(Astro.url.pathname);
 const hreflang = Object.entries(alt).map(([l, href]) => ({ l, href: new URL(href, SITE.url).href }));
@@ -70,8 +71,8 @@ const graph = [organizationSchema(), websiteSchema(), ...(crumbs ? [breadcrumbSc
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="KREOX" />
-    <meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'es_ES'} />
-    {hreflang.length > 1 && <meta property="og:locale:alternate" content={lang === 'en' ? 'es_ES' : 'en_GB'} />}
+    <meta property="og:locale" content={OG_LOCALE[lang]} />
+    {hreflang.filter((h) => h.l !== lang).map((h) => <meta property="og:locale:alternate" content={OG_LOCALE[h.l as keyof typeof OG_LOCALE]} />)}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />

@@ -4,7 +4,7 @@
 interface Props { faqs: { q: string; a: string }[]; title?: string; id?: string }
 import { useT } from '../i18n/ui';
 const { lang, t, P } = useT(Astro.url);
-const { faqs, title = t('faqTitle'), id = lang === 'en' ? 'faq' : 'preguntas-frecuentes' } = Astro.props;
+const { faqs, title = t('faqTitle'), id = { es: 'preguntas-frecuentes', en: 'faq', it: 'domande-frequenti' }[lang] } = Astro.props;
 ---
 <section class="section section--paper" id={id}>
   <div class="container split split--top">

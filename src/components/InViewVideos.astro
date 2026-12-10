@@ -7,10 +7,12 @@
 ---
 <script>
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const en = document.documentElement.lang === 'en';
-  const L = en
-    ? { play: 'Play video', pause: 'Pause video', on: 'Turn sound on', off: 'Turn sound off' }
-    : { play: 'Reproducir vídeo', pause: 'Pausar vídeo', on: 'Activar sonido', off: 'Quitar sonido' };
+  const LS: Record<string, { play: string; pause: string; on: string; off: string }> = {
+    es: { play: 'Reproducir vídeo', pause: 'Pausar vídeo', on: 'Activar sonido', off: 'Quitar sonido' },
+    en: { play: 'Play video', pause: 'Pause video', on: 'Turn sound on', off: 'Turn sound off' },
+    it: { play: 'Riproduci il video', pause: 'Metti in pausa il video', on: 'Attiva l’audio', off: 'Disattiva l’audio' },
+  };
+  const L = LS[document.documentElement.lang] ?? LS.es;
   document.querySelectorAll<HTMLElement>('[data-inview-wrap]').forEach((w) => {
     const v = w.querySelector<HTMLVideoElement>('video[data-inview]');
     if (!v) return;

@@ -1,9 +1,11 @@
 ---
 import { Image } from 'astro:assets';
-import { postCategory, postDate, postUrl, postIsEn, type Post } from '../data/noticias';
+import { postCategory, postDate, postUrl, type Post } from '../data/noticias';
+import { useT } from '../i18n/ui';
 import fallback from '../assets/img/fondo-piedra-productos-kreox.jpg';
 interface Props { n: Post }
 const { n } = Astro.props;
+const { t } = useT(new URL(postUrl(n), Astro.url));
 const img = n.data.image ?? fallback;
 ---
 <article class="nc" data-reveal>
@@ -11,7 +13,7 @@ const img = n.data.image ?? fallback;
   <div class="meta"><span>{postCategory(n)}</span><time datetime={n.data.date.toISOString()}>{postDate(n)}</time></div>
   <h3><a href={postUrl(n)}>{n.data.title}</a></h3>
   <p>{n.data.description}</p>
-  <span class="arrow-link" aria-hidden="true">{postIsEn(n) ? 'Read' : 'Leer'}</span>
+  <span class="arrow-link" aria-hidden="true">{t('read')}</span>
 </article>
 <style>
   .nc { position: relative; display: flex; flex-direction: column; }
