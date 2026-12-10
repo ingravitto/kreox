@@ -16,7 +16,7 @@ import WaIcon from './WaIcon.astro';
 import { SITE, waConsulta } from '../data/site';
 import { useT } from '../i18n/ui';
 import NoticiaCard from './NoticiaCard.astro';
-import { getNoticias, getNews } from '../data/noticias';
+import { getNoticias, getNews, getNotizie } from '../data/noticias';
 
 interface Props {
   kind: 'piko' | 'universal';
@@ -39,12 +39,11 @@ interface Props {
 }
 const p = Astro.props;
 const { lang, P } = useT(Astro.url);
-const EN = lang === 'en';
 const isPiko = p.kind === 'piko';
 const nSteps = p.steps.length;
 // Textos fijos de la plantilla en cada idioma
-const L = EN
-  ? {
+const L = {
+  en: {
       crumb: 'Liquid screed', crumbShort: 'Levelling', chips: ['Patented product', 'Made in Spain', 'Reusable'],
       ask: 'Ask us on WhatsApp', howMany: 'How many do I need?', opens: ' (opens WhatsApp)',
       onPage: 'On this page', secs: [['datos', 'Technical data'], ['como-se-usa', 'How to use'], ['comparativa', 'vs metal tripod'], ['calculadora', 'Calculator'], ['faq', 'FAQ']],
@@ -63,8 +62,28 @@ const L = EN
       guidesEyebrow: 'Guides and news', guidesTitle: 'Site guides',
       howToName: `How to level liquid screed with the ${p.name}`, howToDesc: `Levelling liquid screed with the KREOX ${p.name} in ${p.steps.length} steps.`,
       laserTool: 'Laser level (standard or with receiver)', screed: 'Liquid screed', filmName: `${p.name}: pouring liquid screed`, installName: `${p.name} installation on site`,
-    }
-  : {
+    },
+  it: {
+      crumb: 'Massetto autolivellante', crumbShort: 'Livellamento', chips: ['Prodotto brevettato', 'Prodotto in Spagna', 'Riutilizzabile'],
+      ask: 'Scrivici su WhatsApp', howMany: 'Quanti me ne servono?', opens: ' (apre WhatsApp)',
+      onPage: 'In questa pagina', secs: [['datos', 'Dati tecnici'], ['como-se-usa', 'Come si usa'], ['comparativa', 'Contro il treppiede'], ['calculadora', 'Calcolatore'], ['domande-frequenti', 'Domande']],
+      makerT: 'Prodotto da KREOX. ', makerD: 'Progetto nostro, stampato nel nostro stabilimento e brevettato. Ricambi diretti dalla fabbrica.', dataEyebrow: 'Scheda tecnica · al millimetro', dataTitle: `Dati tecnici del ${p.name}`, plano: 'Misure in millimetri secondo il disegno del produttore.',
+      howEyebrow: 'Come funziona', howTitle: isPiko ? 'Dal pannello isolante alla quota,' : 'Dal solaio alla quota,', howAccent: `in ${nSteps} passi.`, howText: 'Tocca ogni passo o scorri in basso: vedi il lavoro in una sezione del cantiere.',
+      installEyebrow: 'Posa reale', installTitle: 'Così si posa in cantiere',
+      installChecks: ['Si prende la quota col laser con ricevitore.', 'Va bene anche il laser normale.', 'Si regola l’anello fino alla linea del laser.'],
+      videoAria: `Video di posa del ${p.name}`, noVideo: 'Il tuo browser non riesce a riprodurre il video.', download: 'Scaricalo qui', pause: 'Metti in pausa il video', sound: 'Attiva l’audio',
+      onSite: 'In cantiere',
+      marquee: ['Niente ruggine', 'Riutilizzabile', 'Laser normale o con ricevitore', 'Anello di quota visibile', 'Ricambi per singolo pezzo', 'Prodotto brevettato'],
+      vsMore: 'Treppiedi per massetto: il confronto completo', vsEyebrow: 'Contro il treppiede in acciaio', vsTitle: isPiko ? 'Perché chi posa il riscaldamento a pavimento' : 'Su un massetto di livellamento', vsAccent: isPiko ? 'ha lasciato il treppiede.' : 'il treppiede resta nel furgone.',
+      vsText: `Il treppiede in metallo pesa circa 1 kg, arrugginisce con il massetto e bisogna appoggiare bene le tre gambe. Il ${p.name} si posa in pochi secondi e si lava con acqua.`,
+      impEyebrow: 'Ricambi', impTitle: 'Se un pezzo si consuma,', impAccent: 'cambi solo quello.',
+      impText: 'L’anello ha la fibra per reggere l’uso di tutti i giorni e un colore ben visibile. Rondelle, basi e anelli si vendono sfusi.', seeParts: 'Vedi i ricambi',
+      calcEyebrow: 'Calcolatore', calcTitle: isPiko ? 'Calcola le tue scatole di PIKO' : 'Calcola le tue scatole di Livellatore Universale', calcText: 'Inserisci i metri quadri del getto e ottieni il numero di livellatori e di scatole.',
+      guidesEyebrow: 'Guide e notizie', guidesTitle: 'Guide di cantiere',
+      howToName: `Come livellare il massetto autolivellante con il ${p.name}`, howToDesc: `Livellamento del massetto autolivellante con il ${p.name} di KREOX in ${p.steps.length} passi.`,
+      laserTool: 'Livella laser (normale o con ricevitore)', screed: 'Massetto autolivellante', filmName: `${p.name}: getto di massetto autolivellante`, installName: `Posa del ${p.name} in cantiere`,
+    },
+  es: {
       crumb: 'Nivelación autonivelante', crumbShort: 'Nivelación', chips: ['Producto patentado', 'Fabricado en España', 'Reutilizable'],
       ask: 'Consultar por WhatsApp', howMany: '¿Cuántos necesito?', opens: ' (abre WhatsApp)',
       onPage: 'En esta página', secs: [['datos', 'Datos técnicos'], ['como-se-usa', 'Cómo se usa'], ['comparativa', 'Frente al trípode'], ['calculadora', 'Calculadora'], ['preguntas-frecuentes', 'Preguntas']],
@@ -83,9 +102,10 @@ const L = EN
       guidesEyebrow: 'Guías y noticias', guidesTitle: 'Guías de obra',
       howToName: `Cómo nivelar mortero autonivelante con ${p.name}`, howToDesc: `Proceso de nivelación de mortero autonivelante con ${p.name} de KREOX en ${p.steps.length} pasos.`,
       laserTool: 'Láser nivelador (habitual o con receptor)', screed: 'Mortero autonivelante', filmName: `${p.name}: vertido de mortero autonivelante`, installName: `Instalación del ${p.name} en obra`,
-    };
+    },
+}[lang];
 // Guías y noticias que mencionan este producto (enlazado interno hacia el contenido editorial)
-const guias = (EN ? await getNews() : await getNoticias()).filter((n) => n.data.products.includes(p.kind)).slice(0, 3);
+const guias = (lang === 'en' ? await getNews() : lang === 'it' ? await getNotizie() : await getNoticias()).filter((n) => n.data.products.includes(p.kind)).slice(0, 3);
 const url = p.kind === 'piko' ? P.piko : P.universal;
 const filmThumb = p.film ? await getImage({ src: p.film.poster, width: 1280, format: 'jpeg' }) : undefined;
 const howTo = {
@@ -378,7 +398,7 @@ const schema = [
   .secnav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 500; font-size: .92rem; white-space: nowrap; background: var(--white); }
   .secnav a:hover { border-color: var(--ink); }
   .secnav a[aria-current='location'] { background: var(--ink); border-color: var(--ink); color: var(--white); }
-  :global(#datos), :global(#como-se-usa), :global(#comparativa), :global(#calculadora), :global(#preguntas-frecuentes), :global(#faq) { scroll-margin-top: calc(var(--header-h) + 64px); }
+  :global(#datos), :global(#como-se-usa), :global(#comparativa), :global(#calculadora), :global(#preguntas-frecuentes), :global(#faq), :global(#domande-frequenti) { scroll-margin-top: calc(var(--header-h) + 64px); }
   @media (max-width: 759px) {
     .part { display: grid; grid-template-columns: 72px 1fr; column-gap: 16px; align-items: center; text-align: left; padding: 14px 16px; }
     .part :global(img) { grid-row: 1 / 3; width: 72px; height: 72px; margin: 0; }

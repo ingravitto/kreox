@@ -43,6 +43,21 @@ const T = {
     order: 'Order on WhatsApp', newWin: ' (opens WhatsApp)',
     wa: { hi: 'Hello, I would like to place an order from the KREOX calculator:', product: 'Product', area: 'Floor area', zones: 'Areas', height: 'Screed depth', lev: 'Levellers', boxOf: ['{n} box of {c}', '{n} boxes of {c}'], mortar: 'Estimated screed', approx: 'approximate', bye: 'Could you send me a quote and delivery time? Thanks.' },
   },
+  it: {
+    aria: 'Calcolatore di livellatori per massetto autolivellante',
+    s1: 'Misure del cantiere', s1d: 'Aggiungi ogni stanza o zona con larghezza e lunghezza. La somma è la tua superficie.',
+    zone: 'Zona', width: 'Larghezza', length: 'Lunghezza', subtotal: 'Subtotale', add: 'Aggiungi zona', del: 'Elimina',
+    s2: 'Spessore del massetto', s2d: 'Spessore del massetto autolivellante che devi gettare.', other: 'Altro spessore',
+    s3: 'Scegli il livellatore', s3d: 'In base a dove si getta il massetto.',
+    pikoUse: 'Riscaldamento a pavimento · si pianta nel pannello isolante', uniUse: 'Massetti su solaio · si appoggia su qualsiasi fondo', box: 'Scatola da',
+    plan: 'Pianta · vista dall’alto', planEmpty: 'Nessuna misura',
+    planAria: ['Pianta con {z} zona, {m2} m² e {n} livellatori distribuiti a griglia', 'Pianta con {z} zone, {m2} m² e {n} livellatori distribuiti a griglia'],
+    result: 'Risultato', levellers: 'livellatori', boxes: 'Scatole', mortar: 'Massetto', area: 'Superficie', density: 'Densità', densityV: '1 pz/m²',
+    weight: 'Peso in cantiere', tripods: 'con treppiedi in acciaio',
+    note: `Quantità indicative: un livellatore per m² su una griglia di ${String(SEPARACION_M).replace('.', ',')} m. Il massetto si stima con ${String(MORTERO_KG_M2_MM).replace('.', ',')} kg per m² per ogni mm di spessore; la quantità reale dipende dal produttore, dal tipo di massetto e dal cantiere. Guarda sempre la sua scheda tecnica.`,
+    order: 'Ordina su WhatsApp', newWin: ' (apre WhatsApp)',
+    wa: { hi: 'Buongiorno, vorrei fare un ordine dal calcolatore KREOX:', product: 'Prodotto', area: 'Superficie', zones: 'Zone', height: 'Spessore del massetto', lev: 'Livellatori', boxOf: ['{n} scatola da {c}', '{n} scatole da {c}'], mortar: 'Massetto stimato', approx: 'indicativo', bye: 'Mi mandate un preventivo e i tempi di consegna? Grazie.' },
+  },
 }[lang];
 
 // Lo que necesita el script del navegador (sin funciones).

@@ -1,0 +1,106 @@
+---
+import { webImg } from '../../../lib/webimg';
+// Versione italiana di /nivelacion-mortero-autonivelante/recambios/
+import PageHero from '../../../components/PageHero.astro';
+import imgHeroBg from '../../../assets/img/hero-productos-kreox.jpg';
+import { Image } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import CtaContacto from '../../../components/CtaContacto.astro';
+import Faq from '../../../components/Faq.astro';
+import { PATHS } from '../../../i18n/routes';
+import { productSchema, faqSchema } from '../../../data/schema';
+import imgArandela from '../../../assets/img/arandela-niveladora-recambio.png';
+import imgBase from '../../../assets/img/base-niveladora-universal-recambio.png';
+import imgAnilla from '../../../assets/img/anilla-metalica-niveladora-universal.png';
+
+const R = PATHS.it;
+const url = R.recambios;
+const items = [
+  { id: 'rondella-livellante', name: 'Rondella livellante', img: imgArandela, para: 'PIKO e Livellatore Universale', caja: 150, alt: 'Rondella livellante verde lime di ricambio per PIKO e Livellatore Universale', text: 'È il pezzo che segna la quota del massetto. Versione 2026 con additivo in fibra: regge meglio l’uso continuo e ha un colore che in cantiere si vede di più.' },
+  { id: 'base-livellante-universale', name: 'Base livellante universale', img: imgBase, para: 'Livellatore Universale', caja: 40, alt: 'Base livellante universale verde lime di ricambio', text: 'Base piatta e rinforzata che tiene stabile il Livellatore Universale su qualsiasi fondo. Più dura e resistente durante la presa.' },
+  { id: 'anello-metallico-universale', name: 'Anello metallico zincato', img: imgAnilla, para: 'Livellatore Universale', caja: 40, nuovo: true, alt: 'Anello metallico di ricambio del Livellatore Universale in acciaio zincato color argento', text: 'Pezzo metallico della base del Livellatore Universale. Novità: ora è in acciaio zincato (elettrozincato) color argento, con uno strato di zinco che lo protegge dalla corrosione.' },
+];
+// FAQ costruite solo con i dati di questa pagina (pezzi, compatibilità e scatole) e il contatto WhatsApp.
+const [washer, base, ring] = items;
+const faqs = [
+  { q: 'Che ricambi ci sono per i livellatori KREOX?', a: 'Sono tre. La rondella livellante va bene per PIKO e Livellatore Universale. La base livellante universale e l’anello metallico zincato sono per il Livellatore Universale.' },
+  { q: 'Che ricambio usa il PIKO?', a: 'La rondella livellante, il pezzo che segna la quota del massetto. La versione attuale ha un additivo in fibra e un colore che in cantiere si vede di più.' },
+  { q: 'Perché comprare ricambi invece di livellatori nuovi?', a: 'Perché i livellatori sono riutilizzabili: si tolgono dopo il getto, si lavano e si riusano. Se un pezzo si consuma, cambi solo quello.' },
+  { q: 'Come si vendono i ricambi?', a: `In scatole: rondella livellante, ${washer.caja} pezzi; base livellante universale, ${base.caja} pezzi; anello metallico zincato, ${ring.caja} pezzi.` },
+  { q: 'Come chiedo i prezzi dei ricambi?', a: 'Scrivici su WhatsApp con i pezzi che ti servono e ti mandiamo i prezzi di livellatori e ricambi.' },
+];
+const schema = (await Promise.all(items.map(async (it) =>
+  productSchema({ id: `${url}#${it.id}`, name: it.name, description: `${it.text} Ricambio per ${it.para}. Scatola da ${it.caja} pezzi.`, images: [await webImg(it.img, { format: 'webp' })], category: 'Livellatori per massetto autolivellante', props: [['Compatibile con', it.para], ['Confezione', `Scatola da ${it.caja} pezzi`]] }),
+))).concat([faqSchema(faqs)]);
+---
+<Base
+  overlay
+  title="Ricambi per livellatori da massetto | KREOX"
+  description="Ricambi per PIKO e Livellatore Universale: rondella livellante, base e anello metallico zincato. Cambi solo il pezzo consumato, non tutto il livellatore."
+  breadcrumbs={[{ name: 'Livellatori per massetto', url: R.nivelacion }, { name: 'Ricambi', url }]}
+  schema={schema}
+>
+  <PageHero
+    compact
+    eyebrow="Ricambi e accessori"
+    title="Ricambi per"
+    accent="livellatori da massetto"
+    lead="Se un pezzo si consuma, <strong>cambi solo quello</strong>. I livellatori durano di più e ogni cantiere ti costa meno."
+    bg={imgHeroBg}
+    crumbs={[{ name: 'Livellamento', url: R.nivelacion }, { name: 'Ricambi', url }]}
+  />
+  <section class="section section--tight">
+    <div class="container">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Tabella dei ricambi">
+        <table>
+          <thead><tr><th scope="col">Ricambio</th><th scope="col">Per</th><th scope="col">Confezione</th></tr></thead>
+          <tbody>
+            {items.map((it) => <tr><th scope="row"><a class="link" href={`#${it.id}`}>{it.name}</a>{'nuovo' in it && <span class="badge-new badge-sm">Novità</span>}</th><td>{it.para}</td><td>Scatola da {it.caja} pz</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="container grid">
+      {items.map((it) => (
+        <article class="card item" id={it.id}>
+          <div class="img"><Image src={it.img} alt={it.alt} widths={[300, 600]} sizes="260px" /></div>
+          <div>
+            {'nuovo' in it && <span class="badge-new">Novità</span>}
+            <h2>{it.name}</h2>
+            <p>{it.text}</p>
+            {'nuovo' in it && <a class="link new-link" href="/it/notizie/livellatore-universale-anello-metallico-zincato/">Cosa cambia con l’anello zincato →</a>}
+            <ul class="checks">
+              <li>Compatibile con: {it.para}</li>
+              <li>Scatola da {it.caja} pezzi</li>
+              <li>Prodotto in Spagna</li>
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid grid-2">
+      <a class="card" href={R.piko}><h3>PIKO →</h3><p class="muted mt-0">Per riscaldamento a pavimento. Usa la rondella livellante.</p></a>
+      <a class="card" href={R.universal}><h3>Livellatore Universale →</h3><p class="muted mt-0">Per massetti su qualsiasi fondo. Usa base, anello metallico e rondella.</p></a>
+    </div>
+  </section>
+
+  <Faq faqs={faqs} title="Domande sui ricambi" />
+  <CtaContacto title="Ordina i ricambi" text="Scrivici su WhatsApp i pezzi che ti servono e te li mandiamo con il prossimo ordine." interes="recambios" />
+</Base>
+<style>
+  .badge-new { display: inline-flex; align-items: center; margin: 0 0 10px; padding: 4px 11px; border-radius: 999px; background: var(--ink); color: var(--lime); font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+  .badge-sm { margin: 0 0 0 8px; padding: 2px 8px; font-size: .62rem; vertical-align: middle; }
+  .new-link { display: inline-block; margin-top: 4px; }
+  .item { display: grid; gap: 24px; align-items: center; }
+  @media (min-width: 720px) { .item { grid-template-columns: 260px 1fr; } }
+  .img { background: var(--sand-soft); border-radius: 12px; padding: 16px; }
+  .img :global(img) { width: 100%; height: 220px; object-fit: contain; }
+  .item h2 { font-size: 1.4rem; }
+  a.card { text-decoration: none; color: inherit; }
+</style>

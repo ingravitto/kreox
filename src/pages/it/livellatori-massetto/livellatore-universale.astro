@@ -1,0 +1,106 @@
+---
+import { webImg } from '../../../lib/webimg';
+// Versione italiana di /nivelacion-mortero-autonivelante/nivelador-universal/ (in italiano: "Livellatore Universale")
+import ProductPage from '../../../components/ProductPage.astro';
+import { PRODUCTOS } from '../../../data/site';
+import { PATHS } from '../../../i18n/routes';
+import { FAQ_UNIVERSAL_IT } from '../../../data/it/faqs';
+import { productSchema, faqSchema } from '../../../data/schema';
+
+import imgProducto from '../../../assets/img/nivelador-universal-recrecido-kreox.png';
+import imgBg from '../../../assets/img/hf-universal-recrecido-vertido.jpg';
+import imgFilm from '../../../assets/img/hf-universal-mortero-a-la-anilla.jpg';
+import imgPlano from '../../../assets/img/nivelador-universal-medidas-plano.png';
+import imgArandela from '../../../assets/img/arandela-niveladora-recambio.png';
+import imgBase from '../../../assets/img/base-niveladora-universal-recambio.png';
+import imgAnilla from '../../../assets/img/anilla-metalica-niveladora-universal.png';
+import imgPiko from '../../../assets/img/piko-nivelador-suelo-radiante-kreox.png';
+
+const P = PRODUCTOS.universal;
+const R = PATHS.it;
+const url = R.universal;
+const M = P.medidas;
+
+const schema = [
+  productSchema({
+    id: url,
+    name: 'Livellatore Universale KREOX',
+    alternateName: ['Nivelador Universal', 'Nivelador Universal KREOX', P.nombreCompleto, 'Livellatore Universale per massetto'],
+    description: 'Livellatore con base piatta e rinforzata per segnare la quota finita del massetto autolivellante su qualsiasi fondo. Regolabile col laser, riutilizzabile, non arrugginisce e ha ricambi per singolo pezzo. Circa 250 g al pezzo.',
+    images: [await webImg(imgProducto, { format: 'webp' }), await webImg(imgPlano, { format: 'webp' })],
+    weightG: P.pesoG,
+    category: 'Livellatori per massetto autolivellante',
+    related: R.piko,
+    props: [
+      ['Uso', 'Massetti su qualsiasi fondo'],
+      ['Appoggio', 'Si appoggia sulla sua base piatta'],
+      ['Confezione', `Scatola da ${P.caja} pezzi`],
+      ['Massetto', 'Autolivellante cementizio o in anidrite'],
+      ['Densità consigliata', '1 livellatore per m² circa'],
+      ['Misure (mm)', `Stelo ${M.altoMm}; base alta ${M.baseAltoMm} e Ø${M.baseMm}; rondella Ø${M.arandelaMm}`],
+      ['Anello metallico', 'Acciaio zincato (elettrozincato), color argento'],
+      ['Compatibilità laser', 'Laser normale e laser con ricevitore'],
+      ['Ricambi', 'Base livellante universale, anello metallico zincato, rondella livellante'],
+      ['Brevetto', 'Prodotto brevettato'],
+    ],
+  }),
+  faqSchema(FAQ_UNIVERSAL_IT),
+];
+---
+<ProductPage
+  kind="universal"
+  name="Livellatore Universale"
+  seo={{
+    title: 'Livellatore Universale per massetto autolivellante | KREOX',
+    description: 'Livellatore Universale KREOX: base piatta e rinforzata per massetti autolivellanti su qualsiasi fondo, senza treppiedi. Riutilizzabile e con ricambi.',
+    schema,
+    image: imgBg,
+  }}
+  hero={{
+    eyebrow: 'Livellatore per massetto autolivellante',
+    title: 'Livellatore Universale per',
+    accent: 'massetti su solaio',
+    lead: `Base piatta e rinforzata per segnare la quota del massetto su <strong>solaio, sottofondo o pavimento esistente</strong>. <strong>${P.pesoG} g</strong>, niente ruggine e ricambi per singolo pezzo.`,
+    bg: imgBg,
+    bgAlt: 'Massetto autolivellante che avanza tra i Livellatori Universali su un sottofondo',
+    product: imgProducto,
+    productAlt: 'Livellatore Universale di KREOX con base verde lime e stelo blu',
+  }}
+  kpis={[
+    { v: String(P.pesoG), u: 'g', l: 'Peso al pezzo' },
+    { v: String(M.baseMm), u: 'mm', l: 'Diametro della base' },
+    { v: String(P.caja), u: 'pz', l: 'Per scatola' },
+    { v: '3', u: 'pezzi', l: 'Con ricambio' },
+  ]}
+  plano={{ img: imgPlano, alt: `Disegno con le misure del Livellatore Universale: stelo da ${M.altoMm} mm, base alta ${M.baseAltoMm} mm e di ${M.baseMm} mm di diametro, rondella da ${M.arandelaMm} mm` }}
+  specs={[
+    ['Uso', 'Massetti di livellamento e rifacimento di pavimenti con massetto autolivellante'],
+    ['Appoggio', 'Base piatta, stabile e rinforzata'],
+    ['Peso', `≈ ${P.pesoG} g`],
+    ['Misure', `Stelo ${M.altoMm} mm · base alta ${M.baseAltoMm} mm e Ø${M.baseMm} mm · stelo ${M.fusteMm} mm · rondella Ø${M.arandelaMm} mm`],
+    ['Confezione', `Scatola da ${P.caja} pezzi`],
+    ['Posa', '1 livellatore per m² circa'],
+    ['Regolazione', 'Anello scorrevole con additivo in fibra'],
+    ['Anello metallico', '<strong>Novità:</strong> acciaio zincato (elettrozincato), color argento, protetto dalla corrosione'],
+    ['Laser', 'Normale e con ricevitore'],
+    ['Ricambi', `<a href="${R.recambios}">Base, anello metallico e rondella</a>`],
+    ['Origine', 'Progettato e prodotto in Spagna · brevettato'],
+  ]}
+  steps={[
+    { title: 'Appoggia il livellatore', text: 'Sul fondo da livellare: la base piatta lo tiene stabile. Circa uno per m².' },
+    { title: 'Prendi la quota col laser', text: 'Livella laser normale o con ricevitore.' },
+    { title: 'Regola l’anello', text: 'Fallo scorrere fino alla linea del laser.' },
+    { title: 'Getta e togli', text: 'Massetto fino all’anello; togli il livellatore e lavalo per il prossimo cantiere.' },
+  ]}
+  video={{ src: '/videos/nivelador-universal-instalacion.mp4', poster: '/videos/nivelador-universal-instalacion-poster.jpg', text: 'Posa reale: si prende la quota col laser con ricevitore e si regola l’anello. Audio in spagnolo.', duration: 119 }}
+  parts={[
+    { img: imgBase, alt: 'Base livellante universale di ricambio', name: 'Base livellante universale', caja: 'Rinforzata · scatola da 40' },
+    { img: imgAnilla, alt: 'Anello metallico zincato di ricambio per il Livellatore Universale', name: 'Anello metallico zincato · Novità', caja: 'Scatola da 40' },
+    { img: imgArandela, alt: 'Rondella livellante con additivo in fibra', name: 'Rondella livellante', caja: 'Scatola da 150' },
+  ]}
+  other={{ name: 'Riscaldamento a pavimento con pannello isolante?', text: 'Usa il PIKO: si pianta e pesa solo 20 g →', href: R.piko, img: imgPiko, alt: 'PIKO' }}
+  film={{ src: '/videos/universal-vertido-recrecido-v3.mp4', poster: imgFilm, label: 'Getto di massetto autolivellante su un solaio con Livellatori Universali', title: 'Su sottofondo, solaio', accent: 'o pavimento vecchio.' }}
+  faqs={FAQ_UNIVERSAL_IT}
+  faqTitle="Domande frequenti sul Livellatore Universale"
+  cta={{ title: 'Hai un massetto da gettare?', text: 'Scrivici su WhatsApp e ti consigliamo su Livellatori Universali e ricambi per il tuo massetto.' }}
+/>

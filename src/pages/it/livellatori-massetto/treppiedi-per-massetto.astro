@@ -1,0 +1,66 @@
+---
+// Versione italiana di /nivelacion-mortero-autonivelante/tripodes-de-nivelacion/ (ricerca: "treppiedi per massetto / treppiedi livellamento")
+import PageHero from '../../../components/PageHero.astro';
+import imgHeroBg from '../../../assets/img/suelo-radiante-piko-bn.jpg';
+import WeightBars from '../../../components/WeightBars.astro';
+import Base from '../../../layouts/Base.astro';
+import VsCards from '../../../components/VsCards.astro';
+import CompareTripode from '../../../components/CompareTripode.astro';
+import Faq from '../../../components/Faq.astro';
+import CtaContacto from '../../../components/CtaContacto.astro';
+import { PRODUCTOS, M2_POR_NIVELADOR } from '../../../data/site';
+import { PATHS } from '../../../i18n/routes';
+import { faqSchema } from '../../../data/schema';
+import { FAQ_TRIPODE_IT } from '../../../data/it/faqs';
+
+const R = PATHS.it;
+const url = R.vsTripode;
+const n = Math.ceil(100 / M2_POR_NIVELADOR);
+const kg = (g: number) => ((n * g) / 1000).toLocaleString('it-IT');
+const faqs = FAQ_TRIPODE_IT;
+---
+<Base
+  overlay
+  title="Treppiedi per massetto: l’alternativa senza ruggine | KREOX"
+  description="Stai per comprare treppiedi di livellamento per massetto autolivellante? PIKO e Livellatore Universale li sostituiscono: 20 g, niente ruggine e riutilizzabili."
+  breadcrumbs={[{ name: 'Livellatori per massetto', url: R.nivelacion }, { name: 'Treppiedi per massetto', url }]}
+  schema={[faqSchema(faqs)]}
+>
+  <PageHero
+    eyebrow="Treppiedi di livellamento · confronto"
+    title="L’alternativa ai"
+    accent="treppiedi per massetto"
+    lead={`Prima di comprare altri treppiedi in acciaio, fai il conto: 100 m² sono circa ${n} punti di quota. Con i treppiedi, <strong>circa ${kg(PRODUCTOS.tripode.pesoG)} kg</strong> da caricare, lavare e controllare che non arrugginiscano. Con il PIKO, <strong>circa ${kg(PRODUCTOS.piko.pesoG)} kg</strong> che stanno in una scatola.`}
+    bg={imgHeroBg}
+    crumbs={[{ name: 'Livellamento', url: R.nivelacion }, { name: 'Treppiedi per massetto', url }]}
+  />
+  <section class="section section--tight">
+    <div class="container container--narrow">
+      <h2>Cos’è un treppiede di livellamento</h2>
+      <p class="lead">È un supporto in acciaio con tre gambe e un’asta filettata. In cantiere c’è chi lo chiama anche <strong>piedino</strong> o punto di quota. Si distribuiscono sul pavimento, si prende la quota col laser e si alza o si abbassa il dado fino alla quota. Poi si versa il massetto autolivellante (cementizio o in anidrite) fino a quel segno.</p>
+      <p>Funziona, ma pesa, bisogna appoggiare bene le tre gambe e il massetto fa arrugginire l’acciaio.</p>
+      <p>I livellatori KREOX fanno lo stesso lavoro: segnano la quota punto per punto. Il <a href={R.piko}>PIKO</a> si pianta nel pannello del riscaldamento a pavimento e il <a href={R.universal}>Livellatore Universale</a> si appoggia su solaio, sottofondo o pavimento esistente.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <WeightBars />
+      <div data-reveal><span class="eyebrow">Tabella di confronto</span><h2>Punto per punto</h2><p class="lead">Peso, ruggine, pulizia, posa, trasporto, ricambi e prezzo.</p></div>
+    </div>
+    <div class="container" style="margin-top:48px"><CompareTripode /></div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="container"><VsCards /></div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="lead">Sotto non c’è il pannello isolante? Su un massetto di livellamento su solaio, sottofondo o pavimento vecchio, usa il <a href={R.universal}>Livellatore Universale</a>. Ha la base piatta, non ci sono gambe da appoggiare e ha ricambi per singolo pezzo. Per sapere quanti te ne servono, usa il <a href={R.calculadora}>calcolatore di livellatori</a>.</p>
+    </div>
+  </section>
+
+  <Faq faqs={faqs} />
+  <CtaContacto tema="tripode" interes="piko" />
+</Base>

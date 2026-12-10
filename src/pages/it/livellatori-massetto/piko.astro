@@ -1,0 +1,122 @@
+---
+import { webImg } from '../../../lib/webimg';
+// Versione italiana di /nivelacion-mortero-autonivelante/piko/ (in italiano il nome resta "PIKO")
+import ProductPage from '../../../components/ProductPage.astro';
+import { PRODUCTOS, M2_POR_NIVELADOR } from '../../../data/site';
+import { PATHS } from '../../../i18n/routes';
+import { FAQ_PIKO_IT } from '../../../data/it/faqs';
+import { productSchema, faqSchema } from '../../../data/schema';
+
+import imgProducto from '../../../assets/img/piko-nivelador-suelo-radiante-kreox.png';
+import imgBg from '../../../assets/img/hf-piko-suelo-radiante-laser.jpg';
+import imgFilm from '../../../assets/img/hf-piko-mortero-a-la-anilla.jpg';
+import imgPlano from '../../../assets/img/piko-medidas-plano.png';
+import imgCaja from '../../../assets/img/caja-100-piko.jpg';
+import imgLimpieza from '../../../assets/img/piko-limpieza-reutilizable.jpg';
+import imgTriPesado from '../../../assets/img/tripodes-acero-pesados.jpg';
+import imgTriOxido from '../../../assets/img/tripodes-acero-oxidados.jpg';
+import imgArandela from '../../../assets/img/arandela-niveladora-recambio.png';
+import imgBase from '../../../assets/img/base-niveladora-universal-recambio.png';
+import imgAnilla from '../../../assets/img/anilla-metalica-niveladora-universal.png';
+import imgUni from '../../../assets/img/nivelador-universal-recrecido-kreox.png';
+
+const P = PRODUCTOS.piko;
+const R = PATHS.it;
+const url = R.piko;
+const M = P.medidas;
+
+const schema = [
+  productSchema({
+    id: url,
+    name: 'PIKO di KREOX',
+    alternateName: ['PIKO', 'PIKO KREOX', P.nombreCompleto, 'Livellatore per pannello isolante'],
+    description: 'Livellatore per massetto autolivellante che si pianta nel pannello isolante del riscaldamento a pavimento e segna la quota finita con un anello regolabile col laser. Sostituisce il treppiede in acciaio: circa 20 g al pezzo, non arrugginisce ed è riutilizzabile.',
+    images: [await webImg(imgProducto, { format: 'webp' }), await webImg(imgPlano, { format: 'webp' })],
+    weightG: P.pesoG,
+    category: 'Livellatori per massetto autolivellante',
+    related: R.universal,
+    props: [
+      ['Uso', 'Riscaldamento a pavimento su pannello isolante'],
+      ['Fissaggio', 'Si pianta nel pannello isolante'],
+      ['Confezione', `Scatola da ${P.caja} pezzi`],
+      ['Massetto', 'Autolivellante cementizio o in anidrite'],
+      ['Densità consigliata', '1 livellatore per m² circa'],
+      ['Misure (mm)', `Stelo ${M.altoMm} + punta ${M.puntaMm}; base Ø${M.baseMm}; rondella Ø${M.arandelaMm}`],
+      ['Compatibilità laser', 'Laser normale e laser con ricevitore'],
+      ['Riutilizzabile', 'Sì'],
+      ['Brevetto', 'Prodotto brevettato'],
+    ],
+  }),
+  faqSchema(FAQ_PIKO_IT),
+];
+---
+<ProductPage
+  kind="piko"
+  name="PIKO"
+  seo={{
+    title: 'PIKO: livellatore per riscaldamento a pavimento | KREOX',
+    description: 'Il PIKO di KREOX sostituisce il treppiede in acciaio sul riscaldamento a pavimento: 20 g, niente ruggine, riutilizzabile e compatibile col laser. Prodotto in Spagna.',
+    schema,
+    image: imgBg,
+  }}
+  hero={{
+    eyebrow: 'Livellatore per massetto autolivellante',
+    title: 'PIKO, il livellatore per',
+    accent: 'riscaldamento a pavimento',
+    lead: `Si pianta nel pannello isolante e segna la quota esatta del massetto. <strong>${P.pesoG} g contro ~1 kg</strong> del treppiede in acciaio, <strong>niente ruggine</strong> e <strong>riutilizzabile</strong>.`,
+    bg: imgBg,
+    bgAlt: 'Livellatori PIKO piantati sul riscaldamento a pavimento con la linea del laser all’altezza degli anelli',
+    product: imgProducto,
+    productAlt: 'PIKO di KREOX, livellatore blu con anello verde lime per massetto autolivellante',
+  }}
+  kpis={[
+    { v: String(P.pesoG), u: 'g', l: 'Peso al pezzo' },
+    { v: String(M.altoMm + M.puntaMm), u: 'mm', l: 'Altezza totale' },
+    { v: String(P.caja), u: 'pz', l: 'Per scatola' },
+    { v: String(M2_POR_NIVELADOR), u: 'm²', l: 'Per livellatore (circa)' },
+  ]}
+  plano={{ img: imgPlano, alt: `Disegno con le misure del PIKO: stelo da ${M.altoMm} mm, punta da ${M.puntaMm} mm, base da ${M.baseMm} mm e rondella da ${M.arandelaMm} mm` }}
+  specs={[
+    ['Uso', 'Massetto autolivellante su pannello isolante del riscaldamento a pavimento'],
+    ['Fissaggio', 'Punta che si pianta nel pannello isolante'],
+    ['Peso', `≈ ${P.pesoG} g`],
+    ['Misure', `Stelo ${M.altoMm} mm + punta ${M.puntaMm} mm · base Ø${M.baseMm} mm · stelo ${M.fusteMm} mm · rondella Ø${M.arandelaMm} mm`],
+    ['Confezione', `Scatola da ${P.caja} pezzi`],
+    ['Posa', '1 livellatore per m² circa'],
+    ['Regolazione', 'Anello scorrevole con additivo in fibra'],
+    ['Laser', 'Normale e con ricevitore'],
+    ['Ricambio', `<a href="${R.recambios}">Rondella livellante</a> (scatola da 150)`],
+    ['Origine', 'Progettato e prodotto in Spagna · brevettato'],
+  ]}
+  steps={[
+    { title: 'Pianta il PIKO', text: 'Nel pannello isolante del riscaldamento a pavimento, senza attrezzi. Circa uno per m².' },
+    { title: 'Prendi la quota col laser', text: 'Livella laser normale o con ricevitore.' },
+    { title: 'Regola l’anello', text: 'Fallo scorrere fino alla linea del laser.' },
+    { title: 'Getta e togli', text: 'Massetto fino all’anello. Poi togli il PIKO e lavalo per il prossimo cantiere.' },
+  ]}
+  gallery={[
+    { img: imgTriPesado, alt: 'Operaio che porta decine di treppiedi in acciaio', caption: 'Treppiedi: pesanti', good: false },
+    { img: imgTriOxido, alt: 'Treppiedi in acciaio arrugginiti dal massetto', caption: 'Treppiedi: arrugginiscono', good: false },
+    { img: imgCaja, alt: 'Scatola con 100 livellatori PIKO', caption: 'PIKO: 100 pz per scatola', good: true },
+    { img: imgLimpieza, alt: 'PIKO lavato in un secchio d’acqua per riusarlo', caption: 'PIKO: si lava con acqua', good: true },
+  ]}
+  parts={[
+    { img: imgArandela, alt: 'Rondella livellante con additivo in fibra', name: 'Rondella livellante', caja: 'Ricambio del PIKO · scatola da 150' },
+    { img: imgBase, alt: 'Base livellante universale', name: 'Base livellante universale', caja: 'Per il Livellatore Universale · scatola da 40' },
+    { img: imgAnilla, alt: 'Anello metallico zincato del Livellatore Universale', name: 'Anello metallico zincato', caja: 'Per il Livellatore Universale · scatola da 40' },
+  ]}
+  other={{ name: 'Fondo duro, senza pannello isolante?', text: 'Usa il Livellatore Universale, con base piatta per massetti su solaio →', href: R.universal, img: imgUni, alt: 'Livellatore Universale' }}
+  film={{ src: '/videos/piko-vertido-suelo-radiante-v2.mp4', poster: imgFilm, label: 'Getto di massetto autolivellante sul riscaldamento a pavimento con livellatori PIKO', title: 'Il massetto arriva all’anello', accent: 'e resta in piano.' }}
+  video={{
+    src: '/videos/reel-kreox-piko-universal.mp4',
+    poster: '/videos/reel-kreox-piko-universal-poster.jpg',
+    eyebrow: 'In 30 secondi',
+    title: 'Livellare un pavimento non è mai stato così facile',
+    checks: ['Lo pianti nel pannello isolante.', 'Prendi la quota col laser.', 'Alzi l’anello e versi il massetto.'],
+    text: 'Video con audio e sottotitoli in spagnolo.',
+    duration: 32,
+  }}
+  faqs={FAQ_PIKO_IT}
+  faqTitle="Domande frequenti sul PIKO"
+  cta={{ title: 'Devi livellare un riscaldamento a pavimento?', text: 'Scrivici su WhatsApp e ti diciamo quanti PIKO ti servono per il tuo cantiere.' }}
+/>

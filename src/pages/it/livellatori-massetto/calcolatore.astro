@@ -1,0 +1,65 @@
+---
+// Versione italiana di /nivelacion-mortero-autonivelante/calculadora/
+import PageHero from '../../../components/PageHero.astro';
+import imgHeroBg from '../../../assets/img/suelo-radiante-piko-bn.jpg';
+import Base from '../../../layouts/Base.astro';
+import CalculadoraObra from '../../../components/CalculadoraObra.astro';
+import Faq from '../../../components/Faq.astro';
+import VideosAyuda from '../../../components/VideosAyuda.astro';
+import CtaContacto from '../../../components/CtaContacto.astro';
+import { PRODUCTOS, M2_POR_NIVELADOR } from '../../../data/site';
+import { PATHS } from '../../../i18n/routes';
+import { faqSchema } from '../../../data/schema';
+import { FAQ_CALCULADORA_IT } from '../../../data/it/faqs';
+
+const R = PATHS.it;
+const url = R.calculadora;
+const rows = [25, 50, 100, 200, 500, 1000].map((m2) => {
+  const uds = Math.ceil(m2 / M2_POR_NIVELADOR);
+  return { m2, uds, piko: Math.ceil(uds / PRODUCTOS.piko.caja), uni: Math.ceil(uds / PRODUCTOS.universal.caja) };
+});
+const faqs = FAQ_CALCULADORA_IT;
+---
+<Base
+  overlay
+  title="Calcolatore di livellatori per massetto | KREOX"
+  description="Calcola quanti PIKO o Livellatori Universali ti servono: misura ogni zona, scegli lo spessore e ottieni pezzi, scatole e massetto. Ordina su WhatsApp."
+  breadcrumbs={[{ name: 'Livellatori per massetto', url: R.nivelacion }, { name: 'Calcolatore', url }]}
+  schema={[faqSchema(faqs)]}
+>
+  <PageHero
+    compact
+    eyebrow="Massetto autolivellante · strumento"
+    title="Calcolatore di"
+    accent="livellatori"
+    lead="Inserisci le zone, lo spessore e il livellatore. Ti diciamo quanti livellatori, quante scatole e quanto massetto circa. Poi ordini su WhatsApp."
+    bg={imgHeroBg}
+    crumbs={[{ name: 'Livellamento', url: R.nivelacion }, { name: 'Calcolatore', url }]}
+  />
+  <section class="section section--tight calc-wrap">
+    <div class="container"><CalculadoraObra /></div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="container">
+      <div class="section-head">
+        <h2>Tabella rapida delle quantità</h2>
+        <p>Con un livellatore per m² (griglia di 1 m). Il PIKO arriva in scatole da {PRODUCTOS.piko.caja} pezzi e il Livellatore Universale in scatole da {PRODUCTOS.universal.caja}.</p>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Tabella rapida delle quantità">
+        <table>
+          <thead><tr><th scope="col">Superficie</th><th scope="col">Livellatori</th><th scope="col">Scatole PIKO</th><th scope="col">Scatole Universale</th></tr></thead>
+          <tbody>
+            {rows.map((r) => <tr><th scope="row">{r.m2.toLocaleString('it-IT')} m²</th><td>{r.uds.toLocaleString('it-IT')}</td><td>{r.piko}</td><td>{r.uni}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">Quantità indicative. Confermale per il tuo cantiere con il nostro ufficio commerciale. Come si contano? Te lo spieghiamo in <a href="/it/notizie/quanti-livellatori-per-metro-quadro/">quanti livellatori servono per m²</a>.</p>
+    </div>
+  </section>
+
+  <VideosAyuda />
+
+  <Faq faqs={faqs} />
+  <CtaContacto tema="calculadora" />
+</Base>

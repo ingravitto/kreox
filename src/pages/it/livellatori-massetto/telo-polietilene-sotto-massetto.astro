@@ -1,0 +1,90 @@
+---
+import { webImg } from '../../../lib/webimg';
+// Versione italiana di /nivelacion-mortero-autonivelante/lamina-bajo-solera/
+import PageHero from '../../../components/PageHero.astro';
+import { Image } from 'astro:assets';
+import imgHeroBg from '../../../assets/img/fondo-piedra-productos-kreox.jpg';
+import Base from '../../../layouts/Base.astro';
+import CtaContacto from '../../../components/CtaContacto.astro';
+import { waConsulta } from '../../../data/site';
+import { PATHS } from '../../../i18n/routes';
+import { productSchema } from '../../../data/schema';
+import img from '../../../assets/img/lamina-polietileno-bajo-solera.png';
+import imgColocacion from '../../../assets/img/hf-lamina-bajo-solera-colocacion.jpg';
+import imgMallazo from '../../../assets/img/hf-lamina-bajo-solera-mallazo.jpg';
+
+const R = PATHS.it;
+const url = R.lamina;
+const schema = [
+  productSchema({
+    id: url,
+    name: 'Telo in polietilene sotto massetto',
+    description: 'Telo in polietilene per impermeabilizzare solette in calcestruzzo, fondazioni e pavimentazioni. Si stende sulla ghiaia drenante e sotto la rete elettrosaldata.',
+    images: [await webImg(img, { format: 'webp' })],
+    category: 'Accessori per pavimenti',
+    props: [['Uso', 'Impermeabilizzazione sotto solette, fondazioni e pavimentazioni'], ['Materiale', 'Polietilene']],
+  }),
+];
+---
+<Base
+  overlay
+  title="Telo in polietilene sotto massetto | KREOX"
+  description="Telo in polietilene KREOX per solette, fondazioni e pavimentazioni: ferma l’umidità di risalita, resiste alla muffa e protegge il calcestruzzo da grassi e oli."
+  breadcrumbs={[{ name: 'Livellatori per massetto', url: R.nivelacion }, { name: 'Telo in polietilene', url }]}
+  schema={schema}
+>
+  <PageHero
+    eyebrow="Accessorio per pavimenti"
+    title="Telo in polietilene"
+    accent="sotto massetto"
+    lead="Impermeabilizza solette in calcestruzzo, fondazioni e pavimentazioni. Si stende <strong>sulla ghiaia drenante e sotto la rete elettrosaldata</strong> e lascia una base solida, protetta dall’umidità."
+    bg={imgHeroBg}
+    product={img}
+    productAlt="Rotoli di telo in polietilene KREOX nero e trasparente"
+    crumbs={[{ name: 'Livellamento', url: R.nivelacion }, { name: 'Telo in polietilene', url }]}
+  >
+    <div class="btn-row"><a class="btn btn--sand" href={waConsulta('nivelacion', 'it')} target="_blank" rel="noopener">Scrivici su WhatsApp<span class="visually-hidden"> (apre WhatsApp)</span></a></div>
+  </PageHero>
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><span class="eyebrow">Vantaggi</span><h2>Una base protetta dall’umidità</h2></div>
+      <div class="grid grid-4">
+        <div class="card"><h3>Niente umidità</h3><p class="muted mt-0">Ferma l’umidità di risalita e le infiltrazioni di acqua piovana.</p></div>
+        <div class="card"><h3>Resiste alla muffa</h3><p class="muted mt-0">Protezione duratura sotto la soletta.</p></div>
+        <div class="card"><h3>Protegge il calcestruzzo</h3><p class="muted mt-0">Da grassi e oli.</p></div>
+        <div class="card"><h3>Dura di più</h3><p class="muted mt-0">Allunga la vita degli altri elementi della costruzione.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="section section--paper">
+    <div class="container split split--top">
+      <div data-reveal>
+        <span class="eyebrow">Posa</span>
+        <h2>Sulla ghiaia, sotto la rete elettrosaldata</h2>
+        <p class="lead">Il telo si stende sulla ghiaia drenante e sopra va la rete elettrosaldata, prima del getto della soletta. Così il calcestruzzo resta separato dal terreno e protetto dall’umidità.</p>
+      </div>
+      <div class="lam-gal" data-reveal>
+        <figure><Image src={imgColocacion} alt="Rotolo di telo in polietilene nero steso sulla ghiaia drenante, con la rete elettrosaldata sui distanziatori sopra" widths={[600, 1000]} sizes="(min-width: 960px) 540px, 92vw" /><figcaption>1 · Si stende sulla ghiaia.</figcaption></figure>
+        <figure><Image src={imgMallazo} alt="Soletta pronta: telo in polietilene nero sulla ghiaia e rete elettrosaldata in acciaio sopra, pronta per il calcestruzzo" widths={[600, 1000]} sizes="(min-width: 960px) 540px, 92vw" /><figcaption>2 · Sopra va la rete elettrosaldata, pronta per il getto.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><h2>Completa il tuo sistema per pavimenti</h2></div>
+      <div class="grid grid-2">
+        <a class="card" href={R.piko}><h3>PIKO →</h3><p class="muted mt-0">Livellatore per massetto autolivellante su riscaldamento a pavimento.</p></a>
+        <a class="card" href={R.universal}><h3>Livellatore Universale →</h3><p class="muted mt-0">Livellatore per massetti su qualsiasi fondo.</p></a>
+      </div>
+    </div>
+  </section>
+  <CtaContacto tema="lamina" />
+</Base>
+<style>
+  a.card { text-decoration: none; color: inherit; }
+  .lam-gal { display: grid; gap: 14px; }
+  .lam-gal figure { margin: 0; }
+  .lam-gal :global(img) { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); }
+  .lam-gal figcaption { margin-top: 8px; font-size: .92rem; color: var(--text-soft); }
+</style>

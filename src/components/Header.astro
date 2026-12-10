@@ -238,6 +238,12 @@ const langs = [
   .m-lang:hover, .m-open:hover { background: rgba(255,255,255,.16); }
   .m-open { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 16px 0 14px; border-radius: 999px; border: 0; background: rgba(255,255,255,.09); color: var(--white); font: 500 .9rem/1 var(--font); cursor: pointer; }
   .m-bars { display: grid; gap: 4px; }
+  @media (max-width: 1119px) { .bar { gap: 6px; } }
+  /* Móvil estrecho: con tres idiomas, el botón de menú se queda solo con el icono (el texto sigue para lectores de pantalla). */
+  @media (max-width: 420px) {
+    .m-open { padding: 0 14px; }
+    .m-open-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  }
   .m-bars i { display: block; width: 18px; height: 1.6px; background: currentColor; border-radius: 2px; }
   .m-bars i:nth-child(2) { width: 12px; }
 
