@@ -72,6 +72,7 @@ export const NEWS_PAIRS: [string, string][] = [
   ['sistemas-de-nivelacion-para-mortero-autonivelante', 'screed-levelling-systems'],
   ['nivelar-mortero-anhidrita-sin-tripodes', 'levelling-anhydrite-screed-without-tripods'],
   ['nivelador-universal-anilla-metalica-zincada', 'universal-screed-leveller-zinc-plated-metal-ring'],
+  ['cuantos-niveladores-por-metro-cuadrado', 'how-many-screed-levellers-per-square-metre'],
 ];
 
 // Pares de páginas (excepto /gracias/, que no se indexa, pero sí se enlaza en el selector).
