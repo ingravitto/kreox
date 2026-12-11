@@ -72,20 +72,32 @@ export const AZULEJOS = '/colocacion-azulejos/';
 
 // Menú principal. "Productos" abre un panel con una columna por línea (nivelación primero) y la calculadora.
 // Para añadir un producto basta con sumarlo a su grupo: el panel crece en columnas, no en altura.
-export const NAV = {
+/** Elemento del panel de productos. `section` agrupa los elementos seguidos con un subtítulo;
+ *  `soon` = producto anunciado sin ficha todavía (sin enlace, con la etiqueta "Próximamente"). */
+export type NavItem = { label: string; href?: string; note?: string; section?: string; soon?: boolean };
+export type NavGroup = { label: string; href: string; highlight?: boolean; children: NavItem[] };
+export type Nav = {
+  products: { label: string; seeAll: string; groups: NavGroup[]; tool: { label: string; note: string; cta: string; href: string } };
+  links: { label: string; href: string }[];
+};
+
+export const NAV: Nav = {
   products: {
     label: 'Productos',
     seeAll: 'Ver toda la gama',
     groups: [
       {
-        label: 'Nivelación autonivelante',
+        label: 'Aplicación de mortero',
         href: NIVELACION,
         highlight: true,
         children: [
-          { label: 'PIKO', href: `${NIVELACION}piko/`, note: 'Suelo radiante · 20 g, sustituye al trípode' },
-          { label: 'Nivelador Universal', href: `${NIVELACION}nivelador-universal/`, note: 'Recrecidos · base plana para cualquier superficie' },
-          { label: 'Recambios y accesorios', href: `${NIVELACION}recambios/`, note: 'Cambia solo la pieza gastada' },
-          { label: 'Lámina bajo solera', href: `${NIVELACION}lamina-bajo-solera/`, note: 'Impermeabilización de soleras' },
+          { section: 'Niveladores', label: 'PIKO', href: `${NIVELACION}piko/`, note: 'Plástico · suelo radiante, 20 g, sustituye al trípode' },
+          { section: 'Niveladores', label: 'Nivelador Universal', href: `${NIVELACION}nivelador-universal/`, note: 'Plástico · recrecidos, base plana para cualquier superficie' },
+          { section: 'Niveladores', label: 'Repuestos y accesorios', href: `${NIVELACION}recambios/`, note: 'Cambia solo la pieza gastada' },
+          { section: 'Obra', label: 'Banda perimetral', soon: true, note: 'Por modelo' },
+          { section: 'Obra', label: 'Retenidas', soon: true, note: 'Por modelo' },
+          { section: 'Obra', label: 'Lámina bajo solera', href: `${NIVELACION}lamina-bajo-solera/`, note: 'Impermeabilización de soleras' },
+          { section: 'Herramienta y consumibles', label: 'Barras de batir', soon: true },
         ],
       },
       {
@@ -111,20 +123,22 @@ export const NAV = {
 
 const EN_NIV = '/en/screed-levellers/';
 const EN_AZU = '/en/tile-levelling-system/';
-export const NAV_EN: typeof NAV = {
+export const NAV_EN: Nav = {
   products: {
     label: 'Products',
     seeAll: 'See the full range',
     groups: [
       {
-        label: 'Screed levellers',
+        label: 'Screed application',
         href: EN_NIV,
         highlight: true,
         children: [
-          { label: 'Insulation Screed Leveller', href: `${EN_NIV}insulation-screed-leveller/`, note: 'Underfloor heating · 20 g, replaces the metal tripod' },
-          { label: 'Universal Screed Leveller', href: `${EN_NIV}universal-screed-leveller/`, note: 'Screeds · flat base for any surface' },
-          { label: 'Spare parts and accessories', href: `${EN_NIV}spare-parts/`, note: 'Replace only the worn part' },
-          { label: 'Underslab polythene sheet', href: `${EN_NIV}underslab-polythene-sheet/`, note: 'Slab waterproofing' },
+          { section: 'Screed levellers', label: 'Insulation Screed Leveller', href: `${EN_NIV}insulation-screed-leveller/`, note: 'Plastic · underfloor heating, 20 g, replaces the metal tripod' },
+          { section: 'Screed levellers', label: 'Universal Screed Leveller', href: `${EN_NIV}universal-screed-leveller/`, note: 'Plastic · screeds, flat base for any surface' },
+          { section: 'Screed levellers', label: 'Spare parts and accessories', href: `${EN_NIV}spare-parts/`, note: 'Replace only the worn part' },
+          { section: 'On site', label: 'Perimeter edge strip', soon: true, note: 'By model' },
+          { section: 'On site', label: 'Underslab polythene sheet', href: `${EN_NIV}underslab-polythene-sheet/`, note: 'Slab waterproofing' },
+          { section: 'Tools and consumables', label: 'Mixing paddles', soon: true },
         ],
       },
       {
@@ -150,20 +164,22 @@ export const NAV_EN: typeof NAV = {
 
 const IT_NIV = '/it/livellatori-massetto/';
 const IT_AZU = '/it/sistema-livellante-piastrelle/';
-export const NAV_IT: typeof NAV = {
+export const NAV_IT: Nav = {
   products: {
     label: 'Prodotti',
     seeAll: 'Vedi tutta la gamma',
     groups: [
       {
-        label: 'Livellatori per massetto',
+        label: 'Posa del massetto',
         href: IT_NIV,
         highlight: true,
         children: [
-          { label: 'PIKO', href: `${IT_NIV}piko/`, note: 'Riscaldamento a pavimento · 20 g, sostituisce il treppiede' },
-          { label: 'Livellatore Universale', href: `${IT_NIV}livellatore-universale/`, note: 'Massetti · base piatta per qualsiasi fondo' },
-          { label: 'Ricambi e accessori', href: `${IT_NIV}ricambi/`, note: 'Cambi solo il pezzo consumato' },
-          { label: 'Telo in polietilene', href: `${IT_NIV}telo-polietilene-sotto-massetto/`, note: 'Impermeabilizzazione sotto il massetto' },
+          { section: 'Livellatori', label: 'PIKO', href: `${IT_NIV}piko/`, note: 'Plastica · riscaldamento a pavimento, 20 g, sostituisce il treppiede' },
+          { section: 'Livellatori', label: 'Livellatore Universale', href: `${IT_NIV}livellatore-universale/`, note: 'Plastica · massetti, base piatta per qualsiasi fondo' },
+          { section: 'Livellatori', label: 'Ricambi e accessori', href: `${IT_NIV}ricambi/`, note: 'Cambi solo il pezzo consumato' },
+          { section: 'Cantiere', label: 'Fascia perimetrale', soon: true, note: 'Per modello' },
+          { section: 'Cantiere', label: 'Telo in polietilene', href: `${IT_NIV}telo-polietilene-sotto-massetto/`, note: 'Impermeabilizzazione sotto il massetto' },
+          { section: 'Attrezzi e consumabili', label: 'Fruste miscelatrici', soon: true },
         ],
       },
       {
@@ -188,7 +204,7 @@ export const NAV_IT: typeof NAV = {
 };
 
 /** Menú de cada idioma. */
-export const NAVS: Record<Lang, typeof NAV> = { es: NAV, en: NAV_EN, it: NAV_IT };
+export const NAVS: Record<Lang, Nav> = { es: NAV, en: NAV_EN, it: NAV_IT };
 
 // Densidad de KREOX (la de su calculadora oficial, calculadora.kreox.es): un nivelador por m²,
 // repartidos en cuadrícula de 1 m. La calculadora cuenta por zona: ceil(ancho / 1 m) × ceil(largo / 1 m).

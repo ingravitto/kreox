@@ -36,7 +36,8 @@ npm run check    # control de calidad SEO sobre dist/
    - `FTP_PASSWORD` = su contraseña
    - `FTP_DIR_PRUEBAS` = carpeta del subdominio de pruebas, p. ej. `/nuevo.kreox.es/`
    - `FTP_DIR_PRODUCCION` = carpeta de kreox.es, p. ej. `/public_html/`
-2. Ve a **Actions → Construir y publicar → Run workflow** y elige `pruebas` o `produccion`.
+   - `FTP_DIR_COMPARATIVA` = carpeta de nueva2.kreox.es (versión para comparar con el cliente; se publica desde cualquier rama), p. ej. `/nueva2.kreox.es/`
+2. Ve a **Actions → Construir y publicar → Run workflow** elige la rama y `pruebas`, `comparativa` (nueva2.kreox.es) o `produccion`.
 
 La versión de pruebas se publica con `noindex` para que Google no la indexe.
 

@@ -39,13 +39,23 @@ const langs = [
                 <div class:list={['mg-col', { 'mg-col--hl': 'highlight' in g }]}>
                   <p class="mg-h">{g.label}</p>
                   <ul>
-                    {g.children.map((c) => (
-                      <li>
-                        <a href={c.href} aria-current={path === c.href ? 'page' : undefined}>
-                          <strong>{c.label}</strong>
-                          {'note' in c && c.note && <span>{c.note}</span>}
-                        </a>
-                      </li>
+                    {g.children.map((c, i) => (
+                      <>
+                        {c.section && c.section !== g.children[i - 1]?.section && <li class="mg-sec" aria-hidden="true">{c.section}</li>}
+                        <li>
+                          {c.href ? (
+                            <a href={c.href} aria-current={path === c.href ? 'page' : undefined}>
+                              <strong>{c.label}</strong>
+                              {c.note && <span>{c.note}</span>}
+                            </a>
+                          ) : (
+                            <p class="mg-soon">
+                              <strong>{c.label} <em>{t('soon')}</em></strong>
+                              {c.note && <span>{c.note}</span>}
+                            </p>
+                          )}
+                        </li>
+                      </>
                     ))}
                   </ul>
                   <a class="mg-all" href={g.href} aria-current={path === g.href ? 'page' : undefined}>{pr.seeAll}<span class="visually-hidden">: {g.label}</span> →</a>
@@ -99,13 +109,23 @@ const langs = [
             <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
           </summary>
           <ul>
-            {g.children.map((c) => (
-              <li>
-                <a href={c.href} aria-current={path === c.href ? 'page' : undefined}>
-                  <strong>{c.label}</strong>
-                  {'note' in c && c.note && <span>{c.note}</span>}
-                </a>
-              </li>
+            {g.children.map((c, i) => (
+              <>
+                {c.section && c.section !== g.children[i - 1]?.section && <li class="m-sec" aria-hidden="true">{c.section}</li>}
+                <li>
+                  {c.href ? (
+                    <a href={c.href} aria-current={path === c.href ? 'page' : undefined}>
+                      <strong>{c.label}</strong>
+                      {c.note && <span>{c.note}</span>}
+                    </a>
+                  ) : (
+                    <p class="m-soon">
+                      <strong>{c.label} <em>{t('soon')}</em></strong>
+                      {c.note && <span>{c.note}</span>}
+                    </p>
+                  )}
+                </li>
+              </>
             ))}
             <li><a class="m-all" href={g.href} aria-current={path === g.href ? 'page' : undefined}>{t('seeAllIn')} {lang === 'es' ? g.label.toLowerCase() : g.label} →</a></li>
           </ul>
@@ -216,6 +236,9 @@ const langs = [
   .mg-col li a { display: block; padding: 10px; border-radius: 12px; text-decoration: none; color: var(--white); transition: background .2s; }
   .mg-col li a:hover, .mg-col li a[aria-current='page'] { background: rgba(255,255,255,.06); }
   .mg-col strong { display: block; font-weight: 500; font-size: .92rem; }
+  .mg-sec { grid-column: 1 / -1; padding: 10px 10px 2px; color: var(--on-dark-soft); font-size: .66rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
+  .mg-soon { margin: 0; padding: 10px; color: var(--on-dark-soft); }
+  .mg-soon em, .m-soon em { margin-left: 6px; padding: 1px 7px; border: 1px solid rgba(199,178,154,.45); border-radius: 999px; color: var(--sand); font-style: normal; font-size: .64rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; vertical-align: 2px; }
   .mg-col li span { display: block; font-size: .76rem; color: var(--on-dark-soft); margin-top: 3px; line-height: 1.35; }
   .mg-tool { display: flex; flex-direction: column; gap: 6px; padding: 20px; border-radius: calc(var(--radius) - 6px); background: linear-gradient(160deg, rgba(199,178,154,.2), rgba(199,178,154,.06)); border: 1px solid rgba(199,178,154,.3); color: var(--white); text-decoration: none; transition: background .2s, border-color .2s; }
   .mg-tool:hover { border-color: var(--sand); background: linear-gradient(160deg, rgba(199,178,154,.28), rgba(199,178,154,.1)); }
@@ -266,6 +289,10 @@ const langs = [
   .m-acc li a { display: block; padding: 11px 14px; border-radius: 12px; text-decoration: none; color: var(--white); background: rgba(255,255,255,.04); }
   .m-acc li a strong { display: block; font-weight: 500; font-size: 1rem; }
   .m-acc li a span { display: block; font-size: .8rem; color: var(--on-dark-soft); margin-top: 2px; }
+  .m-sec { padding: 10px 4px 2px; color: var(--on-dark-soft); font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+  .m-soon { margin: 0; padding: 11px 14px; border-radius: 12px; color: var(--on-dark-soft); border: 1px dashed rgba(255,255,255,.12); }
+  .m-soon strong { display: block; font-weight: 500; font-size: 1rem; }
+  .m-soon span { display: block; font-size: .8rem; margin-top: 2px; }
   .m-acc li a[aria-current='page'] { background: rgba(199,178,154,.16); box-shadow: inset 3px 0 0 var(--sand); }
   .m-acc .m-all { background: transparent; color: var(--sand); font-size: .92rem; }
   .m-tool { display: block; margin: 14px 0 6px; padding: 14px 16px; border-radius: 14px; background: rgba(199,178,154,.12); border: 1px solid rgba(199,178,154,.3); color: var(--white); text-decoration: none; }
