@@ -32,9 +32,6 @@ const PRODUCT_LINKS: Record<string, { label: string; href: string }> = {
   piko: { label: 'Insulation Screed Leveller · underfloor heating', href: R.piko },
   universal: { label: 'Universal Screed Leveller · screeds', href: R.universal },
   recambios: { label: 'Spare parts for levellers', href: R.recambios },
-  kalzo: { label: 'Kalzo spacer clip', href: R.kalzo },
-  kunas: { label: 'Kuña levelling wedge', href: R.kunaNiveladora },
-  alikates: { label: 'Alikates tile pliers', href: R.alikates },
 };
 const article = {
   '@type': 'NewsArticle',
@@ -80,7 +77,7 @@ const schema = [article, ...(n.data.faq.length ? [faqSchema(n.data.faq)] : [])];
       </div>
     </section>
   )}
-  <CtaContacto interes={n.data.category === 'azulejos' ? 'azulejos' : n.data.category === 'nivelacion' ? 'nivelacion' : 'general'} tema={n.data.category === 'azulejos' ? 'azulejos' : n.data.category === 'nivelacion' ? 'guia' : 'home'} />
+  <CtaContacto interes={n.data.category === 'nivelacion' ? 'nivelacion' : 'general'} tema={n.data.category === 'nivelacion' ? 'guia' : 'home'} />
 </Base>
 <style>
   .head { margin-bottom: 28px; }

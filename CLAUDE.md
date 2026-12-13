@@ -3,7 +3,7 @@
 Web estática de KREOX (titular: KREOX 2026 S.L.; datos legales en `src/data/site.ts`) construida con Astro 5. Se publica en un hosting cPanel/Apache por FTPS con GitHub Actions.
 
 ## Prioridad de negocio
-La línea principal es **nivelación con mortero autonivelante**: PIKO (suelo radiante) y Nivelador Universal (recrecidos), más los recambios. La colocación de azulejos (Kalzo, Kuñas, Alikates) es secundaria. Todo cambio de contenido debe reforzar esta prioridad.
+La línea principal es **nivelación con mortero autonivelante**: PIKO (suelo radiante) y Nivelador Universal (recrecidos), más los recambios. **Rama `nuevo2` (comparativa en nuevo2.kreox.es):** la colocación de azulejos (Kalzo, Kuñas, Alikates) se ha retirado de la web por decisión del cliente (13/12/2026): no hay páginas, menú, FAQ ni noticias de azulejos y sus URLs redirigen (301) a la gama de nivelación. El menú de productos es una sola línea, "Aplicación de mortero"; los productos sin ficha todavía llevan `soon: true`. Todo cambio de contenido debe reforzar esta prioridad.
 
 ## Reglas de contenido
 - **No inventar datos técnicos.** Los datos de producto están en `src/data/site.ts` (`PRODUCTOS`) y salen de la web original y de los planos del fabricante. Si falta un dato (rango de regulación, material, EAN, distribuidores…), se pregunta; no se rellena.

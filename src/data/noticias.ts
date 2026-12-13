@@ -2,21 +2,18 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 
 export const CATEGORIAS = {
   nivelacion: 'Nivelación autonivelante',
-  azulejos: 'Colocación de azulejos',
   empresa: 'Empresa',
   comunidad: 'Comunidad',
 } as const;
 
 export const CATEGORIES_EN = {
   nivelacion: 'Liquid screed',
-  azulejos: 'Tile installation',
   empresa: 'Company',
   comunidad: 'Community',
 } as const;
 
 export const CATEGORIE_IT = {
   nivelacion: 'Massetto autolivellante',
-  azulejos: 'Posa di piastrelle',
   empresa: 'Azienda',
   comunidad: 'Community',
 } as const;

@@ -9,7 +9,7 @@ export const SITE = {
   cif: 'B05956453',
   tagline: 'Sistemas de nivelación para mortero autonivelante',
   description:
-    'Especialistas en productos para aplicadores de mortero autonivelante: niveladores PIKO y Nivelador Universal, fabricados en España, y un sistema para la colocación de azulejos.',
+    'Especialistas en productos para aplicadores de mortero autonivelante: niveladores PIKO y Nivelador Universal, recambios y accesorios para la obra, fabricados en España.',
   phone: '+34 611 87 50 47',
   phoneHref: 'tel:+34611875047',
   email: 'comercial@kreox.es',
@@ -33,14 +33,13 @@ export const SITE = {
 
 const WA_BASE = 'https://api.whatsapp.com/send?phone=34611875047&text=';
 /** Interés de la consulta: personaliza el mensaje ya escrito de WhatsApp según la página. */
-export type Interes = 'piko' | 'universal' | 'recambios' | 'nivelacion' | 'azulejos' | 'general';
+export type Interes = 'piko' | 'universal' | 'recambios' | 'nivelacion' | 'general';
 const WA_MSG: Record<Lang, Record<Interes, string>> = {
   es: {
     piko: 'Hola, quiero información sobre el PIKO para suelo radiante.',
     universal: 'Hola, quiero información sobre el Nivelador Universal para recrecidos.',
     recambios: 'Hola, quiero información sobre los recambios para PIKO y Nivelador Universal.',
     nivelacion: 'Hola, quiero información sobre los niveladores KREOX para mortero autonivelante.',
-    azulejos: 'Hola, quiero información sobre el sistema KREOX para colocar azulejos.',
     general: 'Hola, quiero información sobre los niveladores KREOX.',
   },
   en: {
@@ -48,7 +47,6 @@ const WA_MSG: Record<Lang, Record<Interes, string>> = {
     universal: 'Hello, I would like information about the Universal Screed Leveller for screeds.',
     recambios: 'Hello, I would like information about spare parts for the Insulation and Universal Screed Levellers.',
     nivelacion: 'Hello, I would like information about KREOX screed levellers.',
-    azulejos: 'Hello, I would like information about the KREOX tile levelling system.',
     general: 'Hello, I would like information about KREOX levellers.',
   },
   it: {
@@ -56,7 +54,6 @@ const WA_MSG: Record<Lang, Record<Interes, string>> = {
     universal: 'Buongiorno, vorrei informazioni sul Livellatore Universale per massetti.',
     recambios: 'Buongiorno, vorrei informazioni sui ricambi per PIKO e Livellatore Universale.',
     nivelacion: 'Buongiorno, vorrei informazioni sui livellatori KREOX per massetto autolivellante.',
-    azulejos: 'Buongiorno, vorrei informazioni sul sistema KREOX per la posa di piastrelle.',
     general: 'Buongiorno, vorrei informazioni sui livellatori KREOX.',
   },
 };
@@ -68,9 +65,8 @@ export function waConsulta(interes: Interes = 'general', lang: Lang = 'es') {
 export const waInfo = (lang: Lang = 'es') => waConsulta('general', lang);
 
 export const NIVELACION = '/nivelacion-mortero-autonivelante/';
-export const AZULEJOS = '/colocacion-azulejos/';
 
-// Menú principal. "Productos" abre un panel con una columna por línea (nivelación primero) y la calculadora.
+// Menú principal. "Productos" abre un panel con la línea de aplicación de mortero y la calculadora.
 // Para añadir un producto basta con sumarlo a su grupo: el panel crece en columnas, no en altura.
 /** Elemento del panel de productos. `section` agrupa los elementos seguidos con un subtítulo;
  *  `soon` = producto anunciado sin ficha todavía (sin enlace, con la etiqueta "Próximamente"). */
@@ -100,16 +96,6 @@ export const NAV: Nav = {
           { section: 'Herramienta y consumibles', label: 'Barras de batir', soon: true },
         ],
       },
-      {
-        label: 'Colocación de azulejos',
-        href: AZULEJOS,
-        children: [
-          { label: 'Kalzo Separador', href: `${AZULEJOS}kalzo-separador/` },
-          { label: 'Kuña Niveladora', href: `${AZULEJOS}kuna-niveladora/` },
-          { label: 'Kuña Antimanchas', href: `${AZULEJOS}kuna-antimanchas/` },
-          { label: 'Alikates', href: `${AZULEJOS}alikates/` },
-        ],
-      },
     ],
     tool: { label: 'Calculadora de niveladores', note: '¿Cuántos necesito para mi obra?', cta: 'Calcular', href: `${NIVELACION}calculadora/` },
   },
@@ -122,7 +108,6 @@ export const NAV: Nav = {
 };
 
 const EN_NIV = '/en/screed-levellers/';
-const EN_AZU = '/en/tile-levelling-system/';
 export const NAV_EN: Nav = {
   products: {
     label: 'Products',
@@ -141,16 +126,6 @@ export const NAV_EN: Nav = {
           { section: 'Tools and consumables', label: 'Mixing paddles', soon: true },
         ],
       },
-      {
-        label: 'Tile levelling system',
-        href: EN_AZU,
-        children: [
-          { label: 'Kalzo spacer clip', href: `${EN_AZU}kalzo-spacer-clip/` },
-          { label: 'Kuña levelling wedge', href: `${EN_AZU}kuna-levelling-wedge/` },
-          { label: 'Stain-resistant Kuña', href: `${EN_AZU}stain-resistant-kuna-wedge/` },
-          { label: 'Alikates tile pliers', href: `${EN_AZU}alikates-tile-pliers/` },
-        ],
-      },
     ],
     tool: { label: 'Leveller calculator', note: 'How many do I need for my job?', cta: 'Calculate', href: `${EN_NIV}calculator/` },
   },
@@ -163,7 +138,6 @@ export const NAV_EN: Nav = {
 };
 
 const IT_NIV = '/it/livellatori-massetto/';
-const IT_AZU = '/it/sistema-livellante-piastrelle/';
 export const NAV_IT: Nav = {
   products: {
     label: 'Prodotti',
@@ -180,16 +154,6 @@ export const NAV_IT: Nav = {
           { section: 'Cantiere', label: 'Fascia perimetrale', soon: true, note: 'Per modello' },
           { section: 'Cantiere', label: 'Telo in polietilene', href: `${IT_NIV}telo-polietilene-sotto-massetto/`, note: 'Impermeabilizzazione sotto il massetto' },
           { section: 'Attrezzi e consumabili', label: 'Fruste miscelatrici', soon: true },
-        ],
-      },
-      {
-        label: 'Posa di piastrelle',
-        href: IT_AZU,
-        children: [
-          { label: 'Kalzo distanziatore', href: `${IT_AZU}kalzo-distanziatore/` },
-          { label: 'Kuña cuneo livellante', href: `${IT_AZU}kuna-cuneo-livellante/` },
-          { label: 'Kuña antimacchia', href: `${IT_AZU}kuna-antimacchia/` },
-          { label: 'Alikates pinza', href: `${IT_AZU}alikates-pinza/` },
         ],
       },
     ],

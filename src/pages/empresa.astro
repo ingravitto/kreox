@@ -4,7 +4,7 @@ import imgHeroBg from '../assets/img/fabrica-kreox-video-poster.jpg';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import CtaContacto from '../components/CtaContacto.astro';
-import { NIVELACION, AZULEJOS, SITE } from '../data/site';
+import { NIVELACION, SITE } from '../data/site';
 import imgFabrica from '../assets/img/planta-kreox-inyectoras.jpg';
 import GaleriaPlanta from '../components/GaleriaPlanta.astro';
 import SelloPatentado from '../components/SelloPatentado.astro';
@@ -26,7 +26,7 @@ const noticias = (await getNoticias()).filter((n) => n.data.category === 'empres
     accent="aplicadores de autonivelante"
     lead="Los niveladores PIKO y Universal salen de nuestra propia planta: los diseñamos, los inyectamos, los envasamos y te los enviamos."
     bg={imgHeroBg}
-    bgAlt="Planta de fabricación de KREOX: máquinas de inyección con robot, Kalzos recién fabricados y envasado"
+    bgAlt="Planta de fabricación de KREOX: máquinas de inyección con robot, piezas recién inyectadas y envasado"
     bgVideo="/videos/fabrica-kreox-ibi.mp4"
     crumbs={[{ name: 'Empresa', url: '/empresa/' }]}
   />
@@ -35,7 +35,7 @@ const noticias = (await getNoticias()).filter((n) => n.data.category === 'empres
       <div data-reveal>
         <span class="eyebrow">Nos gusta definirnos</span>
         <h2>Somos fabricantes nacionales</h2>
-        <p class="lead">Diseñamos y fabricamos en España los niveladores <a class="link" href={`${NIVELACION}piko/`}>PIKO</a> y <a class="link" href={`${NIVELACION}nivelador-universal/`}>Universal</a> para mortero autonivelante, y el <a class="link" href={AZULEJOS}>sistema de nivelación para azulejos</a> Kalzo, Kuña y Alikates.</p>
+        <p class="lead">Diseñamos y fabricamos en España los niveladores <a class="link" href={`${NIVELACION}piko/`}>PIKO</a> y <a class="link" href={`${NIVELACION}nivelador-universal/`}>Universal</a> para mortero autonivelante, con sus recambios y los accesorios para la obra.</p>
         <p class="muted">Titular de la marca: {SITE.legalName}</p>
       </div>
       <Image src={imgFabrica} alt="Planta de KREOX: naves con inyectoras de plástico y un técnico de bata blanca" widths={[600, 1100]} sizes="(min-width: 960px) 520px, 92vw" class="photo" />
@@ -71,7 +71,7 @@ const noticias = (await getNoticias()).filter((n) => n.data.category === 'empres
       <div>
         <span class="eyebrow">Cómo trabajamos</span>
         <h2>Del molde a la obra, sin intermediarios</h2>
-        <p>Diseñamos, fabricamos y enviamos nosotros mismos los niveladores para mortero autonivelante y el sistema de colocación de azulejos KREOX. La distribución es nuestra: los pedidos salen directamente de fábrica, y tenemos un contacto específico para exportación.</p>
+        <p>Diseñamos, fabricamos y enviamos nosotros mismos los niveladores KREOX para mortero autonivelante y sus recambios. La distribución es nuestra: los pedidos salen directamente de fábrica, y tenemos un contacto específico para exportación.</p>
       </div>
       <address class="card place">
         <strong>{SITE.legalName}</strong>

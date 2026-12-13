@@ -3,11 +3,8 @@ import uniFin from '../assets/img/hf-universal-mortero-a-la-anilla.jpg';
 import type { APIRoute } from 'astro';
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import { SITE, NIVELACION, AZULEJOS } from '../data/site';
-import { TILE_PRODUCTS } from '../data/azulejos';
+import { SITE, NIVELACION } from '../data/site';
 import { getNoticias, noticiaUrl, getNews, newsUrl, getNotizie, notiziaUrl } from '../data/noticias';
-import { TILE_PRODUCTS_EN } from '../data/en/tiles';
-import { TILE_PRODUCTS_IT } from '../data/it/tiles';
 import { PATHS, LANGS, alternates } from '../i18n/routes';
 
 import piko from '../assets/img/piko-nivelador-suelo-radiante-kreox.png';
@@ -34,8 +31,6 @@ const STATIC = [
   `${NIVELACION}calculadora/`,
   `${NIVELACION}tripodes-de-nivelacion/`,
   '/preguntas-frecuentes/',
-  AZULEJOS,
-  ...TILE_PRODUCTS.map((p) => `${AZULEJOS}${p.slug}/`),
   '/noticias/',
   '/empresa/',
   '/contacto/',
@@ -48,7 +43,6 @@ const STATIC = [
 const E = PATHS.en;
 const STATIC_EN = [
   E.home, E.nivelacion, E.piko, E.universal, E.recambios, E.lamina, E.calculadora, E.vsTripode, E.faq,
-  E.azulejos, ...TILE_PRODUCTS_EN.map((p) => `${E.azulejos}${p.slug}/`),
   E.noticias, E.empresa, E.contacto, E.avisoLegal, E.privacidad, E.cookies,
 ];
 
@@ -56,7 +50,6 @@ const STATIC_EN = [
 const I = PATHS.it;
 const STATIC_IT = [
   I.home, I.nivelacion, I.piko, I.universal, I.recambios, I.lamina, I.calculadora, I.vsTripode, I.faq,
-  I.azulejos, ...TILE_PRODUCTS_IT.map((p) => `${I.azulejos}${p.slug}/`),
   I.noticias, I.empresa, I.contacto, I.avisoLegal, I.privacidad, I.cookies,
 ];
 

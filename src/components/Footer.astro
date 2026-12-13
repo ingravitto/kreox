@@ -31,12 +31,6 @@ const year = new Date().getFullYear();
           <li><a href={P.faq}>{t('fFaq')}</a></li>
         </ul>
       </nav>
-      <nav aria-label={t('footerTilesAria')}>
-        <h2>{t('footerTiles')}</h2>
-        <ul>
-          {NAVS[lang].products.groups[1].children.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
-        </ul>
-      </nav>
       <div class="f-contact">
         <h2>{t('contact')}</h2>
         <address>

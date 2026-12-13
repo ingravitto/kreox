@@ -10,11 +10,8 @@ export const langFromPath = (path: string): Lang =>
   path === '/en' || path.startsWith('/en/') ? 'en' : path === '/it' || path.startsWith('/it/') ? 'it' : 'es';
 
 const ES_NIV = '/nivelacion-mortero-autonivelante/';
-const ES_AZU = '/colocacion-azulejos/';
 const EN_NIV = '/en/screed-levellers/';
-const EN_AZU = '/en/tile-levelling-system/';
 const IT_NIV = '/it/livellatori-massetto/';
-const IT_AZU = '/it/sistema-livellante-piastrelle/';
 
 /** Rutas de cada idioma, para construir enlaces sin escribir URLs a mano en los componentes. */
 export const PATHS = {
@@ -27,11 +24,6 @@ export const PATHS = {
     lamina: `${ES_NIV}lamina-bajo-solera/`,
     calculadora: `${ES_NIV}calculadora/`,
     vsTripode: `${ES_NIV}tripodes-de-nivelacion/`,
-    azulejos: ES_AZU,
-    kalzo: `${ES_AZU}kalzo-separador/`,
-    kunaNiveladora: `${ES_AZU}kuna-niveladora/`,
-    kunaAntimanchas: `${ES_AZU}kuna-antimanchas/`,
-    alikates: `${ES_AZU}alikates/`,
     noticias: '/noticias/',
     empresa: '/empresa/',
     contacto: '/contacto/',
@@ -50,11 +42,6 @@ export const PATHS = {
     lamina: `${EN_NIV}underslab-polythene-sheet/`,
     calculadora: `${EN_NIV}calculator/`,
     vsTripode: `${EN_NIV}screed-leveller-vs-metal-tripod/`,
-    azulejos: EN_AZU,
-    kalzo: `${EN_AZU}kalzo-spacer-clip/`,
-    kunaNiveladora: `${EN_AZU}kuna-levelling-wedge/`,
-    kunaAntimanchas: `${EN_AZU}stain-resistant-kuna-wedge/`,
-    alikates: `${EN_AZU}alikates-tile-pliers/`,
     noticias: '/en/news/',
     empresa: '/en/company/',
     contacto: '/en/contact/',
@@ -73,11 +60,6 @@ export const PATHS = {
     lamina: `${IT_NIV}telo-polietilene-sotto-massetto/`,
     calculadora: `${IT_NIV}calcolatore/`,
     vsTripode: `${IT_NIV}treppiedi-per-massetto/`,
-    azulejos: IT_AZU,
-    kalzo: `${IT_AZU}kalzo-distanziatore/`,
-    kunaNiveladora: `${IT_AZU}kuna-cuneo-livellante/`,
-    kunaAntimanchas: `${IT_AZU}kuna-antimacchia/`,
-    alikates: `${IT_AZU}alikates-pinza/`,
     noticias: '/it/notizie/',
     empresa: '/it/azienda/',
     contacto: '/it/contatti/',

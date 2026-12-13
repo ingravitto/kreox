@@ -28,7 +28,7 @@ export function organizationSchema() {
       { '@type': 'ContactPoint', contactType: 'sales', name: 'Exportación', email: SITE.emailExport, availableLanguage: ['es', 'en'] },
     ],
     sameAs: Object.values(SITE.social),
-    knowsAbout: ['mortero autonivelante', 'nivelación de pavimentos', 'suelo radiante', 'recrecidos', 'colocación de azulejos'],
+    knowsAbout: ['mortero autonivelante', 'nivelación de pavimentos', 'suelo radiante', 'recrecidos'],
   };
 }
 

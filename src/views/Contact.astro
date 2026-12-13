@@ -24,14 +24,14 @@ const T = {
       name: 'Name', namePh: 'Your name', nameErr: 'Please enter your name.',
       emailPh: 'name@company.com', emailErr: 'Please enter a valid email.',
       tel: 'Phone', optional: '(optional)', telPh: '+44 7700 900000', company: 'Company', companyPh: 'Your company name',
-      topic: 'What is your enquiry about?', tNiv: 'Screed levellers', tAzu: 'Tiles', tExp: 'Export', tOtra: 'Other',
+      topic: 'What is your enquiry about?', tNiv: 'Screed levellers', tExp: 'Export', tOtra: 'Other',
       msg: 'Message', msgPh: 'Tell us about your job or your question: square metres, type of substrate, timing…',
       privacy1: 'I accept the', privacy2: 'privacy policy', privErr: 'We need your consent to reply to you.',
       submit: 'Send enquiry', required: 'Required fields', sending: 'Sending…',
       faqTitle: 'Questions about contact',
       faqs: [
         { q: 'How do I get KREOX prices?', a: `Message us on WhatsApp at ${SITE.whatsappDisplay}, tell us what you need and we will send you prices and advice for your job.` },
-        { q: 'Can I ask only about screed levellers?', a: 'Yes. Tell us what you need (levellers, spare parts or tiles) and we will help you with what your job needs.' },
+        { q: 'Can I ask only about screed levellers?', a: 'Yes. Tell us what you need (levellers, spare parts or site accessories) and we will help you with what your job needs.' },
         { q: 'Who do I write to about export?', a: `For export, write to ${SITE.emailExport}. For orders and any other enquiry, message us on WhatsApp or write to ${SITE.email}.` },
         { q: 'Where is KREOX?', a: `At ${SITE.address.street}, ${SITE.address.postalCode} ${SITE.address.city} (${SITE.address.region}, Spain), where we design and make our products.` },
         { q: 'What is the contact form for?', a: 'For technical questions or if you prefer to write by email. Our sales team will reply.' },
@@ -50,14 +50,14 @@ const T = {
       name: 'Nome', namePh: 'Il tuo nome', nameErr: 'Scrivi il tuo nome.',
       emailPh: 'nome@azienda.it', emailErr: 'Scrivi un’email valida.',
       tel: 'Telefono', optional: '(facoltativo)', telPh: '+39 333 000 0000', company: 'Azienda', companyPh: 'Nome della tua azienda',
-      topic: 'Di cosa si tratta?', tNiv: 'Livellatori (PIKO / Universale)', tAzu: 'Piastrelle', tExp: 'Export', tOtra: 'Altro',
+      topic: 'Di cosa si tratta?', tNiv: 'Livellatori (PIKO / Universale)', tExp: 'Export', tOtra: 'Altro',
       msg: 'Messaggio', msgPh: 'Raccontaci il cantiere o il tuo dubbio: metri quadri, tipo di fondo, tempi…',
       privacy1: 'Accetto l’', privacy2: 'informativa sulla privacy', privErr: 'Ci serve il tuo consenso per risponderti.',
       submit: 'Invia richiesta', required: 'Campi obbligatori', sending: 'Invio in corso…',
       faqTitle: 'Domande sul contatto',
       faqs: [
         { q: 'Come ottengo i prezzi di KREOX?', a: `Scrivici su WhatsApp al ${SITE.whatsappDisplay}, dicci cosa ti serve e ti mandiamo prezzi e consigli per il tuo cantiere.` },
-        { q: 'Posso chiedere solo dei livellatori per massetto autolivellante?', a: 'Sì. Dicci cosa ti interessa (livellatori, ricambi o piastrelle) e ti aiutiamo con quello che serve al tuo cantiere.' },
+        { q: 'Posso chiedere solo dei livellatori per massetto autolivellante?', a: 'Sì. Dicci cosa ti interessa (livellatori, ricambi o accessori per il cantiere) e ti aiutiamo con quello che serve al tuo cantiere.' },
         { q: 'A chi scrivo per l’export?', a: `Per l’export scrivi a ${SITE.emailExport}. Per ordini e tutte le altre richieste, scrivici su WhatsApp o a ${SITE.email}.` },
         { q: 'Dove si trova KREOX?', a: `In ${SITE.address.street}, ${SITE.address.postalCode} ${SITE.address.city} (${SITE.address.region}, Spagna), dove progettiamo e produciamo i nostri prodotti.` },
         { q: 'A cosa serve il modulo di contatto?', a: 'Per domande tecniche o se preferisci scrivere via email. Ti risponde il nostro ufficio commerciale.' },
@@ -76,7 +76,7 @@ const T = {
       name: 'Nombre', namePh: 'Tu nombre', nameErr: 'Escribe tu nombre.',
       emailPh: 'nombre@empresa.es', emailErr: 'Escribe un email válido.',
       tel: 'Teléfono', optional: '(opcional)', telPh: '600 000 000', company: 'Empresa', companyPh: 'Nombre de tu empresa',
-      topic: '¿Sobre qué es tu consulta?', tNiv: 'Nivelación (PIKO / Universal)', tAzu: 'Azulejos', tExp: 'Exportación', tOtra: 'Otra',
+      topic: '¿Sobre qué es tu consulta?', tNiv: 'Nivelación (PIKO / Universal)', tExp: 'Exportación', tOtra: 'Otra',
       msg: 'Mensaje', msgPh: 'Cuéntanos tu obra o tu duda: metros, tipo de soporte, plazos…',
       privacy1: 'Acepto la', privacy2: 'política de privacidad', privErr: 'Necesitamos tu aceptación para responderte.',
       submit: 'Enviar consulta', required: 'Campos obligatorios', sending: 'Enviando…',
@@ -84,7 +84,7 @@ const T = {
       // Preguntas de contacto: solo datos de site.ts y el contacto por WhatsApp.
       faqs: [
         { q: '¿Cómo consigo precios de KREOX?', a: `Escríbenos por WhatsApp al ${SITE.whatsappDisplay}, dinos qué necesitas y te enviamos precios y asesoramiento para tu obra.` },
-        { q: '¿Puedo consultar solo por los niveladores para mortero autonivelante?', a: 'Sí. Dinos qué te interesa (niveladores, recambios o azulejos) y te ayudamos con lo que necesita tu obra.' },
+        { q: '¿Puedo consultar solo por los niveladores para mortero autonivelante?', a: 'Sí. Dinos qué te interesa (niveladores, recambios o accesorios para la obra) y te ayudamos con lo que necesita tu obra.' },
         { q: '¿A quién escribo para exportación?', a: `Para exportación escribe a ${SITE.emailExport}. Para pedidos y el resto de consultas, escríbenos por WhatsApp o a ${SITE.email}.` },
         { q: '¿Dónde está KREOX?', a: `En ${SITE.address.street}, ${SITE.address.postalCode} ${SITE.address.city} (${SITE.address.region}), donde diseñamos y fabricamos nuestros productos.` },
         { q: '¿Para qué sirve el formulario de contacto?', a: 'Para consultas técnicas o si prefieres escribir por email. Te responde nuestro departamento comercial.' },
@@ -163,7 +163,6 @@ const faqs = T.faqs;
           <legend>{T.topic}</legend>
           <div class="pills">
             <label class="pill"><input type="radio" name="interes" value="nivelacion" checked /> <span>{T.tNiv}</span></label>
-            <label class="pill"><input type="radio" name="interes" value="azulejos" /> <span>{T.tAzu}</span></label>
             <label class="pill"><input type="radio" name="interes" value="exportacion" /> <span>{T.tExp}</span></label>
             <label class="pill"><input type="radio" name="interes" value="otra" /> <span>{T.tOtra}</span></label>
           </div>

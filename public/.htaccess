@@ -48,22 +48,25 @@ RewriteRule ^soluciones-para-sistemas-de-pavimentacion-mediante-mortero-autonive
 RewriteRule ^soluciones-para-sistemas-de-pavimentacion-mediante-mortero-autonivelante/lamina-bajo-solera/?$ /nivelacion-mortero-autonivelante/lamina-bajo-solera/ [R=301,L]
 RewriteRule ^nivelacion-mortero-autonivelante/piko-vs-tripode/?$ /nivelacion-mortero-autonivelante/tripodes-de-nivelacion/ [R=301,L]
 
-# Colocación de azulejos
-RewriteRule ^soluciones-para-la-colocacion-de-azulejos/?$ /colocacion-azulejos/ [R=301,L]
-RewriteRule ^soluciones-para-la-colocacion-de-azulejos/(alikates|kalzo-separador|kuna-antimanchas|kuna-niveladora)/?$ /colocacion-azulejos/$1/ [R=301,L]
+# Colocación de azulejos: la línea se retiró de la web (Juan, 13/12/2026). Sus URLs van a la gama de nivelación.
+RewriteRule ^soluciones-para-la-colocacion-de-azulejos(/.*)?$ /nivelacion-mortero-autonivelante/ [R=301,L]
+RewriteRule ^colocacion-azulejos(/.*)?$ /nivelacion-mortero-autonivelante/ [R=301,L]
+RewriteRule ^en/(solutions-for-tile-installation|tile-levelling-system)(/.*)?$ /en/screed-levellers/ [R=301,L]
+RewriteRule ^it/sistema-livellante-piastrelle(/.*)?$ /it/livellatori-massetto/ [R=301,L]
+RewriteRule ^noticias/(la-mejor-rotura-del-mercado|mejoramos-nuestro-packaging|mejora-continua-kuna-aleta-2024|kalzo-funciona-con-todas-las-kunas|hoy-montamos-con-kalzo-y-kuna-antimanchas)/?$ /noticias/ [R=301,L]
 RewriteRule ^calculador-de-piezas/?$ https://calculadora.kreox.es/ [R=301,L]
 
 # Noticias (antes en la raíz del dominio)
 RewriteRule ^blog/?$ /noticias/ [R=301,L]
 RewriteRule ^sistemas-de-nivelacion-para-mortero-autonivelante/?$ /noticias/sistemas-de-nivelacion-para-mortero-autonivelante/ [R=301,L]
 RewriteRule ^kreox-presenta-sus-novedades-para-2025-avances-innovadores-en-sistemas-de-pavimentacion-con-mortero-autonivelante/?$ /noticias/kreox-presenta-sus-novedades-para-2025/ [R=301,L]
-RewriteRule ^la-mejor-rotura-del-mercado-te-lo-demostramos/?$ /noticias/la-mejor-rotura-del-mercado/ [R=301,L]
-RewriteRule ^mejoramos-nuestro-packaging/?$ /noticias/mejoramos-nuestro-packaging/ [R=301,L]
+RewriteRule ^la-mejor-rotura-del-mercado-te-lo-demostramos/?$ /noticias/ [R=301,L]
+RewriteRule ^mejoramos-nuestro-packaging/?$ /noticias/ [R=301,L]
 RewriteRule ^kreox-se-une-a-alejandro-climent-en-su-emocionante-retorno-al-campeonato-de-espana-de-trial-2024/?$ /noticias/kreox-patrocina-a-alejandro-climent-trial-2024/ [R=301,L]
-RewriteRule ^mejora-continua-de-nuestro-producto/?$ /noticias/mejora-continua-kuna-aleta-2024/ [R=301,L]
-RewriteRule ^sabias-que-nuestro-kalzo-funciona-con-todas-las-kunas-del-mercado/?$ /noticias/kalzo-funciona-con-todas-las-kunas/ [R=301,L]
+RewriteRule ^mejora-continua-de-nuestro-producto/?$ /noticias/ [R=301,L]
+RewriteRule ^sabias-que-nuestro-kalzo-funciona-con-todas-las-kunas-del-mercado/?$ /noticias/ [R=301,L]
 RewriteRule ^la-parte-mas-humana-de-la-marca-kreox/?$ /noticias/la-parte-mas-humana-de-kreox/ [R=301,L]
-RewriteRule ^hoy-montamos-con-kalzo-y-kuna-antimanchas/?$ /noticias/hoy-montamos-con-kalzo-y-kuna-antimanchas/ [R=301,L]
+RewriteRule ^hoy-montamos-con-kalzo-y-kuna-antimanchas/?$ /noticias/ [R=301,L]
 RewriteRule ^category/ /noticias/ [R=301,L]
 RewriteRule ^feed/?$ /noticias/rss.xml [R=301,L]
 
@@ -81,11 +84,6 @@ RewriteRule ^en/home/?$ /en/ [R=301,L]
 RewriteRule ^en/solutions-for-flooring-systems-using-self-leveling-mortar/?$ /en/screed-levellers/ [R=301,L]
 RewriteRule ^en/solutions-for-flooring-systems-using-self-leveling-mortar/leveler-insulation-1-tip/?$ /en/screed-levellers/insulation-screed-leveller/ [R=301,L]
 RewriteRule ^en/solutions-for-flooring-systems-using-self-leveling-mortar/universal-raised-leveler/?$ /en/screed-levellers/universal-screed-leveller/ [R=301,L]
-RewriteRule ^en/solutions-for-tile-installation/?$ /en/tile-levelling-system/ [R=301,L]
-RewriteRule ^en/solutions-for-tile-installation/alikates-tile-pliers/?$ /en/tile-levelling-system/alikates-tile-pliers/ [R=301,L]
-RewriteRule ^en/solutions-for-tile-installation/kalzo-spacer-clip/?$ /en/tile-levelling-system/kalzo-spacer-clip/ [R=301,L]
-RewriteRule ^en/solutions-for-tile-installation/stain-resistant-kuna-leveling-wedge/?$ /en/tile-levelling-system/stain-resistant-kuna-wedge/ [R=301,L]
-RewriteRule ^en/solutions-for-tile-installation/kuna-leveling-wedge/?$ /en/tile-levelling-system/kuna-levelling-wedge/ [R=301,L]
 RewriteRule ^en/piece-calculator/?$ https://calculadora.kreox.es/ [R=301,L]
 
 # Restos de WordPress

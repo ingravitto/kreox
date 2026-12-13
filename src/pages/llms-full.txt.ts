@@ -1,9 +1,7 @@
 import type { APIRoute } from 'astro';
 import { SITE, NIVELACION, PRODUCTOS, M2_POR_NIVELADOR } from '../data/site';
 import { FAQ_NIVELACION, FAQ_PIKO, FAQ_UNIVERSAL, FAQ_CALCULADORA, FAQ_TRIPODE } from '../data/faqs';
-import { TILE_FAQ } from '../data/azulejos';
 import { FAQ_NIVELACION_EN, FAQ_PIKO_EN, FAQ_UNIVERSAL_EN, FAQ_CALCULADORA_EN, FAQ_TRIPODE_EN } from '../data/en/faqs';
-import { TILE_FAQ_EN } from '../data/en/tiles';
 import { PATHS } from '../i18n/routes';
 
 // Versión extendida de llms.txt: todos los datos de producto y todas las preguntas frecuentes en texto plano.
@@ -43,11 +41,10 @@ ${qa('Preguntas frecuentes · cantidades', FAQ_CALCULADORA)}
 
 ${qa('Preguntas frecuentes · PIKO frente al trípode de acero', FAQ_TRIPODE)}
 
-${qa('Preguntas frecuentes · colocación de azulejos', TILE_FAQ)}
 
 # English
 
-> KREOX is a Spanish manufacturer of screed levelling systems (the Insulation Screed Leveller, sold as PIKO in Spain, and the Universal Screed Leveller, sold as Nivelador Universal) and tile installation solutions. English pages: ${U}${PATHS.en.home}
+> KREOX is a Spanish manufacturer of screed levelling systems (the Insulation Screed Leveller, sold as PIKO in Spain, and the Universal Screed Leveller, sold as Nivelador Universal) and site accessories for liquid screed. English pages: ${U}${PATHS.en.home}
 
 - Insulation Screed Leveller / PIKO (${U}${PATHS.en.piko}): ≈ ${P.pesoG} g, box of ${P.caja}; dimensions (mm): shaft ${P.medidas.altoMm} + tip ${P.medidas.puntaMm}; base Ø${P.medidas.baseMm}; washer Ø${P.medidas.arandelaMm}. Pushed into underfloor heating insulation.
 - Universal Screed Leveller / Nivelador Universal (${U}${PATHS.en.universal}): ≈ ${N.pesoG} g, box of ${N.caja}; dimensions (mm): shaft ${N.medidas.altoMm}; base ${N.medidas.baseAltoMm} high and Ø${N.medidas.baseMm}; washer Ø${N.medidas.arandelaMm}. Rests on its flat base, for screeds.
@@ -63,7 +60,6 @@ ${qa('FAQ · quantities', FAQ_CALCULADORA_EN)}
 
 ${qa('FAQ · Screed levellers versus the metal tripod', FAQ_TRIPODE_EN)}
 
-${qa('FAQ · tile installation', TILE_FAQ_EN)}
 `;
   return new Response(txt, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

@@ -10,7 +10,7 @@ import CtaContacto from '../../components/CtaContacto.astro';
 import NoticiaCard from '../../components/NoticiaCard.astro';
 import { getNoticias, CATEGORIAS, fecha, noticiaUrl } from '../../data/noticias';
 import { faqSchema, ORG_ID } from '../../data/schema';
-import { SITE, NIVELACION, AZULEJOS } from '../../data/site';
+import { SITE, NIVELACION } from '../../data/site';
 
 export async function getStaticPaths() {
   const all = await getNoticias();
@@ -29,9 +29,6 @@ const PRODUCT_LINKS: Record<string, { label: string; href: string }> = {
   piko: { label: 'PIKO · nivelador para suelo radiante', href: `${NIVELACION}piko/` },
   universal: { label: 'Nivelador Universal para recrecidos', href: `${NIVELACION}nivelador-universal/` },
   recambios: { label: 'Recambios para niveladores', href: `${NIVELACION}recambios/` },
-  kalzo: { label: 'Kalzo Separador', href: `${AZULEJOS}kalzo-separador/` },
-  kunas: { label: 'Kuña Niveladora', href: `${AZULEJOS}kuna-niveladora/` },
-  alikates: { label: 'Alikates', href: `${AZULEJOS}alikates/` },
 };
 const article = {
   '@type': 'NewsArticle',
@@ -77,7 +74,7 @@ const schema = [article, ...(n.data.faq.length ? [faqSchema(n.data.faq)] : [])];
       </div>
     </section>
   )}
-  <CtaContacto interes={n.data.category === 'azulejos' ? 'azulejos' : n.data.category === 'nivelacion' ? 'nivelacion' : 'general'} tema={n.data.category === 'azulejos' ? 'azulejos' : n.data.category === 'nivelacion' ? 'guia' : 'home'} />
+  <CtaContacto interes={n.data.category === 'nivelacion' ? 'nivelacion' : 'general'} tema={n.data.category === 'nivelacion' ? 'guia' : 'home'} />
 </Base>
 <style>
   .head { margin-bottom: 28px; }

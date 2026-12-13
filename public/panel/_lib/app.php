@@ -163,8 +163,8 @@ function paginas(): array
 
 // ---------- Datos de la web ----------
 
-const CATEGORIAS = ['nivelacion' => 'Nivelación autonivelante', 'azulejos' => 'Colocación de azulejos', 'empresa' => 'Empresa', 'comunidad' => 'Comunidad'];
-const PRODUCTOS = ['piko' => 'PIKO', 'universal' => 'Nivelador Universal', 'recambios' => 'Recambios', 'kalzo' => 'Kalzo', 'kunas' => 'Kuñas', 'alikates' => 'Alikates'];
+const CATEGORIAS = ['nivelacion' => 'Nivelación autonivelante', 'empresa' => 'Empresa', 'comunidad' => 'Comunidad'];
+const PRODUCTOS = ['piko' => 'PIKO', 'universal' => 'Nivelador Universal', 'recambios' => 'Recambios'];
 /** Colecciones de noticias por idioma: carpeta en el repositorio y prefijo de URL. */
 const COLECCIONES = [
     'es' => ['dir' => 'src/content/noticias', 'url' => '/noticias/', 'nombre' => 'Español'],
