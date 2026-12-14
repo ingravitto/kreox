@@ -149,7 +149,7 @@ strong { font-weight: 600; color: inherit; }
 .section--dark .btn--ghost:hover, .section--graphite .btn--ghost:hover, .on-dark .btn--ghost:hover { background: var(--white); color: var(--ink); border-color: var(--white); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 2em; }
 
-.arrow-link { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: var(--fs-label); letter-spacing: var(--tr-label); text-transform: uppercase; text-decoration: none; color: var(--ink); }
+.arrow-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: var(--fs-label); letter-spacing: var(--tr-label); text-transform: uppercase; text-decoration: none; color: var(--ink); }
 .arrow-link::after { content: '→'; transition: transform .25s var(--ease); }
 .arrow-link:hover::after { transform: translateX(5px); }
 .section--dark .arrow-link, .section--graphite .arrow-link, .on-dark .arrow-link { color: var(--sand); }
@@ -259,3 +259,6 @@ html.m-lock { overflow: hidden; }
   th, td { padding: 12px 10px; }
   tbody th { width: auto; }
 }
+
+/* Reflow a 320 px (WCAG 1.4.10): los botones largos pasan a dos líneas en vez de desbordar la pantalla */
+@media (max-width: 480px) { .btn { white-space: normal; text-align: center; line-height: 1.25; } }

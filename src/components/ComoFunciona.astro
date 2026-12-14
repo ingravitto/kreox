@@ -180,7 +180,8 @@ const uid = `cf-${kind}`;
 <style>
   .cf { display: grid; gap: 28px; }
   @media (min-width: 960px) { .cf { grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: start; } }
-  .stage { position: relative; }
+  .stage { position: relative; min-width: 0; }
+  .list { min-width: 0; overflow-wrap: break-word; }
   @media (min-width: 960px) { .stage { position: sticky; top: calc(var(--header-h) + 28px); grid-row: span 2; } }
   .stage-in { position: relative; border-radius: var(--radius-xl); overflow: hidden; background: radial-gradient(ellipse at 50% 0%, #2a2a28, #121211 70%); border: 1px solid var(--line-dark); }
   svg { display: block; width: 100%; height: auto; }
