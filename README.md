@@ -36,7 +36,7 @@ npm run check    # control de calidad SEO sobre dist/
    - `FTP_PASSWORD` = su contraseña
    - `FTP_DIR_PRUEBAS` = carpeta del subdominio de pruebas, p. ej. `/nuevo.kreox.es/`
    - `FTP_DIR_PRODUCCION` = carpeta de kreox.es, p. ej. `/public_html/`
-   - `FTP_DIR_COMPARATIVA` = carpeta de nuevo2.kreox.es (versión para comparar con el cliente: cada push a la rama `nuevo2` se publica ahí sola), p. ej. `/nuevo2.kreox.es/`
+   - La comparativa nuevo2.kreox.es (carpeta `/nuevo2.kreox.es/`, fija en el workflow) se publica sola en cada push a la rama `nuevo2`.
 2. Ve a **Actions → Construir y publicar → Run workflow** elige la rama y `pruebas`, `comparativa` (nuevo2.kreox.es) o `produccion`.
 
 La versión de pruebas se publica con `noindex` para que Google no la indexe.
