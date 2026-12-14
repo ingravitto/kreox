@@ -48,7 +48,8 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/nuevo2')
     needs: build
     runs-on: ubuntu-latest
-    environment: ${{ github.event.inputs.destino || 'comparativa' }}
+    # La comparativa usa el entorno de pruebas (mismas credenciales FTP, otra carpeta).
+    environment: ${{ github.event.inputs.destino == 'produccion' && 'produccion' || 'pruebas' }}
     env:
       DESTINO: ${{ github.event.inputs.destino || 'comparativa' }}
     steps:
