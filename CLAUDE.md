@@ -41,6 +41,11 @@ Archivo Markdown nuevo en `src/content/noticias/<slug>.md` con este frontmatter:
 - Noticias en italiano: colección `notizie` (`src/content/notizie/`), solo las guías de nivelación; su pareja española se declara en `NOTIZIE_PAIRS` de `routes.ts`.
 - Si cambia un texto o dato en español, actualizar también el inglés y el italiano.
 
+## Portada por familias, vídeos y aviso (rama nuevo2, 14/12/2026)
+- Portada: `FamiliasGama.astro` (tras el `Marquee`) monta una tarjeta con foto por cada sección del menú de productos (`NAV*.products.groups[0]`); un producto nuevo del menú aparece solo ahí.
+- Página de vídeos: vista `src/views/Videos.astro`, rutas `PATHS.*.videos` (/videos-de-obra/, /en/videos/, /it/video/). Enlazada desde el pie y desde `VideosAyuda` (no va en el menú de arriba). Mismas reglas de vídeo: sin controles, sonido con "Activar sonido".
+- Aviso de vacaciones / plazos de envío: `src/data/aviso.json` (`activo`, `hasta` AAAA-MM-DD, textos `es`/`en`/`it`; si falta un idioma sale el español). Se edita en el panel (`?p=aviso`). Sale como franja dentro de la cabecera y desaparece solo después de `hasta`.
+
 ## Panel (/panel/) y Analytics
 - El panel (PHP, `public/panel/`) guarda cambios en `main` y lanza el despliegue. Guía: `docs/panel.md`.
 - `src/data/seo-overrides.json` lo escribe el panel: `{ "/ruta/": { "title", "description" } }`. Base.astro lo aplica; no cambiar su forma.
