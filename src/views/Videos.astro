@@ -1,0 +1,117 @@
+---
+// Página de vídeos (ES /videos-de-obra/, EN /en/videos/, IT /it/video/): vídeos propios alojados en la web,
+// vídeos cortos de YouTube y el carrusel de TikTok. Nada de terceros se carga hasta que la persona pulsa.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import AutoVideo from '../components/AutoVideo.astro';
+import VideosAyuda from '../components/VideosAyuda.astro';
+import TikTokCarrusel from '../components/TikTokCarrusel.astro';
+import CtaContacto from '../components/CtaContacto.astro';
+import imgHeroBg from '../assets/img/hf-piko-laser-anilla-noche.jpg';
+import imgPikoFilm from '../assets/img/hf-piko-mortero-a-la-anilla.jpg';
+import imgUniFilm from '../assets/img/hf-universal-mortero-a-la-anilla.jpg';
+import imgFabrica from '../assets/img/fabrica-kreox-video-poster.jpg';
+import { useT } from '../i18n/ui';
+
+const { lang, P } = useT(Astro.url);
+const url = P.videos;
+const T = {
+  es: {
+    title: 'Vídeos de obra: niveladores PIKO y Universal | KREOX',
+    description: 'Mira cómo se colocan y se usan los niveladores KREOX con mortero autonivelante: suelo radiante, recrecidos, instalación paso a paso y nuestra fábrica.',
+    crumb: 'Vídeos', eyebrow: 'Vídeos', heroTitle: 'Así se trabaja', heroAccent: 'con KREOX',
+    lead: 'Vídeos reales de obra y de fábrica: cómo se clava el PIKO, cómo se monta el Universal y cómo sube el mortero hasta la anilla.',
+    ownEyebrow: 'En obra', ownTitle: 'Colocar, tirar el láser y verter',
+    reel: 'Cómo se nivela un suelo, en 30 segundos', reelAria: 'Vídeo: cómo se nivela un suelo con PIKO y Nivelador Universal',
+    inst: 'Nivelador Universal: instalación paso a paso', instAria: 'Vídeo de instalación del Nivelador Universal',
+    piko: 'PIKO sobre suelo radiante: el mortero llega a la anilla', uni: 'Nivelador Universal en un recrecido sobre solera', fab: 'Así fabricamos los niveladores en nuestra planta',
+    noVideo: 'Tu navegador no puede reproducir el vídeo.', download: 'Descárgalo aquí', pause: 'Pausar vídeo', sound: 'Activar sonido', silent: 'Sin sonido',
+  },
+  en: {
+    title: 'Site videos: insulation and universal screed levellers | KREOX',
+    description: 'Watch how KREOX screed levellers are set out and used with liquid screed: underfloor heating, screeds on slabs, step-by-step installation and our factory.',
+    crumb: 'Videos', eyebrow: 'Videos', heroTitle: 'How the job', heroAccent: 'gets done',
+    lead: 'Real site and factory footage: pushing in the insulation leveller, setting up the universal leveller and the screed rising to the ring.',
+    ownEyebrow: 'On site', ownTitle: 'Set out, check the laser, pour',
+    reel: 'How a floor is levelled, in 30 seconds', reelAria: 'Video: levelling a floor with KREOX screed levellers',
+    inst: 'Universal Screed Leveller: step-by-step installation', instAria: 'Universal Screed Leveller installation video',
+    piko: 'Insulation leveller over underfloor heating: the screed reaches the ring', uni: 'Universal leveller on a slab', fab: 'How we make the levellers at our plant',
+    noVideo: 'Your browser cannot play this video.', download: 'Download it here', pause: 'Pause video', sound: 'Turn sound on', silent: 'No sound',
+  },
+  it: {
+    title: 'Video di cantiere: livellatori PIKO e Universale | KREOX',
+    description: 'Guarda come si posano e si usano i livellatori KREOX con il massetto autolivellante: riscaldamento a pavimento, massetti su solaio, posa passo passo e la fabbrica.',
+    crumb: 'Video', eyebrow: 'Video', heroTitle: 'Così si lavora', heroAccent: 'con KREOX',
+    lead: 'Video reali di cantiere e di fabbrica: come si pianta il PIKO, come si monta il Livellatore Universale e come il massetto sale fino all’anello.',
+    ownEyebrow: 'In cantiere', ownTitle: 'Posa, prendi la quota col laser e getta',
+    reel: 'Come si livella un pavimento, in 30 secondi', reelAria: 'Video: come si livella un pavimento con PIKO e Livellatore Universale',
+    inst: 'Livellatore Universale: posa passo passo', instAria: 'Video di posa del Livellatore Universale',
+    piko: 'PIKO sul riscaldamento a pavimento: il massetto arriva all’anello', uni: 'Livellatore Universale su un solaio', fab: 'Così fabbrichiamo i livellatori nel nostro stabilimento',
+    noVideo: 'Il tuo browser non può riprodurre il video.', download: 'Scaricalo qui', pause: 'Metti in pausa il video', sound: 'Attiva l’audio', silent: 'Senza audio',
+  },
+}[lang];
+const sonoros = [
+  { src: '/videos/reel-kreox-piko-universal.mp4', poster: '/videos/reel-kreox-piko-universal-poster.jpg', w: 720, h: 1280, cap: T.reel, aria: T.reelAria },
+  { src: '/videos/nivelador-universal-instalacion.mp4', poster: '/videos/nivelador-universal-instalacion-poster.jpg', w: 404, h: 720, cap: T.inst, aria: T.instAria },
+];
+const mudos = [
+  { src: '/videos/piko-vertido-suelo-radiante-v2.mp4', poster: imgPikoFilm, cap: T.piko },
+  { src: '/videos/universal-vertido-recrecido-v3.mp4', poster: imgUniFilm, cap: T.uni },
+  { src: '/videos/fabrica-kreox-ibi.mp4', poster: imgFabrica, cap: T.fab },
+];
+---
+<Base overlay title={T.title} description={T.description} breadcrumbs={[{ name: T.crumb, url }]}>
+  <PageHero compact eyebrow={T.eyebrow} title={T.heroTitle} accent={T.heroAccent} lead={T.lead} bg={imgHeroBg} crumbs={[{ name: T.crumb, url }]} />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">{T.ownEyebrow}</span>
+        <h2>{T.ownTitle}</h2>
+      </div>
+      <ul class="vgrid vgrid--tall">
+        {sonoros.map((v) => (
+          <li>
+            <figure>
+              <div class="vbox" data-inview-wrap>
+                <video data-inview muted loop preload="none" playsinline data-poster={v.poster} width={v.w} height={v.h} aria-label={v.aria}>
+                  <source src={v.src} type="video/mp4" />
+                  {T.noVideo} <a href={v.src}>{T.download}</a>.
+                </video>
+                <button type="button" class="av-toggle" data-av-toggle aria-label={T.pause} aria-pressed="false"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg></button>
+                <button type="button" class="unmute" data-unmute><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 00-2.5-4v8a4.5 4.5 0 002.5-4zM14 3.2v2.1a7 7 0 010 13.4v2.1a9 9 0 000-17.6z" fill="currentColor"/></svg><span>{T.sound}</span></button>
+              </div>
+              <figcaption>{v.cap}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      <ul class="vgrid vgrid--wide">
+        {mudos.map((v) => (
+          <li>
+            <figure>
+              <div class="vbox vbox--wide"><AutoVideo src={v.src} poster={v.poster} label={v.cap} /></div>
+              <figcaption>{v.cap} <span class="muted">· {T.silent}</span></figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <VideosAyuda tone="paper" />
+  <TikTokCarrusel />
+  <CtaContacto tema="home" interes="nivelacion" />
+</Base>
+<style>
+  .vgrid { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(14px, 2vw, 24px); }
+  .vgrid--tall { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 340px)); }
+  .vgrid--wide { margin-top: clamp(28px, 4vw, 48px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  figure { margin: 0; }
+  .vbox { position: relative; overflow: hidden; border-radius: var(--radius-xl); background: var(--ink); }
+  .vbox video { display: block; width: 100%; height: auto; }
+  .vbox .unmute { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; margin: 0; }
+  .vbox--wide { aspect-ratio: 16 / 9; border-radius: var(--radius); }
+  .vbox--wide :global(.avw), .vbox--wide :global(video) { width: 100%; height: 100%; object-fit: cover; }
+  figcaption { margin-top: 12px; font-weight: 500; line-height: 1.35; }
+</style>

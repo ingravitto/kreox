@@ -8,6 +8,7 @@ import CtaContacto from '../components/CtaContacto.astro';
 import TikTokCarrusel from '../components/TikTokCarrusel.astro';
 import ProcesoFabrica from '../components/ProcesoFabrica.astro';
 import AutoVideo from '../components/AutoVideo.astro';
+import FamiliasGama from '../components/FamiliasGama.astro';
 import { PRODUCTOS, M2_POR_NIVELADOR, waConsulta } from '../data/site';
 import { useT } from '../i18n/ui';
 
@@ -171,6 +172,8 @@ const T = {
 
 
   <Marquee items={T.marquee} />
+
+  <FamiliasGama />
 
   <!-- PRODUCTOS -->
   <section class="section" id="niveladores">

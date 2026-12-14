@@ -10,6 +10,7 @@ import imgPiko from '../assets/img/piko-nivelador-suelo-radiante-kreox.png';
 import imgUni from '../assets/img/nivelador-universal-recrecido-kreox.png';
 import imgRec from '../assets/img/base-niveladora-universal-recambio.png';
 import imgLam from '../assets/img/lamina-polietileno-bajo-solera.png';
+import avisoData from '../data/aviso.json';
 interface Props { overlay?: boolean }
 const { overlay = false } = Astro.props;
 const path = Astro.url.pathname;
@@ -38,6 +39,9 @@ const sections = (items: NavItem[]) => {
   out.forEach((x) => x.items.sort((a, b) => Number(!!a.soon) - Number(!!b.soon)));
   return out;
 };
+// Aviso temporal (vacaciones, último día de envío…): se edita desde el panel (src/data/aviso.json).
+// "hasta" (AAAA-MM-DD, incluido) lo oculta solo al pasar la fecha, aunque la web no se vuelva a publicar.
+const avisoTxt = avisoData.activo ? String((avisoData as Record<string, unknown>)[lang] || avisoData.es || '').trim() : '';
 const prodActive = pr.groups.some((g) => path.startsWith(g.href));
 // Selector de idioma: enlaza a la misma página en el otro idioma (o a su portada si no existe).
 const langs = [
@@ -119,6 +123,7 @@ const langs = [
       <span class="m-open-label">{t('menu')}</span>
     </button>
   </div>
+  {avisoTxt && <p class="aviso" data-aviso data-hasta={avisoData.hasta || undefined}>{avisoTxt}</p>}
   <dialog id="m-menu" class="m-menu" aria-label={t('menuMain')} data-m-menu>
     <div class="m-head">
       <a href={P.home} class="logo" aria-label={t('goHome')}><Image src={logo} alt="KREOX" width={112} densities={[1, 2]} loading="lazy" /></a>
@@ -209,6 +214,11 @@ const langs = [
     window.matchMedia('(min-width: 1120px)').addEventListener('change', (m) => { if (m.matches && dlg.open) dlg.close(); });
     window.addEventListener('pageshow', () => { if (dlg.open) dlg.close(); });
   }
+  const av = document.querySelector<HTMLElement>('[data-aviso]');
+  if (av?.dataset.hasta) {
+    const fin = new Date(av.dataset.hasta + 'T23:59:59');
+    if (!isNaN(+fin) && Date.now() > +fin) av.remove();
+  }
   const h = document.querySelector<HTMLElement>('[data-header]');
   if (h) {
     const on = () => h.classList.toggle('is-scrolled', window.scrollY > 24);
@@ -238,6 +248,11 @@ const langs = [
   .bar { display: flex; align-items: center; gap: 28px; height: var(--hd-bar); transition: height .35s var(--ease); }
   @media (min-width: 760px) { .site-header { --hd-top: 14px; --hd-bar: 62px; left: 16px; right: 16px; } .bar.container { padding-inline: 24px 9px; } }
   @media (min-width: 1120px) { .site-header.is-scrolled { --hd-top: 10px; } .is-scrolled .bar { height: 56px; } }
+  /* Aviso temporal: segunda línea dentro de la cápsula; la cabecera crece y --header-h con ella */
+  .site-header:has(.aviso) { border-radius: 26px; }
+  :global(:root:has(.site-header .aviso)) { --header-h: 124px; }
+  @media (min-width: 760px) { :global(:root:has(.site-header .aviso)) { --header-h: 112px; } }
+  .aviso { margin: 0; padding: 7px 20px 9px; border-top: 1px solid rgba(255,255,255,.12); color: var(--sand); font-size: .8rem; font-weight: 500; line-height: 1.35; text-align: center; }
   .logo { flex: none; display: block; }
   .logo :global(img) { width: 104px; height: auto; }
 

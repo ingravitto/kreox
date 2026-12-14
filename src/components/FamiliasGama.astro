@@ -1,0 +1,77 @@
+---
+// Catálogo por familias de obra (portada): una tarjeta por sección del menú de productos,
+// con foto y sus productos. Sale de NAVS, así que un producto nuevo en el menú aparece aquí solo.
+import { Image } from 'astro:assets';
+import { NAVS } from '../data/site';
+import type { NavItem } from '../data/site';
+import { useT } from '../i18n/ui';
+import imgNiv from '../assets/img/niveladores-piko-universal-kreox.jpg';
+import imgObra from '../assets/img/hf-lamina-bajo-solera-colocacion.jpg';
+import imgHerr from '../assets/img/hf-aplicador-vertido-autonivelante-piko.jpg';
+
+const { lang, t } = useT(Astro.url);
+const g = NAVS[lang].products.groups[0];
+const fotos = [imgNiv, imgObra, imgHerr];
+const fams: { name: string; items: NavItem[] }[] = [];
+for (const c of g.children) {
+  const name = c.section ?? '';
+  let f = fams.find((x) => x.name === name);
+  if (!f) fams.push((f = { name, items: [] }));
+  f.items.push(c);
+}
+fams.forEach((f) => f.items.sort((a, b) => Number(!!a.soon) - Number(!!b.soon)));
+const T = {
+  es: { eyebrow: 'Catálogo', title: 'Lo que necesitas en la obra, por familias', lead: 'Niveladores, material de obra y herramienta para quien aplica autonivelante. Pincha en un producto para ver su ficha.', alt: ['Niveladores PIKO y Universal de KREOX', 'Lámina de polietileno colocada bajo la solera', 'Aplicador vertiendo mortero autonivelante'] },
+  en: { eyebrow: 'Catalogue', title: 'What you need on site, by product family', lead: 'Screed levellers, site materials and tools for liquid screed installers. Tap a product to see its page.', alt: ['KREOX insulation and universal screed levellers', 'Polythene sheet laid under the screed', 'Installer pouring liquid screed'] },
+  it: { eyebrow: 'Catalogo', title: 'Quello che serve in cantiere, per famiglia', lead: 'Livellatori, materiale da cantiere e attrezzi per chi posa il massetto autolivellante. Tocca un prodotto per vedere la scheda.', alt: ['Livellatori PIKO e Universale di KREOX', 'Telo in polietilene steso sotto il massetto', 'Posatore che versa il massetto autolivellante'] },
+}[lang];
+---
+<section class="section fam-sec" aria-labelledby="fam-title">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">{T.eyebrow}</span>
+      <h2 id="fam-title">{T.title}</h2>
+      <p class="muted">{T.lead}</p>
+    </div>
+    <ul class="fams">
+      {fams.map((f, i) => (
+        <li class="fam" data-reveal style={`--d:${i * 0.08}s`}>
+          <div class="fam-img">
+            <Image src={fotos[i] ?? imgNiv} alt={T.alt[i] ?? ''} widths={[480, 760]} sizes="(min-width: 960px) 380px, 92vw" />
+            <h3><span>{f.name}</span></h3>
+          </div>
+          <ul class="fam-list">
+            {f.items.map((c) => (
+              <li>
+                {c.href ? (
+                  <a href={c.href}><span>{c.label}</span><span aria-hidden="true">→</span></a>
+                ) : (
+                  <p class="soon"><span>{c.label}</span><em>{t('soon')}</em></p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .fam-sec .section-head { max-width: 720px; margin-bottom: clamp(24px, 3vw, 40px); }
+  .fams { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .fam { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--white); }
+  .fam-img { position: relative; aspect-ratio: 16 / 10; background: var(--ink); }
+  .fam-img { overflow: hidden; }
+  .fam-img :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .82; }
+  .fam-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,18,17,.78) 0%, rgba(18,18,17,0) 55%); }
+  .fam-img h3 { position: absolute; z-index: 1; top: 18px; left: 20px; right: 20px; margin: 0; color: var(--white); font-size: 1.25rem; font-weight: 600; line-height: 1.2; }
+  .fam-img h3 span { display: inline-block; padding-left: 12px; border-left: 3px solid var(--sand); }
+  .fam-list { list-style: none; margin: 0; padding: 8px; display: grid; gap: 2px; }
+  .fam-list a, .fam-list .soon { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin: 0; padding: 10px 12px; border-radius: 10px; font-weight: 500; }
+  .fam-list a { color: var(--ink); text-decoration: none; transition: background .2s, color .2s; }
+  .fam-list a:hover { background: var(--paper); color: var(--sand-strong); }
+  .fam-list a span:last-child { color: var(--sand-strong); transition: transform .2s var(--ease); }
+  .fam-list a:hover span:last-child { transform: translateX(4px); }
+  .fam-list .soon { color: var(--text-soft); }
+  .fam-list .soon em { flex: none; padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; font-style: normal; font-size: .68rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--sand-strong); }
+</style>

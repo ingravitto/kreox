@@ -28,7 +28,7 @@ if (!config()['users']) {
 $vueltaTikTok = $page === 'tiktok' && isset($_GET['vuelta']);
 if (!user() && !$vueltaTikTok && !in_array($page, $publicas, true)) redirect(url('entrar'));
 
-$pantallas = ['entrar', 'salir', 'inicio', 'seo', 'seo-editar', 'noticias', 'noticia', 'metricas', 'tiktok', 'publicaciones'];
+$pantallas = ['entrar', 'salir', 'inicio', 'seo', 'seo-editar', 'noticias', 'noticia', 'metricas', 'tiktok', 'publicaciones', 'aviso'];
 if (!in_array($page, $pantallas, true)) { http_response_code(404); $page = 'inicio'; }
 
 try {

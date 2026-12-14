@@ -7,7 +7,9 @@ import imgV1 from '../assets/img/video-que-son-los-niveladores-kreox.jpg';
 import imgV2 from '../assets/img/video-como-hago-mi-pedido-kreox.jpg';
 interface Props { tone?: 'light' | 'paper' }
 const { tone = 'light' } = Astro.props;
-const { lang } = useT(Astro.url);
+const { lang, P } = useT(Astro.url);
+const enVideos = Astro.url.pathname === P.videos;
+const verTodos = { es: 'Ver todos los vídeos de obra', en: 'See all site videos', it: 'Vedi tutti i video di cantiere' }[lang];
 const T = {
   en: { eyebrow: 'Videos · quick help', title: 'Explained in a minute', note: 'Videos in Spanish.', video: 'Video', open: ' (opens YouTube in a new window)',
     v: [['What are KREOX levellers?', 'KREOX team member showing a leveller and its ring'], ['How do I place an order?', 'KREOX team member explaining what arrives with an order']] },
@@ -43,9 +45,11 @@ const vids = [
         </li>
       ))}
     </ul>
+    {!enVideos && <p class="all"><a class="arrow-link" href={P.videos}>{verTodos}</a></p>}
   </div>
 </section>
 <style>
+  .all { margin: clamp(18px, 3vw, 28px) 0 0; }
   .vids { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); gap: clamp(10px, 2vw, 20px); }
   .vids a { position: relative; display: block; overflow: hidden; aspect-ratio: 9 / 14; border-radius: var(--radius-xl); background: var(--ink); color: var(--white); text-decoration: none; }
   .vids :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
