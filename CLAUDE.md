@@ -17,27 +17,27 @@ La línea principal es **nivelación con mortero autonivelante**: PIKO (suelo ra
 ## Tono y estilo (identidad KREOX)
 - Posicionamiento: **especialistas en productos para aplicadores de mortero autonivelante**. KREOX fabrica productos **para** el mortero autonivelante (niveladores, recambios), **no el mortero**: nunca "fabricante de/especialista en mortero autonivelante" a secas; fabricantes nacionales que hablan de obra. **No** mencionar "empresa familiar", "tres generaciones" ni Talleres La Paz, e Ibi / Foia de Castalla solo en la dirección (contacto, pie, datos legales), no como mensaje (decisión del cliente). Estilo: tú, frases concretas y vocabulario del oficio (cota, anilla, vertido, solera, forjado, recrecido, cejas, tirar el láser). Con el láser se dice siempre **"tirar el láser"**, nunca "marcar con el láser" (petición del cliente).
 - Evitar copy genérico o "de IA": "solución innovadora", "eficiente/eficiencia", "perfecto", "descubre", "precisión y eficiencia" y titulares de dos frases cortas tipo eslogan ("X. Y.").
-- No repetir el mismo argumento en una página ni en bloques seguidos: la comparativa completa con el trípode vive en /tripodes-de-nivelacion/ (página que ataca la búsqueda "trípodes de nivelación" / "arañas"); en la portada solo el peso (`WeightBars`); en las fichas, la tabla (`CompareTripode`). Las FAQ de azulejos se filtran por producto (`p` en `TILE_FAQ`).
-- Cierre de cada página: `CtaContacto` con su `tema` (home, nivelacion, calculadora, tripode, lamina, empresa, azulejos, guia), no el mismo texto en todas.
+- No repetir el mismo argumento en una página ni en bloques seguidos: la comparativa completa con el trípode vive en /tripodes-de-nivelacion/ (página que ataca la búsqueda "trípodes de nivelación" / "arañas"); en la portada solo el peso (`WeightBars`); en las fichas, la tabla (`CompareTripode`).
+- Cierre de cada página: `CtaContacto` con su `tema` (home, nivelacion, calculadora, tripode, lamina, empresa, guia), no el mismo texto en todas.
 
 ## Noticias
-Archivo Markdown nuevo en `src/content/noticias/<slug>.md` con este frontmatter: `title`, `seoTitle` (opcional, ≤65), `description` (≤170), `date`, `category` (nivelacion | azulejos | empresa | comunidad), `products`, `image`, `imageAlt`, `faq`. El primer párrafo debe responder directamente a la pregunta del título. Hay que enlazar al menos una ficha de producto.
+Archivo Markdown nuevo en `src/content/noticias/<slug>.md` con este frontmatter: `title`, `seoTitle` (opcional, ≤65), `description` (≤170), `date`, `category` (nivelacion | empresa | comunidad), `products`, `image`, `imageAlt`, `faq`. El primer párrafo debe responder directamente a la pregunta del título. Hay que enlazar al menos una ficha de producto.
 
 ## Versión en inglés (/en/)
 - **Inglés británico** (mercado del Reino Unido) con los términos del sector: "screed levellers", "liquid screed", "underfloor heating (UFH)", "insulation board", "datum height", "metal tripod", "levelling", "colour", "fibre", "metres".
-- **Nombres de producto en inglés:** el PIKO se llama **"Insulation Screed Leveller"** y el Nivelador Universal **"Universal Screed Leveller"** (en frases sucesivas: "the insulation leveller" / "the universal leveller"). "PIKO" y "Nivelador Universal" solo se usan en español y como `alternateName` del schema (y en el aviso legal, como marcas). Kalzo, Kuña y Alikates no se traducen. Textos compartidos: claves `prodPiko` / `prodUni` de `src/i18n/ui.ts`.
-- Rutas: /en/screed-levellers/ (insulation-screed-leveller, universal-screed-leveller, spare-parts, calculator, screed-leveller-vs-metal-tripod, underslab-polythene-sheet) y /en/tile-levelling-system/.
+- **Nombres de producto en inglés:** el PIKO se llama **"Insulation Screed Leveller"** y el Nivelador Universal **"Universal Screed Leveller"** (en frases sucesivas: "the insulation leveller" / "the universal leveller"). "PIKO" y "Nivelador Universal" solo se usan en español y como `alternateName` del schema (y en el aviso legal, como marcas). Kalzo, Kuña y Alikates (solo en el aviso legal, como marcas) no se traducen. Textos compartidos: claves `prodPiko` / `prodUni` de `src/i18n/ui.ts`.
+- Rutas: /en/screed-levellers/ (insulation-screed-leveller, universal-screed-leveller, spare-parts, calculator, screed-leveller-vs-metal-tripod, underslab-polythene-sheet).
 - Al cambiar palabras en inglés, no tocar CSS, JS, identificadores ni nombres de archivo (p. ej. `color`, `center`, `piko-nuevo-color.jpg`).
 - El idioma sale de la URL (`/en/…`, `/it/…`). Textos de interfaz compartidos: `src/i18n/ui.ts` (`useT(Astro.url)` devuelve `lang`, `t()` y las rutas `P`). Rutas ES↔EN: `src/i18n/routes.ts` (alimenta hreflang, selector de idioma y sitemap). Página nueva con versión inglesa = añadir su pareja ahí.
-- Datos en inglés: `src/data/en/` (FAQ, azulejos) y `NAV_EN`; WhatsApp en inglés con `waTarifa(interes, 'en')` y `waInfo('en')`.
+- Datos en inglés: `src/data/en/` (FAQ) y `NAV_EN`; WhatsApp en inglés con `waTarifa(interes, 'en')` y `waInfo('en')`.
 - Portada, contacto y FAQ son vistas compartidas (`src/views/`) con los textos de los dos idiomas; el resto de páginas inglesas están en `src/pages/en/`. Si cambia un texto o dato en español, actualizar también el inglés.
 - Noticias en inglés: colección `news` (`src/content/news/`); su pareja española se declara en `NEWS_PAIRS` de `src/i18n/routes.ts`.
 
 ## Versión en italiano (/it/)
 - **Italiano de Italia** (it-IT), con "tu" y el vocabulario del oficio: "massetto autolivellante" (cementizio / in anidrite), "riscaldamento a pavimento", "pannello isolante", "massetto su solaio" (recrecido), "solaio", "sottofondo", "quota" (cota), "getto" (vertido), "anello", "rondella", "treppiedi in acciaio" (trípodes/arañas), "laser con ricevitore", "dislivelli", "scatola", "pz". "Tirar el láser" = **"prendere la quota col laser"**.
 - **Nombres de producto:** "PIKO" se queda igual y el Nivelador Universal es **"Livellatore Universale"** (claves `prodPiko` / `prodUni` de `ui.ts`). Kalzo, Kuña y Alikates no se traducen (Kalzo distanziatore, Kuña cuneo livellante, Kuña antimacchia, Alikates pinza).
-- Rutas en `PATHS.it` (`src/i18n/routes.ts`): /it/livellatori-massetto/ (piko, livellatore-universale, ricambi, telo-polietilene-sotto-massetto, calcolatore, treppiedi-per-massetto), /it/sistema-livellante-piastrelle/, /it/notizie/, /it/azienda/, /it/contatti/, /it/domande-frequenti/.
-- Datos en italiano: `src/data/it/` (FAQ, azulejos), `NAV_IT` y `WA_MSG.it` en `site.ts`. Los componentes eligen el texto con `{ es, en, it }[lang]`; no volver a ternarios `lang === 'en' ? … : …`.
+- Rutas en `PATHS.it` (`src/i18n/routes.ts`): /it/livellatori-massetto/ (piko, livellatore-universale, ricambi, telo-polietilene-sotto-massetto, calcolatore, treppiedi-per-massetto), /it/notizie/, /it/azienda/, /it/contatti/, /it/domande-frequenti/.
+- Datos en italiano: `src/data/it/` (FAQ), `NAV_IT` y `WA_MSG.it` en `site.ts`. Los componentes eligen el texto con `{ es, en, it }[lang]`; no volver a ternarios `lang === 'en' ? … : …`.
 - Noticias en italiano: colección `notizie` (`src/content/notizie/`), solo las guías de nivelación; su pareja española se declara en `NOTIZIE_PAIRS` de `routes.ts`.
 - Si cambia un texto o dato en español, actualizar también el inglés y el italiano.
 
@@ -73,7 +73,7 @@ Las URLs de la web WordPress anterior se redirigen en `public/.htaccess`. Si cam
 - Cabecera: píldora flotante fija (cristal oscuro, separada de los bordes; `--header-h` = margen + altura). Menú: `NAV` / `NAV_EN` en `src/data/site.ts`. Arriba solo "Productos" (panel por líneas + calculadora), Noticias, Empresa, Ayuda y Contacto. Un producto nuevo se añade a su grupo; las comparativas y guías no van en el menú. Panel: botón con `aria-expanded`; Escape cierra.
 
 ## Contacto (WhatsApp)
-- **No hay botones de tarifa** en la web (decisión del cliente). El contacto principal es WhatsApp con `waConsulta(interes, lang)` de `src/data/site.ts`: `interes` = piko | universal | recambios | nivelacion | azulejos | general, y el mensaje ya escrito cambia según el producto de la página.
+- **No hay botones de tarifa** en la web (decisión del cliente). El contacto principal es WhatsApp con `waConsulta(interes, lang)` de `src/data/site.ts`: `interes` = piko | universal | recambios | nivelacion | general, y el mensaje ya escrito cambia según el producto de la página.
 - Barra fija del móvil: "WhatsApp" (principal) y "Llamar". En escritorio, botón flotante de WhatsApp; la cabecera no lleva botón.
 - Bloque final de cada página: `CtaContacto` (WhatsApp + llamar) con el `interes` de la página.
 - El formulario de /contacto/ es para consultas técnicas o por email.
