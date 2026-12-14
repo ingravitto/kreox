@@ -6,8 +6,8 @@ import { useT } from '../i18n/ui';
 import { counterpart } from '../i18n/routes';
 import WaIcon from './WaIcon.astro';
 import type { NavItem } from '../data/site';
-import imgPiko from '../assets/img/piko-nivelador-suelo-radiante-kreox.png';
-import imgUni from '../assets/img/nivelador-universal-recrecido-kreox.png';
+import imgPiko from '../assets/img/piko-nivelador-recorte.png';
+import imgUni from '../assets/img/nivelador-universal-recorte.png';
 import imgRec from '../assets/img/base-niveladora-universal-recambio.png';
 import imgLam from '../assets/img/lamina-polietileno-bajo-solera.png';
 import avisoData from '../data/aviso.json';
@@ -79,7 +79,7 @@ const langs = [
                           <li>
                             {c.href ? (
                               <a class="mg-item" href={c.href} aria-current={path === c.href ? 'page' : undefined}>
-                                <span class="mg-thumb" aria-hidden="true">{thumb(c.href) ? <Image src={thumb(c.href)!} alt="" width={56} height={56} densities={[1, 2]} loading="lazy" /> : null}</span>
+                                <span class="mg-thumb" aria-hidden="true">{thumb(c.href) ? <Image src={thumb(c.href)!} alt="" height={54} densities={[1, 2]} loading="lazy" /> : null}</span>
                                 <span class="mg-txt"><strong>{c.label}</strong>{c.note && <span>{c.note}</span>}</span>
                               </a>
                             ) : (
@@ -150,7 +150,7 @@ const langs = [
                   <li>
                     {c.href ? (
                       <a class="m-item" href={c.href} aria-current={path === c.href ? 'page' : undefined}>
-                        <span class="mg-thumb" aria-hidden="true">{thumb(c.href) ? <Image src={thumb(c.href)!} alt="" width={48} height={48} densities={[1, 2]} loading="lazy" /> : null}</span>
+                        <span class="mg-thumb" aria-hidden="true">{thumb(c.href) ? <Image src={thumb(c.href)!} alt="" height={44} densities={[1, 2]} loading="lazy" /> : null}</span>
                         <span class="mg-txt"><strong>{c.label}</strong>{c.note && <span>{c.note}</span>}</span>
                       </a>
                     ) : (
@@ -283,8 +283,8 @@ const langs = [
   .mg-item { display: flex; align-items: center; gap: 12px; margin: 0; padding: 8px; border-radius: 12px; text-decoration: none; color: var(--white); transition: background .2s; }
   a.mg-item:hover, a.mg-item[aria-current='page'] { background: rgba(255,255,255,.07); }
   a.mg-item:hover strong { color: var(--sand); }
-  .mg-thumb { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 12px; overflow: hidden; background: #2b2a28; }
-  .mg-thumb :global(img) { width: 100%; height: 100%; object-fit: cover; transform: scale(1.3); }
+  .mg-thumb { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 12px; overflow: hidden; background: #f1eee8; padding: 5px; box-sizing: border-box; }
+  .mg-thumb :global(img) { display: block; width: auto; height: 54px; max-width: 100%; object-fit: contain; }
   .mg-thumb--soon { background: transparent; border: 1px dashed rgba(255,255,255,.18); }
   .mg-txt { min-width: 0; }
   .mg-txt strong { display: block; font-weight: 500; font-size: .95rem; line-height: 1.25; transition: color .2s; }
@@ -339,7 +339,8 @@ const langs = [
   .m-acc[open] summary svg { transform: rotate(180deg); }
   .m-acc ul { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 2px; }
   .m-item { display: flex; align-items: center; gap: 12px; margin: 0; padding: 8px 10px; border-radius: 12px; text-decoration: none; color: var(--white); background: rgba(255,255,255,.04); }
-  .m-item .mg-thumb { width: 48px; height: 48px; border-radius: 10px; }
+  .m-item .mg-thumb { width: 54px; height: 54px; border-radius: 10px; }
+  .m-item .mg-thumb :global(img) { height: 44px; }
   .m-item .mg-txt strong { font-size: 1rem; }
   .m-item .mg-txt span { font-size: .8rem; }
   .m-sec { padding: 10px 4px 2px; color: var(--on-dark-soft); font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
