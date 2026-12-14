@@ -76,8 +76,24 @@ jobs:
           REPO: ${{ github.repository }}
         run: php repo/scripts/panel-config.php > dist/panel/_config.php
       - name: Publicar por FTPS en el hosting
+        id: ftp1
+        continue-on-error: true
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         # El servidor FTP del hosting falla con TLS 1.3 ("new session ticket: length mismatch"): se fuerza TLS 1.2 (sigue cifrado).
+        env:
+          NODE_OPTIONS: --tls-max-v1.2
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./dist/
+          server-dir: ${{ env.DESTINO == 'produccion' && secrets.FTP_DIR_PRODUCCION || env.DESTINO == 'comparativa' && '/nuevo2.kreox.es/' || secrets.FTP_DIR_PRUEBAS }}
+      # El FTP del hosting corta a veces la conexión a mitad de subida: un segundo intento sigue donde lo dejó (estado de sincronización en el servidor).
+      - name: Publicar por FTPS (segundo intento si el primero se cortó)
+        if: steps.ftp1.outcome == 'failure'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         env:
           NODE_OPTIONS: --tls-max-v1.2
         with:
