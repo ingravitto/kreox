@@ -69,8 +69,9 @@ export const NIVELACION = '/nivelacion-mortero-autonivelante/';
 // Menú principal. "Productos" abre un panel con la línea de aplicación de mortero y la calculadora.
 // Para añadir un producto basta con sumarlo a su grupo: el panel crece en columnas, no en altura.
 /** Elemento del panel de productos. `section` agrupa los elementos seguidos con un subtítulo;
+ *  `section` = categoría del árbol de productos; `sub` = subcategoría dentro de ella (opcional).
  *  `soon` = producto anunciado sin ficha todavía (sin enlace, con la etiqueta "Próximamente"). */
-export type NavItem = { label: string; href?: string; note?: string; section?: string; soon?: boolean };
+export type NavItem = { label: string; href?: string; note?: string; section?: string; sub?: string; soon?: boolean };
 export type NavGroup = { label: string; href: string; highlight?: boolean; children: NavItem[] };
 export type Nav = {
   products: { label: string; seeAll: string; groups: NavGroup[]; tool: { label: string; note: string; cta: string; href: string } };
@@ -87,13 +88,15 @@ export const NAV: Nav = {
         href: NIVELACION,
         highlight: true,
         children: [
-          { section: 'Niveladores', label: 'PIKO', href: `${NIVELACION}piko/`, note: 'Plástico · suelo radiante, 20 g, sustituye al trípode' },
-          { section: 'Niveladores', label: 'Nivelador Universal', href: `${NIVELACION}nivelador-universal/`, note: 'Plástico · recrecidos, base plana para cualquier superficie' },
-          { section: 'Niveladores', label: 'Repuestos y accesorios', href: `${NIVELACION}recambios/`, note: 'Cambia solo la pieza gastada' },
-          { section: 'Obra', label: 'Banda perimetral', soon: true, note: 'Por modelo' },
-          { section: 'Obra', label: 'Retenidas', soon: true, note: 'Por modelo' },
-          { section: 'Obra', label: 'Lámina bajo solera', href: `${NIVELACION}lamina-bajo-solera/`, note: 'Impermeabilización de soleras' },
-          { section: 'Herramienta y consumibles', label: 'Barras de batir', soon: true },
+          { section: 'Niveladores', sub: 'Plástico', label: 'PIKO', href: `${NIVELACION}piko/`, note: 'Suelo radiante, 20 g, sustituye al trípode' },
+          { section: 'Niveladores', sub: 'Plástico', label: 'Nivelador Universal', href: `${NIVELACION}nivelador-universal/`, note: 'Recrecidos, base plana para cualquier superficie' },
+          { section: 'Niveladores', sub: 'Plástico', label: 'Nivelador adhesivo graduado', href: `${NIVELACION}nivelador-adhesivo-graduado/`, note: 'Poco espesor · se pega, sin taladrar' },
+          { section: 'Niveladores', sub: 'Plástico', label: 'Testigo adhesivo graduado', href: `${NIVELACION}testigo-adhesivo-graduado/`, note: 'Altura y puntos de humedad' },
+          { section: 'Niveladores', sub: 'Accesorios y repuestos', label: 'Recambios', href: `${NIVELACION}recambios/`, note: 'Cambia solo la pieza gastada' },
+          { section: 'Banda perimetral', label: 'Banda perimetral acústica', href: `${NIVELACION}banda-perimetral/`, note: 'Espuma con faldón adhesivo' },
+          { section: 'Retenidas', label: 'Retenidas', soon: true, note: 'Por modelo' },
+          { section: 'Lámina bajo solera', label: 'Lámina de polietileno', href: `${NIVELACION}lamina-bajo-solera/`, note: 'Impermeabilización de soleras' },
+          { section: 'Herramientas', sub: 'Barras de batir', label: 'Barra de batir de aluminio', href: `${NIVELACION}barra-de-batir/`, note: 'Ø50 mm · 0,80 a 2 m' },
         ],
       },
     ],
@@ -118,12 +121,14 @@ export const NAV_EN: Nav = {
         href: EN_NIV,
         highlight: true,
         children: [
-          { section: 'Screed levellers', label: 'Insulation Screed Leveller', href: `${EN_NIV}insulation-screed-leveller/`, note: 'Plastic · underfloor heating, 20 g, replaces the metal tripod' },
-          { section: 'Screed levellers', label: 'Universal Screed Leveller', href: `${EN_NIV}universal-screed-leveller/`, note: 'Plastic · screeds, flat base for any surface' },
-          { section: 'Screed levellers', label: 'Spare parts and accessories', href: `${EN_NIV}spare-parts/`, note: 'Replace only the worn part' },
-          { section: 'On site', label: 'Perimeter edge strip', soon: true, note: 'By model' },
-          { section: 'On site', label: 'Underslab polythene sheet', href: `${EN_NIV}underslab-polythene-sheet/`, note: 'Slab waterproofing' },
-          { section: 'Tools and consumables', label: 'Mixing paddles', soon: true },
+          { section: 'Screed levellers', sub: 'Plastic', label: 'Insulation Screed Leveller', href: `${EN_NIV}insulation-screed-leveller/`, note: 'Underfloor heating, 20 g, replaces the metal tripod' },
+          { section: 'Screed levellers', sub: 'Plastic', label: 'Universal Screed Leveller', href: `${EN_NIV}universal-screed-leveller/`, note: 'Screeds, flat base for any surface' },
+          { section: 'Screed levellers', sub: 'Plastic', label: 'Adhesive screed gauge', href: `${EN_NIV}adhesive-screed-gauge/`, note: 'Thin screeds · stick-on, no drilling' },
+          { section: 'Screed levellers', sub: 'Plastic', label: 'Moisture-test marker', href: `${EN_NIV}moisture-test-marker/`, note: 'Depth and moisture-test points' },
+          { section: 'Screed levellers', sub: 'Accessories and spare parts', label: 'Spare parts', href: `${EN_NIV}spare-parts/`, note: 'Replace only the worn part' },
+          { section: 'Perimeter edge strip', label: 'Acoustic perimeter edge strip', href: `${EN_NIV}perimeter-edge-strip/`, note: 'Foam strip with adhesive skirt' },
+          { section: 'Underslab sheet', label: 'Polythene sheet', href: `${EN_NIV}underslab-polythene-sheet/`, note: 'Slab waterproofing' },
+          { section: 'Tools', sub: 'Dappling bars', label: 'Aluminium dappling bar', href: `${EN_NIV}dappling-bar/`, note: 'Ø50 mm · 0.80 to 2 m' },
         ],
       },
     ],
@@ -148,12 +153,14 @@ export const NAV_IT: Nav = {
         href: IT_NIV,
         highlight: true,
         children: [
-          { section: 'Livellatori', label: 'PIKO', href: `${IT_NIV}piko/`, note: 'Plastica · riscaldamento a pavimento, 20 g, sostituisce il treppiede' },
-          { section: 'Livellatori', label: 'Livellatore Universale', href: `${IT_NIV}livellatore-universale/`, note: 'Plastica · massetti, base piatta per qualsiasi fondo' },
-          { section: 'Livellatori', label: 'Ricambi e accessori', href: `${IT_NIV}ricambi/`, note: 'Cambi solo il pezzo consumato' },
-          { section: 'Cantiere', label: 'Fascia perimetrale', soon: true, note: 'Per modello' },
-          { section: 'Cantiere', label: 'Telo in polietilene', href: `${IT_NIV}telo-polietilene-sotto-massetto/`, note: 'Impermeabilizzazione sotto il massetto' },
-          { section: 'Attrezzi e consumabili', label: 'Fruste miscelatrici', soon: true },
+          { section: 'Livellatori', sub: 'Plastica', label: 'PIKO', href: `${IT_NIV}piko/`, note: 'Riscaldamento a pavimento, 20 g, sostituisce il treppiede' },
+          { section: 'Livellatori', sub: 'Plastica', label: 'Livellatore Universale', href: `${IT_NIV}livellatore-universale/`, note: 'Massetti, base piatta per qualsiasi fondo' },
+          { section: 'Livellatori', sub: 'Plastica', label: 'Livellatore adesivo graduato', href: `${IT_NIV}livellatore-adesivo-graduato/`, note: 'Basso spessore · si incolla, senza forare' },
+          { section: 'Livellatori', sub: 'Plastica', label: 'Testimone adesivo graduato', href: `${IT_NIV}testimone-adesivo-graduato/`, note: 'Altezza e punti di prova umidità' },
+          { section: 'Livellatori', sub: 'Accessori e ricambi', label: 'Ricambi', href: `${IT_NIV}ricambi/`, note: 'Cambi solo il pezzo consumato' },
+          { section: 'Fascia perimetrale', label: 'Fascia perimetrale acustica', href: `${IT_NIV}fascia-perimetrale/`, note: 'Schiuma con bandella adesiva' },
+          { section: 'Telo sotto massetto', label: 'Telo in polietilene', href: `${IT_NIV}telo-polietilene-sotto-massetto/`, note: 'Impermeabilizzazione sotto il massetto' },
+          { section: 'Attrezzi', sub: 'Barre frangibolle', label: 'Barra frangibolle in alluminio', href: `${IT_NIV}barra-frangibolle/`, note: 'Ø50 mm · da 0,80 a 2 m' },
         ],
       },
     ],

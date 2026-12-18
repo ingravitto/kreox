@@ -1,0 +1,75 @@
+---
+// Ficha sencilla (ES/EN/IT) para los productos de obra y herramienta de src/data/productos-obra.ts.
+// Ojo: datos PROVISIONALES hasta que KREOX confirme los suyos (ver el comentario de ese archivo).
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaContacto from '../components/CtaContacto.astro';
+import imgHeroBg from '../assets/img/fondo-piedra-productos-kreox.jpg';
+import { FICHAS, type FichaKey } from '../data/productos-obra';
+import { waConsulta } from '../data/site';
+import { productSchema } from '../data/schema';
+import { useT } from '../i18n/ui';
+
+interface Props { k: FichaKey }
+const { k } = Astro.props;
+const { lang, P } = useT(Astro.url);
+const F = FICHAS[k][lang];
+const url = P[k];
+const L = {
+  es: { niv: 'Nivelación autonivelante', nivShort: 'Nivelación', specs: 'Ficha técnica', specsTitle: 'Datos del producto', wa: 'Consultar por WhatsApp', waHid: ' (abre WhatsApp)', more: 'Completa tu obra', cat: 'Accesorios para mortero autonivelante' },
+  en: { niv: 'Screed levellers', nivShort: 'Screed levellers', specs: 'Specifications', specsTitle: 'Product data', wa: 'Ask on WhatsApp', waHid: ' (opens WhatsApp)', more: 'Complete your job', cat: 'Liquid screed accessories' },
+  it: { niv: 'Livellatori per massetto', nivShort: 'Livellatori', specs: 'Scheda tecnica', specsTitle: 'Dati del prodotto', wa: 'Chiedi su WhatsApp', waHid: ' (apre WhatsApp)', more: 'Completa il tuo cantiere', cat: 'Accessori per massetto autolivellante' },
+}[lang];
+const others = (['adhesivo', 'testigo', 'banda', 'barra'] as FichaKey[]).filter((x) => x !== k);
+const schema = [productSchema({ id: url, name: F.name, description: F.description, images: [], category: L.cat, props: F.specs })];
+---
+<Base overlay title={F.seoTitle} description={F.description} breadcrumbs={[{ name: L.niv, url: P.nivelacion }, { name: F.crumb, url }]} schema={schema}>
+  <PageHero compact eyebrow={F.eyebrow} title={F.title} accent={F.accent} lead={F.lead} bg={imgHeroBg} crumbs={[{ name: L.nivShort, url: P.nivelacion }, { name: F.crumb, url }]}>
+    <div class="btn-row"><a class="btn btn--sand" href={waConsulta('nivelacion', lang)} target="_blank" rel="noopener">{L.wa}<span class="visually-hidden">{L.waHid}</span></a></div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container split split--top">
+      <div>
+        <span class="eyebrow">{L.specs}</span>
+        <h2>{L.specsTitle}</h2>
+        <table class="specs">
+          <tbody>{F.specs.map(([a, b]) => <tr><th scope="row">{a}</th><td>{b}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <div class="card uses">
+        <h2 class="h3">{F.usesTitle}</h2>
+        <ul>{F.uses.map((u) => <li>{u}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="container">
+      <div class="section-head"><h2>{F.stepsTitle}</h2></div>
+      <ol class="steps">{F.steps.map((s, i) => <li><span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><p>{s}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><h2>{L.more}</h2></div>
+      <div class="grid grid-3">
+        {others.map((o) => <a class="card" href={P[o]}><h3>{FICHAS[o][lang].name} →</h3><p class="muted mt-0">{FICHAS[o][lang].note}</p></a>)}
+      </div>
+    </div>
+  </section>
+  <CtaContacto tema="nivelacion" interes="nivelacion" />
+</Base>
+<style>
+  a.card { text-decoration: none; color: inherit; }
+  .specs { width: 100%; border-collapse: collapse; }
+  .specs th, .specs td { padding: 14px 0; border-bottom: 1px solid #dcd7cf; text-align: left; vertical-align: top; }
+  .specs th { width: 40%; padding-right: 16px; font-weight: 600; }
+  .uses ul { margin: 0; padding-left: 1.2em; display: grid; gap: 10px; }
+  .h3 { font-size: var(--fs-h3, 1.35rem); }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(14px, 2vw, 24px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+  .steps li { background: var(--white, #fff); border-radius: var(--radius); padding: 22px; }
+  .steps .n { display: block; font-weight: 600; letter-spacing: .14em; color: var(--sand-strong); margin-bottom: 8px; }
+  .steps p { margin: 0; }
+</style>

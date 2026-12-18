@@ -28,6 +28,10 @@ const STATIC = [
   `${NIVELACION}nivelador-universal/`,
   `${NIVELACION}recambios/`,
   `${NIVELACION}lamina-bajo-solera/`,
+  `${NIVELACION}banda-perimetral/`,
+  `${NIVELACION}barra-de-batir/`,
+  `${NIVELACION}nivelador-adhesivo-graduado/`,
+  `${NIVELACION}testigo-adhesivo-graduado/`,
   `${NIVELACION}calculadora/`,
   `${NIVELACION}tripodes-de-nivelacion/`,
   '/preguntas-frecuentes/',
@@ -43,14 +47,14 @@ const STATIC = [
 // Versión en inglés (mismas páginas; /en/thank-you/ no se indexa).
 const E = PATHS.en;
 const STATIC_EN = [
-  E.home, E.nivelacion, E.piko, E.universal, E.recambios, E.lamina, E.calculadora, E.vsTripode, E.faq, E.videos,
+  E.home, E.nivelacion, E.piko, E.universal, E.recambios, E.lamina, E.banda, E.barra, E.adhesivo, E.testigo, E.calculadora, E.vsTripode, E.faq, E.videos,
   E.noticias, E.empresa, E.contacto, E.avisoLegal, E.privacidad, E.cookies,
 ];
 
 // Versione italiana (stesse pagine; /it/grazie/ non si indicizza).
 const I = PATHS.it;
 const STATIC_IT = [
-  I.home, I.nivelacion, I.piko, I.universal, I.recambios, I.lamina, I.calculadora, I.vsTripode, I.faq, I.videos,
+  I.home, I.nivelacion, I.piko, I.universal, I.recambios, I.lamina, I.banda, I.barra, I.adhesivo, I.testigo, I.calculadora, I.vsTripode, I.faq, I.videos,
   I.noticias, I.empresa, I.contacto, I.avisoLegal, I.privacidad, I.cookies,
 ];
 

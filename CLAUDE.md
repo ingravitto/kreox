@@ -46,6 +46,8 @@ Archivo Markdown nuevo en `src/content/noticias/<slug>.md` con este frontmatter:
 - Página de vídeos: vista `src/views/Videos.astro`, rutas `PATHS.*.videos` (/videos-de-obra/, /en/videos/, /it/video/). Enlazada desde el pie y desde `VideosAyuda` (no va en el menú de arriba). Mismas reglas de vídeo: sin controles, sonido con "Activar sonido".
 - Aviso de vacaciones / plazos de envío: `src/data/aviso.json` (`activo`, `hasta` AAAA-MM-DD, textos `es`/`en`/`it`; si falta un idioma sale el español). Se edita en el panel (`?p=aviso`). Sale como franja dentro de la cabecera y desaparece solo después de `hasta`.
 
+- Fichas provisionales (18/12/2026) de banda perimetral, barra de batir, nivelador adhesivo graduado y testigo adhesivo graduado: vista `src/views/FichaObra.astro` con textos y datos ES/EN/IT en `src/data/productos-obra.ts`. Los datos se tomaron de productos equivalentes de la competencia por indicación del cliente y están pendientes de que KREOX confirme los suyos y mande fotos (TAR-0059, TAR-0082).
+
 ## Panel (/panel/) y Analytics
 - El panel (PHP, `public/panel/`) guarda cambios en `main` y lanza el despliegue. Guía: `docs/panel.md`.
 - `src/data/seo-overrides.json` lo escribe el panel: `{ "/ruta/": { "title", "description" } }`. Base.astro lo aplica; no cambiar su forma.
@@ -75,7 +77,7 @@ Las URLs de la web WordPress anterior se redirigen en `public/.htaccess`. Si cam
 - Al sustituir un vídeo o una imagen de `public/`, cambia el nombre del archivo (p. ej. `-v2`): el navegador los guarda 30 días y seguiría mostrando el antiguo.
 - Vídeo real de fábrica (de kreox.es/empresa): `/videos/fabrica-kreox-ibi.mp4`, en el banner de Empresa (`PageHero` con `bgVideo`) y en "Quiénes somos" de la portada.
 - Vídeos: siempre con `AutoVideo` (preload none, póster diferido). No poner `poster` directo en vídeos fuera de la primera pantalla.
-- Cabecera: píldora flotante fija (cristal oscuro, separada de los bordes; `--header-h` = margen + altura). Menú: `NAV` / `NAV_EN` en `src/data/site.ts`. Arriba solo "Productos" (panel por líneas + calculadora), Noticias, Empresa, Ayuda y Contacto. Un producto nuevo se añade a su grupo; las comparativas y guías no van en el menú. Panel: botón con `aria-expanded`; Escape cierra.
+- Cabecera: píldora flotante fija (cristal oscuro, separada de los bordes; `--header-h` = margen + altura). Menú: `NAV` / `NAV_EN` en `src/data/site.ts`. Arriba solo "Productos" (panel por líneas + calculadora), Noticias, Empresa, Ayuda y Contacto. Árbol de productos (Juan, 18/12/2026): Niveladores (Plástico · Accesorios y repuestos), Banda perimetral, Retenidas, Lámina bajo solera, Herramientas (Barras de batir); cada `NavItem` lleva `section` y, si toca, `sub`. Un producto nuevo se añade a su grupo; las comparativas y guías no van en el menú. Panel: botón con `aria-expanded`; Escape cierra.
 
 ## Contacto (WhatsApp)
 - **No hay botones de tarifa** en la web (decisión del cliente). El contacto principal es WhatsApp con `waConsulta(interes, lang)` de `src/data/site.ts`: `interes` = piko | universal | recambios | nivelacion | general, y el mensaje ya escrito cambia según el producto de la página.

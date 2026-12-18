@@ -39,6 +39,23 @@ const sections = (items: NavItem[]) => {
   out.forEach((x) => x.items.sort((a, b) => Number(!!a.soon) - Number(!!b.soon)));
   return out;
 };
+// Subcategorías dentro de una sección (`sub` en NavItem); sin `sub`, un solo bloque sin título.
+const subs = (items: NavItem[]) => {
+  const out: { name: string; items: NavItem[] }[] = [];
+  for (const c of items) {
+    const name = c.sub ?? '';
+    let sb = out.find((x) => x.name === name);
+    if (!sb) out.push((sb = { name, items: [] }));
+    sb.items.push(c);
+  }
+  return out;
+};
+// Columnas del panel: la primera categoría (Niveladores), las intermedias apiladas y la última (Herramientas).
+const columns = (items: NavItem[]) => {
+  const secs = sections(items);
+  if (secs.length <= 3) return secs.map((x) => [x]);
+  return [[secs[0]], secs.slice(1, -1), [secs[secs.length - 1]]];
+};
 // Aviso temporal (vacaciones, último día de envío…): se edita desde el panel (src/data/aviso.json).
 // "hasta" (AAAA-MM-DD, incluido) lo oculta solo al pasar la fecha, aunque la web no se vuelva a publicar.
 const avisoTxt = avisoData.activo ? String((avisoData as Record<string, unknown>)[lang] || avisoData.es || '').trim() : '';
@@ -71,15 +88,20 @@ const langs = [
                   <a class="mg-all" href={g.href} aria-current={path === g.href ? 'page' : undefined}>{pr.seeAll}<span class="visually-hidden">: {g.label}</span> <span aria-hidden="true">→</span></a>
                 </div>
                 <div class="mg-cols">
-                  {sections(g.children).map((sec) => (
+                  {columns(g.children).map((col) => (
                     <div class="mg-col">
-                      <p class="mg-sec" id={`mg-${slug(sec.name)}`}>{sec.name}</p>
-                      <ul aria-labelledby={`mg-${slug(sec.name)}`}>
-                        {sec.items.map((c) => (
+                      {col.map((sec) => (
+                        <div class="mg-block">
+                          <p class="mg-sec" id={`mg-${slug(sec.name)}`}>{sec.name}</p>
+                          {subs(sec.items).map((sb) => (
+                            <>
+                              {sb.name && <p class="mg-subh" id={`mg-${slug(sec.name)}-${slug(sb.name)}`}>{sb.name}</p>}
+                              <ul aria-labelledby={sb.name ? `mg-${slug(sec.name)} mg-${slug(sec.name)}-${slug(sb.name)}` : `mg-${slug(sec.name)}`}>
+                        {sb.items.map((c) => (
                           <li>
                             {c.href ? (
                               <a class="mg-item" href={c.href} aria-current={path === c.href ? 'page' : undefined}>
-                                <span class="mg-thumb" aria-hidden="true">{thumb(c.href) ? <Image src={thumb(c.href)!} alt="" height={54} densities={[1, 2]} loading="lazy" /> : null}</span>
+                                <span class="mg-thumb" aria-hidden="true">{thumb(c.href) ? <Image src={thumb(c.href)!} alt="" height={54} densities={[1, 2]} loading="lazy" /> : <svg class="mg-ph" viewBox="0 0 24 24" width="22" height="22"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="13.2" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>}</span>
                                 <span class="mg-txt"><strong>{c.label}</strong>{c.note && <span>{c.note}</span>}</span>
                               </a>
                             ) : (
@@ -90,7 +112,11 @@ const langs = [
                             )}
                           </li>
                         ))}
-                      </ul>
+                              </ul>
+                            </>
+                          ))}
+                        </div>
+                      ))}
                     </div>
                   ))}
                 </div>
@@ -146,11 +172,14 @@ const langs = [
             {sections(g.children).map((sec) => (
               <>
                 <li class="m-sec" aria-hidden="true">{sec.name}</li>
-                {sec.items.map((c) => (
+                {subs(sec.items).map((sb) => (
+                  <>
+                {sb.name && <li class="m-subh" aria-hidden="true">{sb.name}</li>}
+                {sb.items.map((c) => (
                   <li>
                     {c.href ? (
                       <a class="m-item" href={c.href} aria-current={path === c.href ? 'page' : undefined}>
-                        <span class="mg-thumb" aria-hidden="true">{thumb(c.href) ? <Image src={thumb(c.href)!} alt="" height={44} densities={[1, 2]} loading="lazy" /> : null}</span>
+                        <span class="mg-thumb" aria-hidden="true">{thumb(c.href) ? <Image src={thumb(c.href)!} alt="" height={44} densities={[1, 2]} loading="lazy" /> : <svg class="mg-ph" viewBox="0 0 24 24" width="22" height="22"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="13.2" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>}</span>
                         <span class="mg-txt"><strong>{c.label}</strong>{c.note && <span>{c.note}</span>}</span>
                       </a>
                     ) : (
@@ -160,6 +189,8 @@ const langs = [
                       </p>
                     )}
                   </li>
+                ))}
+                  </>
                 ))}
               </>
             ))}
@@ -275,16 +306,19 @@ const langs = [
   .mg-h { margin: 0; color: var(--sand); font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
   .mg-all { color: var(--sand); text-decoration: none; font-size: .84rem; font-weight: 500; }
   .mg-all:hover { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
-  .mg-cols { display: grid; grid-template-columns: 1.25fr 1fr .85fr; gap: 0; padding: 12px 0; }
+  .mg-cols { display: grid; grid-template-columns: 1.3fr 1fr .9fr; gap: 0; padding: 12px 0; }
   .mg-col { padding: 4px 10px; }
   .mg-col + .mg-col { border-left: 1px solid var(--line-dark); }
   .mg-sec { margin: 0; padding: 4px 8px 8px; color: var(--on-dark-soft); font-size: .7rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+  .mg-block + .mg-block { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line-dark); }
+  .mg-subh { margin: 4px 0 2px; padding: 0 8px; color: var(--sand); font-size: .78rem; font-weight: 600; }
   .mg-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
   .mg-item { display: flex; align-items: center; gap: 12px; margin: 0; padding: 8px; border-radius: 12px; text-decoration: none; color: var(--white); transition: background .2s; }
   a.mg-item:hover, a.mg-item[aria-current='page'] { background: rgba(255,255,255,.07); }
   a.mg-item:hover strong { color: var(--sand); }
   .mg-thumb { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 12px; overflow: hidden; background: #f1eee8; padding: 5px; box-sizing: border-box; }
   .mg-thumb :global(img) { display: block; width: auto; height: 54px; max-width: 100%; object-fit: contain; }
+  .mg-ph { color: #a99c8b; }
   .mg-thumb--soon { background: transparent; border: 1px dashed rgba(255,255,255,.18); }
   .mg-txt { min-width: 0; }
   .mg-txt strong { display: block; font-weight: 500; font-size: .95rem; line-height: 1.25; transition: color .2s; }
@@ -343,6 +377,7 @@ const langs = [
   .m-item .mg-thumb :global(img) { height: 44px; }
   .m-item .mg-txt strong { font-size: 1rem; }
   .m-item .mg-txt span { font-size: .8rem; }
+  .m-subh { padding: 4px 4px 0; color: var(--sand); font-size: .78rem; font-weight: 600; }
   .m-sec { padding: 10px 4px 2px; color: var(--on-dark-soft); font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
   .m-soon { background: transparent; color: var(--on-dark-soft); }
   .m-soon strong { color: var(--on-dark-soft); }

@@ -8,10 +8,11 @@ import { useT } from '../i18n/ui';
 import imgNiv from '../assets/img/niveladores-piko-universal-kreox.jpg';
 import imgObra from '../assets/img/hf-lamina-bajo-solera-colocacion.jpg';
 import imgHerr from '../assets/img/hf-aplicador-vertido-autonivelante-piko.jpg';
+import imgBanda from '../assets/img/hf-anhidrita-suelo-radiante-piko.jpg';
+import imgRet from '../assets/img/hf-piko-mortero-enrasado-anillas.jpg';
 
 const { lang, t } = useT(Astro.url);
 const g = NAVS[lang].products.groups[0];
-const fotos = [imgNiv, imgObra, imgHerr];
 const fams: { name: string; items: NavItem[] }[] = [];
 for (const c of g.children) {
   const name = c.section ?? '';
@@ -20,10 +21,18 @@ for (const c of g.children) {
   f.items.push(c);
 }
 fams.forEach((f) => f.items.sort((a, b) => Number(!!a.soon) - Number(!!b.soon)));
+// Foto de cada familia según su primer producto (vale para los tres idiomas).
+const FOTO: [RegExp, ImageMetadata, number][] = [
+  [/piko\/$|insulation-screed-leveller\/$/, imgNiv, 0],
+  [/banda-perimetral|perimeter-edge-strip|fascia-perimetrale/, imgBanda, 1],
+  [/lamina-bajo-solera|underslab|telo-polietilene/, imgObra, 3],
+  [/barra-de-batir|dappling-bar|barra-frangibolle/, imgHerr, 4],
+];
+const foto = (f: { items: NavItem[] }) => FOTO.find(([re]) => f.items.some((c) => c.href && re.test(c.href))) ?? [/x/, imgRet, 2];
 const T = {
-  es: { eyebrow: 'Catálogo', title: 'Lo que necesitas en la obra, por familias', lead: 'Niveladores, material de obra y herramienta para quien aplica autonivelante. Pincha en un producto para ver su ficha.', alt: ['Niveladores PIKO y Universal de KREOX', 'Lámina de polietileno colocada bajo la solera', 'Aplicador vertiendo mortero autonivelante'] },
-  en: { eyebrow: 'Catalogue', title: 'What you need on site, by product family', lead: 'Screed levellers, site materials and tools for liquid screed installers. Tap a product to see its page.', alt: ['KREOX insulation and universal screed levellers', 'Polythene sheet laid under the screed', 'Installer pouring liquid screed'] },
-  it: { eyebrow: 'Catalogo', title: 'Quello che serve in cantiere, per famiglia', lead: 'Livellatori, materiale da cantiere e attrezzi per chi posa il massetto autolivellante. Tocca un prodotto per vedere la scheda.', alt: ['Livellatori PIKO e Universale di KREOX', 'Telo in polietilene steso sotto il massetto', 'Posatore che versa il massetto autolivellante'] },
+  es: { eyebrow: 'Catálogo', title: 'Lo que necesitas en la obra, por familias', lead: 'Niveladores, banda perimetral, lámina y herramienta para quien aplica autonivelante. Pincha en un producto para ver su ficha.', alt: ['Niveladores PIKO y Universal de KREOX', 'Autonivelante de anhidrita vertido sobre suelo radiante, con la banda contra la pared', 'Mortero autonivelante enrasado a la anilla de los niveladores', 'Lámina de polietileno colocada bajo la solera', 'Aplicador vertiendo mortero autonivelante'] },
+  en: { eyebrow: 'Catalogue', title: 'What you need on site, by product family', lead: 'Screed levellers, site materials and tools for liquid screed installers. Tap a product to see its page.', alt: ['KREOX insulation and universal screed levellers', 'Anhydrite screed poured over underfloor heating, with the edge strip against the wall', 'Liquid screed levelled to the leveller rings', 'Polythene sheet laid under the screed', 'Installer pouring liquid screed'] },
+  it: { eyebrow: 'Catalogo', title: 'Quello che serve in cantiere, per famiglia', lead: 'Livellatori, materiale da cantiere e attrezzi per chi posa il massetto autolivellante. Tocca un prodotto per vedere la scheda.', alt: ['Livellatori PIKO e Universale di KREOX', 'Massetto in anidrite gettato sul riscaldamento a pavimento, con la fascia contro il muro', 'Massetto autolivellante a filo degli anelli dei livellatori', 'Telo in polietilene steso sotto il massetto', 'Posatore che versa il massetto autolivellante'] },
 }[lang];
 ---
 <section class="section fam-sec" aria-labelledby="fam-title">
@@ -37,7 +46,7 @@ const T = {
       {fams.map((f, i) => (
         <li class="fam" data-reveal style={`--d:${i * 0.08}s`}>
           <div class="fam-img">
-            <Image src={fotos[i] ?? imgNiv} alt={T.alt[i] ?? ''} widths={[480, 760]} sizes="(min-width: 960px) 380px, 92vw" />
+            <Image src={foto(f)[1]} alt={T.alt[foto(f)[2]]} widths={[480, 760]} sizes="(min-width: 960px) 380px, 92vw" />
             <h3><span>{f.name}</span></h3>
           </div>
           <ul class="fam-list">
