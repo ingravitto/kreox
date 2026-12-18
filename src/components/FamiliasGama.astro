@@ -67,13 +67,14 @@ const T = {
 </section>
 <style>
   .fam-sec .section-head { max-width: 720px; margin-bottom: clamp(24px, 3vw, 40px); }
-  .fams { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
-  .fam { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--white); }
+  .fams { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); counter-reset: fam; }
+  .fam { counter-increment: fam; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--white); }
   .fam-img { position: relative; aspect-ratio: 16 / 10; background: var(--ink); }
   .fam-img { overflow: hidden; }
   .fam-img :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .82; }
   .fam-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,18,17,.78) 0%, rgba(18,18,17,0) 55%); }
   .fam-img h3 { position: absolute; z-index: 1; top: 18px; left: 20px; right: 20px; margin: 0; color: var(--white); font-size: 1.25rem; font-weight: 600; line-height: 1.2; }
+  .fam-img h3 span::before { content: counter(fam, decimal-leading-zero) ' '; color: var(--sand); }
   .fam-img h3 span { display: inline-block; padding-left: 12px; border-left: 3px solid var(--sand); }
   .fam-list { list-style: none; margin: 0; padding: 8px; display: grid; gap: 2px; }
   .fam-list a, .fam-list .soon { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin: 0; padding: 10px 12px; border-radius: 10px; font-weight: 500; }
