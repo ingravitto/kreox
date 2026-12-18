@@ -10,6 +10,10 @@ import imgPiko from '../assets/img/piko-nivelador-recorte.png';
 import imgUni from '../assets/img/nivelador-universal-recorte.png';
 import imgRec from '../assets/img/base-niveladora-universal-recambio.png';
 import imgLam from '../assets/img/lamina-polietileno-bajo-solera.png';
+import imgBanda from '../assets/img/banda-perimetral-ia.png';
+import imgBarra from '../assets/img/barra-de-batir-ia.png';
+import imgAdh from '../assets/img/nivelador-adhesivo-graduado-ia.png';
+import imgTest from '../assets/img/testigo-adhesivo-graduado-ia.png';
 import avisoData from '../data/aviso.json';
 interface Props { overlay?: boolean }
 const { overlay = false } = Astro.props;
@@ -24,6 +28,10 @@ const THUMBS: [RegExp, ImageMetadata][] = [
   [/\/(nivelador-universal|universal-screed-leveller|livellatore-universale)\/$/, imgUni],
   [/\/(recambios|spare-parts|ricambi)\/$/, imgRec],
   [/\/(lamina-bajo-solera|underslab-polythene-sheet|telo-polietilene-sotto-massetto)\/$/, imgLam],
+  [/\/(banda-perimetral|perimeter-edge-strip|fascia-perimetrale)\/$/, imgBanda],
+  [/\/(barra-de-batir|dappling-bar|barra-frangibolle)\/$/, imgBarra],
+  [/\/(nivelador-adhesivo-graduado|adhesive-screed-gauge|livellatore-adesivo-graduato)\/$/, imgAdh],
+  [/\/(testigo-adhesivo-graduado|moisture-test-marker|testimone-adesivo-graduato)\/$/, imgTest],
 ];
 const thumb = (href: string) => THUMBS.find(([re]) => re.test(href))?.[1];
 const slug = (s: string) => s.normalize('NFD').replace(/[^a-zA-Z0-9]+/g, '-').toLowerCase();

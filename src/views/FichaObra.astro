@@ -5,6 +5,12 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaContacto from '../components/CtaContacto.astro';
 import imgHeroBg from '../assets/img/fondo-piedra-productos-kreox.jpg';
+import { webImg } from '../lib/webimg';
+// Imágenes generadas con IA (Juan, 18/12/2026), orientativas hasta tener fotos reales de KREOX.
+import imgBanda from '../assets/img/banda-perimetral-ia.png';
+import imgBarra from '../assets/img/barra-de-batir-ia.png';
+import imgAdh from '../assets/img/nivelador-adhesivo-graduado-ia.png';
+import imgTest from '../assets/img/testigo-adhesivo-graduado-ia.png';
 import { FICHAS, type FichaKey } from '../data/productos-obra';
 import { waConsulta } from '../data/site';
 import { productSchema } from '../data/schema';
@@ -16,15 +22,16 @@ const { lang, P } = useT(Astro.url);
 const F = FICHAS[k][lang];
 const url = P[k];
 const L = {
-  es: { niv: 'Nivelación autonivelante', nivShort: 'Nivelación', specs: 'Ficha técnica', specsTitle: 'Datos del producto', wa: 'Consultar por WhatsApp', waHid: ' (abre WhatsApp)', more: 'Completa tu obra', cat: 'Accesorios para mortero autonivelante' },
-  en: { niv: 'Screed levellers', nivShort: 'Screed levellers', specs: 'Specifications', specsTitle: 'Product data', wa: 'Ask on WhatsApp', waHid: ' (opens WhatsApp)', more: 'Complete your job', cat: 'Liquid screed accessories' },
-  it: { niv: 'Livellatori per massetto', nivShort: 'Livellatori', specs: 'Scheda tecnica', specsTitle: 'Dati del prodotto', wa: 'Chiedi su WhatsApp', waHid: ' (apre WhatsApp)', more: 'Completa il tuo cantiere', cat: 'Accessori per massetto autolivellante' },
+  es: { niv: 'Nivelación autonivelante', nivShort: 'Nivelación', specs: 'Ficha técnica', ill: 'Imagen orientativa.', specsTitle: 'Datos del producto', wa: 'Consultar por WhatsApp', waHid: ' (abre WhatsApp)', more: 'Completa tu obra', cat: 'Accesorios para mortero autonivelante' },
+  en: { niv: 'Screed levellers', nivShort: 'Screed levellers', specs: 'Specifications', ill: 'Illustrative image.', specsTitle: 'Product data', wa: 'Ask on WhatsApp', waHid: ' (opens WhatsApp)', more: 'Complete your job', cat: 'Liquid screed accessories' },
+  it: { niv: 'Livellatori per massetto', nivShort: 'Livellatori', specs: 'Scheda tecnica', ill: 'Immagine indicativa.', specsTitle: 'Dati del prodotto', wa: 'Chiedi su WhatsApp', waHid: ' (apre WhatsApp)', more: 'Completa il tuo cantiere', cat: 'Accessori per massetto autolivellante' },
 }[lang];
+const IMG = { banda: imgBanda, barra: imgBarra, adhesivo: imgAdh, testigo: imgTest }[k];
 const others = (['adhesivo', 'testigo', 'banda', 'barra'] as FichaKey[]).filter((x) => x !== k);
-const schema = [productSchema({ id: url, name: F.name, description: F.description, images: [], category: L.cat, props: F.specs })];
+const schema = [productSchema({ id: url, name: F.name, description: F.description, images: [await webImg(IMG, { format: 'webp' })], category: L.cat, props: F.specs })];
 ---
 <Base overlay title={F.seoTitle} description={F.description} breadcrumbs={[{ name: L.niv, url: P.nivelacion }, { name: F.crumb, url }]} schema={schema}>
-  <PageHero compact eyebrow={F.eyebrow} title={F.title} accent={F.accent} lead={F.lead} bg={imgHeroBg} crumbs={[{ name: L.nivShort, url: P.nivelacion }, { name: F.crumb, url }]}>
+  <PageHero compact eyebrow={F.eyebrow} title={F.title} accent={F.accent} lead={F.lead} bg={imgHeroBg} product={IMG} productAlt={`${F.name} (${L.ill.replace('.', '').toLowerCase()})`} crumbs={[{ name: L.nivShort, url: P.nivelacion }, { name: F.crumb, url }]}>
     <div class="btn-row"><a class="btn btn--sand" href={waConsulta('nivelacion', lang)} target="_blank" rel="noopener">{L.wa}<span class="visually-hidden">{L.waHid}</span></a></div>
   </PageHero>
 
@@ -36,6 +43,7 @@ const schema = [productSchema({ id: url, name: F.name, description: F.descriptio
         <table class="specs">
           <tbody>{F.specs.map(([a, b]) => <tr><th scope="row">{a}</th><td>{b}</td></tr>)}</tbody>
         </table>
+        <p class="muted ill">{L.ill}</p>
       </div>
       <div class="card uses">
         <h2 class="h3">{F.usesTitle}</h2>
@@ -66,6 +74,7 @@ const schema = [productSchema({ id: url, name: F.name, description: F.descriptio
   .specs { width: 100%; border-collapse: collapse; }
   .specs th, .specs td { padding: 14px 0; border-bottom: 1px solid #dcd7cf; text-align: left; vertical-align: top; }
   .specs th { width: 40%; padding-right: 16px; font-weight: 600; }
+  .ill { font-size: .85rem; margin-top: 12px; }
   .uses ul { margin: 0; padding-left: 1.2em; display: grid; gap: 10px; }
   .h3 { font-size: var(--fs-h3, 1.35rem); }
   .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(14px, 2vw, 24px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
